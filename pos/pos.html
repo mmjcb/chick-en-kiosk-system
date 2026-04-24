@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chick-en Kiosk | POS</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="pos.css">
+</head>
+<body>
+
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+        <section class="products-section">
+            <div class="section-header">
+                <h2>Menu Items</h2>
+                <div class="search-bar">
+                    <i class='bx bx-search'></i>
+                    <input type="text" id="product-search" placeholder="Search products...">
+                </div>
+                <div class="category-filters" id="category-filters">
+                    <button class="filter-btn active" data-category="all">All</button>
+                    <button class="filter-btn" data-category="Poultry">Poultry</button>
+                    <button class="filter-btn" data-category="Organs">Organs</button>
+                    <button class="filter-btn" data-category="Pork">Pork</button>
+                    <button class="filter-btn" data-category="Processed">Processed</button>
+                </div>
+            </div>
+            <div class="product-grid" id="product-grid"></div>
+        </section>
+
+        <section class="order-panel">
+            <div class="order-header">
+                <h3>Current Order</h3>
+                <button class="btn-void" id="void-order"><i class='bx bx-trash'></i> Clear</button>
+            </div>
+
+            <div class="cart-scroll-area">
+                <table class="cart-table">
+                    <tbody id="cart-items"></tbody>
+                </table>
+                <div id="empty-cart-msg" class="empty-msg">
+                    <i class='bx bx-cart-alt' style="font-size: 3rem; opacity: 0.1;"></i>
+                    <p>No items selected</p>
+                </div>
+            </div>
+
+            <div class="order-summary">
+                <div class="summary-line total">
+                    <span>Total Amount</span>
+                    <span id="grand-total">₱0.00</span>
+                </div>
+
+                <div class="payment-mode-group">
+                    <label>Payment Method</label>
+                    <div class="payment-mode-options">
+                        <label class="payment-mode-option">
+                            <input type="radio" name="payment-mode" value="cash" checked> Cash
+                        </label>
+                        <label class="payment-mode-option">
+                            <input type="radio" name="payment-mode" value="gcash"> GCash
+                        </label>
+                    </div>
+                </div>
+
+                <div class="payment-section">
+                    <label id="amount-label">Amount Received</label>
+                    <div class="input-wrapper">
+                        <span>₱</span>
+                        <input type="number" id="amount-input" placeholder="0.00">
+                    </div>
+
+                    <div class="summary-line change" id="change-line">
+                        <span>Change</span>
+                        <span id="change-amount">₱0.00</span>
+                    </div>
+                </div>
+
+                <button id="checkout-btn" class="btn-checkout" disabled>
+                    <i class='bx bx-check-double'></i> Complete Transaction
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <div id="receipt-modal" class="modal">
+        <div class="modal-content">
+            <div id="receipt-data"></div>
+            <div class="modal-actions">
+                <button onclick="closeModal()" class="btn-secondary">Close</button>
+                <button onclick="window.print()" class="btn-primary">Print Receipt</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="pos.js"></script>
+</body>
+</html>

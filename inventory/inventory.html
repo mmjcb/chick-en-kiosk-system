@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="inventory.css">
+</head>
+<body>
+
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+        <header class="inventory-header">
+            <div>
+                <h1>Inventory</h1>
+                <p class="subtitle">Manage your stock levels and product pricing</p>
+            </div>
+            <button class="btn-add-main" onclick="toggleAdd()">
+                <i class='bx bx-plus'></i> Add New Product
+            </button>
+        </header>
+
+        <div class="controls-card">
+            <div class="search-wrapper">
+                <i class='bx bx-search'></i>
+                <input type="text" id="search" placeholder="Search product name...">
+            </div>
+
+            <div class="filter-group">
+                <div class="select-wrapper">
+                    <label>Category</label>
+                    <select id="category">
+                        <option value="all">All Categories</option>
+                        <option value="Poultry">Poultry</option>
+                        <option value="Organs">Organs</option>
+                        <option value="Pork">Pork</option>
+                        <option value="Processed">Processed</option>
+                    </select>
+                </div>
+
+                <div class="select-wrapper">
+                    <label>Sort By</label>
+                    <select id="sort">
+                        <option value="id">ID (Default)</option>
+                        <option value="name">Name (A-Z)</option>
+                        <option value="stock">Stock Level</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Product Details</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Status</th>
+                        <th style="text-align: right;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal(event)">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3>Add New Product</h3>
+                <button class="close-btn" onclick="toggleAdd()">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label>Product Name</label>
+                        <input id="new-name" placeholder="e.g. Whole Chicken">
+                        <span id="new-name-error" class="error-msg"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="new-category">
+                            <option>Poultry</option>
+                            <option>Organs</option>
+                            <option>Pork</option>
+                            <option>Processed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Price (₱)</label>
+                        <input id="new-price" type="number" placeholder="0.00">
+                        <span id="new-price-error" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Initial Stock</label>
+                        <input id="new-stock" type="number" placeholder="0">
+                        <span id="new-stock-error" class="error-msg"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="toggleAdd()">Cancel</button>
+                <button class="btn-save" onclick="addProduct()">Create Product</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="inventory.js"></script>
+</body>
+</html>

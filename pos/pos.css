@@ -1,0 +1,355 @@
+/* =========================================
+   1. GLOBAL VARIABLES & RESET
+   ========================================= */
+:root {
+    --brand-red: #b80802;
+    --brand-yellow: #fdda50;
+    --sidebar-dark: #121212;
+    --brand-dark: #1a1a1a;
+    --white: #ffffff;
+    --bg-light: #f4f6f8;
+    --text-muted: #777777;
+    --border-color: #edf2f7;
+    --transition: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: var(--bg-light);
+    color: #333;
+    overflow: hidden; /* Prevent body scroll to keep app feel */
+}
+
+/* =========================================
+   2. SIDEBAR (STATIONARY UI)
+   ========================================= */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background: var(--sidebar-dark);
+    color: var(--white);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.brand-logo { width: 45px; }
+
+.brand-names {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.name-top { font-size: 1.2rem; font-weight: 800; }
+.name-bottom { 
+    font-size: 0.85rem; 
+    color: var(--brand-yellow); 
+    text-transform: uppercase; 
+    font-weight: 600; 
+}
+
+.nav-menu ul { list-style: none; }
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    transition: var(--transition);
+}
+
+.nav-item i { font-size: 1.4rem; }
+
+.nav-item:hover {
+    color: var(--white);
+    background: #1e1e1e;
+}
+
+.nav-item.active {
+    background: var(--brand-red);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(184, 8, 2, 0.4);
+}
+
+.sidebar-footer { margin-top: auto; }
+
+.user-profile {
+    background: #1e1e1e;
+    padding: 12px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-profile img {
+    width: 35px;
+    border-radius: 8px;
+    border: 2px solid var(--brand-yellow);
+}
+
+.user-name { font-size: 0.9rem; font-weight: 600; display: block; }
+.user-role { font-size: 0.75rem; color: var(--text-muted); }
+
+/* =========================================
+   3. MAIN CONTENT LAYOUT
+   ========================================= */
+.main-content {
+    margin-left: 260px;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    overflow: hidden;
+}
+
+/* HIDE SCROLLBARS FOR CLEAN UI */
+.products-section::-webkit-scrollbar, 
+.category-filters::-webkit-scrollbar {
+    display: none;
+}
+.products-section, .category-filters {
+    -ms-overflow-style: none; 
+    scrollbar-width: none; 
+}
+
+/* =========================================
+   4. PRODUCT SECTION (LEFT COLUMN)
+   ========================================= */
+.products-section {
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.section-header h2 { font-weight: 800; font-size: 1.8rem; margin-bottom: 20px; }
+
+.search-bar {
+    display: flex; align-items: center; background: white;
+    padding: 10px 15px; border-radius: 10px; border: 1px solid var(--border-color);
+    margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.search-bar input { border: none; outline: none; flex: 1; margin-left: 10px; font-size: 0.95rem; }
+.search-bar i { color: var(--text-muted); font-size: 1.2rem; }
+
+.category-filters { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 25px; padding-bottom: 5px; }
+
+.filter-btn {
+    white-space: nowrap;
+    padding: 8px 20px; border-radius: 20px; border: 1px solid var(--border-color);
+    background: white; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: var(--transition);
+}
+
+.filter-btn.active { background: var(--brand-red); color: white; border-color: var(--brand-red); }
+
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; }
+
+.product-card {
+    background: white; border-radius: 12px; padding: 15px; text-align: center;
+    border: 2px solid transparent; transition: var(--transition); cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.product-card:hover { border-color: var(--brand-red); transform: translateY(-2px); }
+
+.product-img { 
+    height: 80px; 
+    background: #f8f9fa; 
+    border-radius: 8px; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    margin-bottom: 10px; 
+}
+
+.product-img i { font-size: 28px; color: #cbd5e0; }
+.product-card h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; color: var(--brand-dark); }
+.product-card .price { color: var(--brand-red); font-weight: 800; font-size: 1.1rem; }
+.product-card small { color: var(--text-muted); font-size: 0.75rem; }
+
+/* =========================================
+   5. ORDER PANEL (RIGHT COLUMN - FIXED SCROLL)
+   ========================================= */
+.order-panel {
+    background: white;
+    border-left: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.order-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.order-header h3 { font-size: 1.1rem; font-weight: 700; color: var(--brand-dark); }
+
+.btn-void {
+    background: #fee2e2;
+    color: #ef4444;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-void:hover { background: #fecaca; }
+
+/* The fix: This expands to fill space and scrolls internally */
+.cart-scroll-area {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 15px;
+}
+
+/* Custom Scrollbar for Cart Area */
+.cart-scroll-area::-webkit-scrollbar { width: 5px; }
+.cart-scroll-area::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+
+.cart-table { width: 100%; border-collapse: collapse; }
+.cart-table td { padding: 12px 5px; vertical-align: middle; border-bottom: 1px solid #f8fafc; font-size: 0.9rem; }
+
+.qty-btn-group { display: flex; align-items: center; gap: 10px; }
+.qty-control {
+    width: 28px; height: 28px; border-radius: 6px; border: none;
+    background: #f3f4f6; color: #1f2937; font-weight: 700; cursor: pointer;
+}
+.qty-control:hover { background: #e5e7eb; }
+
+.btn-remove-item {
+    background: transparent; border: none; color: #94a3b8;
+    cursor: pointer; font-size: 1.2rem; transition: var(--transition);
+}
+.btn-remove-item:hover { color: #ef4444; }
+
+.empty-msg {
+    text-align: center;
+    padding-top: 60px;
+    color: #cbd5e0;
+}
+.empty-msg i { font-size: 4rem; margin-bottom: 10px; }
+
+/* =========================================
+   6. ORDER SUMMARY & PAYMENT (STICKY BOTTOM)
+   ========================================= */
+.order-summary {
+    flex-shrink: 0;
+    padding: 20px;
+    background: #f8fafc;
+    border-top: 1px solid var(--border-color);
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.02);
+}
+
+.summary-line { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem; }
+
+.summary-line.total {
+    color: var(--brand-dark);
+    font-size: 1.4rem;
+    font-weight: 800;
+    border-top: 2px solid #e2e8f0;
+    margin-top: 12px;
+    padding-top: 12px;
+}
+
+.payment-mode-group label, .payment-section label { 
+    font-size: 0.75rem; font-weight: 700; color: var(--text-muted); 
+    text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+.payment-mode-options { display: flex; gap: 10px; margin: 10px 0 15px; }
+
+.payment-mode-option {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    gap: 8px; padding: 12px; border: 1px solid #cbd5e0; border-radius: 10px;
+    cursor: pointer; background: white; font-size: 0.9rem; font-weight: 600;
+}
+.payment-mode-option input { accent-color: var(--brand-red); }
+
+.input-wrapper {
+    display: flex; align-items: center; background: white;
+    border: 2px solid #e2e8f0; border-radius: 10px; padding: 10px 15px; margin: 8px 0;
+}
+.input-wrapper:focus-within { border-color: var(--brand-red); }
+.input-wrapper span { font-weight: 700; color: var(--brand-dark); margin-right: 8px; }
+.input-wrapper input { border: none; outline: none; width: 100%; font-size: 1.2rem; font-weight: 700; }
+
+.btn-checkout {
+    width: 100%; padding: 18px; border-radius: 12px; border: none;
+    background: var(--brand-red); color: white; font-size: 1rem; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    gap: 10px; transition: var(--transition); margin-top: 10px;
+}
+.btn-checkout:hover:not(:disabled) { background: #960702; transform: translateY(-2px); }
+.btn-checkout:disabled { background: #cbd5e0; cursor: not-allowed; }
+
+/* =========================================
+   7. MODAL & UTILITIES
+   ========================================= */
+.modal { 
+    display: none; position: fixed; inset: 0; 
+    background: rgba(0,0,0,0.7); justify-content: center; 
+    align-items: center; z-index: 2000; 
+}
+.modal-content { background: white; width: 350px; padding: 30px; border-radius: 20px; }
+
+.receipt { font-family: 'Courier New', Courier, monospace; font-size: 0.85rem; }
+.receipt-header { text-align: center; margin-bottom: 20px; }
+.receipt-divider { border-top: 1px dashed #bbb; margin: 12px 0; }
+.receipt-row { display: flex; justify-content: space-between; margin-bottom: 5px; }
+
+.modal-actions { display: flex; gap: 10px; margin-top: 25px; }
+.modal-actions button { flex: 1; padding: 12px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; }
+.btn-secondary { background: #f1f5f9; color: #475569; }
+.btn-primary { background: var(--brand-red); color: white; }
+
+.hidden { display: none !important; }
+
+/* =========================================
+   8. RESPONSIVE ADJUSTMENTS
+   ========================================= */
+@media (max-width: 1100px) {
+    .main-content {
+        margin-left: 0;
+        grid-template-columns: 1fr;
+    }
+    .sidebar { display: none; } /* Usually handled by a mobile burger menu */
+    .order-panel { height: auto; border-left: none; }
+    .cart-scroll-area { max-height: 400px; }
+}
+
+@media print {
+    body * { visibility: hidden; }
+    .modal-content, .modal-content * { visibility: visible; }
+    .modal-content { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; border: none; }
+    .modal-actions { display: none; }
+}
