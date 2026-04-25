@@ -225,14 +225,13 @@ body {
 
 .btn-void:hover { background: #fecaca; }
 
-/* The fix: This expands to fill space and scrolls internally */
 .cart-scroll-area {
     flex-grow: 1;
     overflow-y: auto;
     padding: 15px;
 }
 
-/* Custom Scrollbar for Cart Area */
+
 .cart-scroll-area::-webkit-scrollbar { width: 5px; }
 .cart-scroll-area::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
 
@@ -264,7 +263,7 @@ body {
    ========================================= */
 .order-summary {
     flex-shrink: 0;
-    padding: 20px;
+    padding: 16px;
     background: #f8fafc;
     border-top: 1px solid var(--border-color);
     box-shadow: 0 -5px 15px rgba(0,0,0,0.02);
@@ -279,6 +278,7 @@ body {
     border-top: 2px solid #e2e8f0;
     margin-top: 12px;
     padding-top: 12px;
+    margin-bottom: 14px;
 }
 
 .payment-mode-group label, .payment-section label { 
@@ -295,6 +295,86 @@ body {
 }
 .payment-mode-option input { accent-color: var(--brand-red); }
 
+.gcash-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 15px 0;
+    padding: 12px;
+    background: #f9f9f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.gcash-form label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.gcash-form input {
+    border: 1px solid #cbd5e0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    font-family: 'Poppins', sans-serif;
+    width: 100%;
+}
+
+.gcash-form input:focus {
+    outline: none;
+    border-color: var(--brand-red);
+    box-shadow: 0 0 0 3px rgba(184, 8, 2, 0.1);
+}
+
+.error-message {
+    font-size: 0.8rem;
+    color: #e74c3c;
+    margin-top: 4px;
+    display: block;
+    min-height: 16px;
+}
+
+.btn-confirm-ref {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: #f39c12;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 8px;
+}
+
+.btn-confirm-ref:hover {
+    background: #e67e22;
+    transform: translateY(-2px);
+}
+
+.btn-confirm-ref:hover:disabled {
+    transform: none;
+    background: #cbd5e0;
+}
+
+.btn-confirm-ref:disabled {
+    background: #cbd5e0;
+    cursor: not-allowed;
+}
+
+.btn-confirm-ref.confirmed {
+    background: #27ae60;
+}
+
+.btn-confirm-ref.confirmed:hover {
+    background: #229954;
+    transform: translateY(-2px);
+}
+
 .input-wrapper {
     display: flex; align-items: center; background: white;
     border: 2px solid #e2e8f0; border-radius: 10px; padding: 10px 15px; margin: 8px 0;
@@ -303,24 +383,96 @@ body {
 .input-wrapper span { font-weight: 700; color: var(--brand-dark); margin-right: 8px; }
 .input-wrapper input { border: none; outline: none; width: 100%; font-size: 1.2rem; font-weight: 700; }
 
+ .digital-details {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .digital-details .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .digital-details label {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        font-weight: 600;
+    }
+
+    .digital-details input {
+        border: 1px solid #cbd5e0;
+        border-radius: 10px;
+        padding: 10px 12px;
+        width: 100%;
+        font-size: 0.95rem;
+    }
+
+    .hidden { display: none !important; }
+
 .btn-checkout {
-    width: 100%; padding: 18px; border-radius: 12px; border: none;
-    background: var(--brand-red); color: white; font-size: 1rem; font-weight: 700;
+    width: 100%; padding: 14px; border-radius: 12px; border: none;
+    background: var(--brand-red); color: white; font-size: 0.95rem; font-weight: 700;
     cursor: pointer; display: flex; align-items: center; justify-content: center;
-    gap: 10px; transition: var(--transition); margin-top: 10px;
+    gap: 10px; transition: var(--transition);
 }
 .btn-checkout:hover:not(:disabled) { background: #960702; transform: translateY(-2px); }
 .btn-checkout:disabled { background: #cbd5e0; cursor: not-allowed; }
+
+#proceed-checkout-btn { margin-top: 0; }
+#complete-checkout-btn { margin-top: 10px; }
 
 /* =========================================
    7. MODAL & UTILITIES
    ========================================= */
 .modal { 
     display: none; position: fixed; inset: 0; 
-    background: rgba(0,0,0,0.7); justify-content: center; 
-    align-items: center; z-index: 2000; 
+    background: rgba(0,0,0,0.6); justify-content: center; 
+    align-items: center; z-index: 2000; backdrop-filter: blur(3px);
 }
-.modal-content { background: white; width: 350px; padding: 30px; border-radius: 20px; }
+.modal-content { 
+    background: white; width: min(380px, calc(100% - 32px)); 
+    padding: 28px; border-radius: 20px; max-height: 90vh; overflow-y: auto;
+    scrollbar-width: none; -ms-overflow-style: none;
+}
+
+.modal-content::-webkit-scrollbar {
+    display: none;
+}
+
+body.modal-open .main-content,
+body.modal-open .sidebar {
+    filter: blur(4px);
+}
+
+#checkout-modal label {
+    display: block; margin-top: 16px; margin-bottom: 8px;
+    font-size: 0.75rem; font-weight: 700; color: var(--text-muted); 
+    text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+#checkout-modal textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 12px;
+    border: 1px solid #cbd5e0;
+    border-radius: 12px;
+    resize: vertical;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+#checkout-modal textarea:focus {
+    outline: none;
+    border-color: var(--brand-red);
+    box-shadow: 0 0 0 3px rgba(184, 8, 2, 0.1);
+}
+
+.modal-subtitle {
+    margin: 8px 0 18px; color: var(--text-muted); font-size: 0.9rem;
+}
 
 .receipt { font-family: 'Courier New', Courier, monospace; font-size: 0.85rem; }
 .receipt-header { text-align: center; margin-bottom: 20px; }
@@ -328,7 +480,7 @@ body {
 .receipt-row { display: flex; justify-content: space-between; margin-bottom: 5px; }
 
 .modal-actions { display: flex; gap: 10px; margin-top: 25px; }
-.modal-actions button { flex: 1; padding: 12px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; }
+.modal-actions button { flex: 1; padding: 10px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; }
 .btn-secondary { background: #f1f5f9; color: #475569; }
 .btn-primary { background: var(--brand-red); color: white; }
 
@@ -342,7 +494,7 @@ body {
         margin-left: 0;
         grid-template-columns: 1fr;
     }
-    .sidebar { display: none; } /* Usually handled by a mobile burger menu */
+    .sidebar { display: none; } 
     .order-panel { height: auto; border-left: none; }
     .cart-scroll-area { max-height: 400px; }
 }

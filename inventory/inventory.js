@@ -141,6 +141,12 @@ function render() {
                 </td>
                 <td><input id="e-price" class="edit-input" type="number" value="${p.price}"><span id="e-price-error" class="error-msg"></span></td>
                 <td><input id="e-stock" class="edit-input" type="number" value="${p.stock}"><span id="e-stock-error" class="error-msg"></span></td>
+                <td>
+                    <select id="e-type" class="edit-input">
+                        <option value="processed" ${p.type==="processed"?"selected":""}>Processed</option>
+                        <option value="wholesale" ${p.type==="wholesale"?"selected":""}>Wholesale</option>
+                    </select>
+                </td>
                 <td><span class="status ${statusClass}">${statusText}</span></td>
                 <td style="text-align: right;">
                     <button class="save-btn" onclick="saveEdit(${p.id})">Save</button>
@@ -156,6 +162,7 @@ function render() {
             <td>${p.category}</td>
             <td style="font-weight: 700;">₱${parseFloat(p.price).toFixed(2)}</td>
             <td>${p.stock} units</td>
+            <td><span style="font-size: 0.85rem; padding: 4px 8px; background: ${p.type==='wholesale'?'#fef3c7':'#dbeafe'}; color: ${p.type==='wholesale'?'#92400e':'#1e40af'}; border-radius: 6px;">${p.type==='wholesale'?'Wholesale':'Processed'}</span></td>
             <td><span class="status ${statusClass}">${statusText}</span></td>
             <td style="text-align: right;">
                 <button class="edit-btn" onclick="edit(${p.id})"><i class='bx bxs-edit'></i></button>
@@ -189,11 +196,12 @@ function addProduct() {
     const price = parseFloat(document.getElementById('new-price').value);
     const stock = parseInt(document.getElementById('new-stock').value);
     const cat = document.getElementById('new-category').value;
+    const type = document.getElementById('new-type').value;
 
     if (!validateProduct(name, price, stock, 'new-')) return;
 
     const id = products.length > 0 ? Math.max(...products.map(p=>p.id)) + 1 : 1;
-    products.push({id, name: name.trim(), price, stock, category: cat});
+    products.push({id, name: name.trim(), price, stock, category: cat, type});
     
     saveToStorage();
     toggleAdd();
@@ -216,11 +224,12 @@ function saveEdit(id) {
     const price = parseFloat(document.getElementById('e-price').value);
     const stock = parseInt(document.getElementById('e-stock').value);
     const cat = document.getElementById('e-cat').value;
+    const type = document.getElementById('e-type').value;
 
     if (!validateProduct(name, price, stock, 'e-')) return;
 
     const p = products.find(x=>x.id===id);
-    Object.assign(p, {name: name.trim(), category: cat, price, stock});
+    Object.assign(p, {name: name.trim(), category: cat, price, stock, type});
 
     saveToStorage();
     editingId = null;
