@@ -476,6 +476,56 @@ body {
     grid-column: span 2;
 }
 
+.upload-grid {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 14px;
+    align-items: start;
+}
+
+.upload-preview label,
+.upload-actions label {
+    font-size: 16px;
+    font-weight: 600;
+    color: #475569;
+    margin-left: 4px;
+}
+
+.upload-preview img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.upload-actions {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+}
+
+.btn-upload {
+    width: fit-content;
+    background: var(--brand-red);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 6px -1px rgba(217, 4, 41, 0.2);
+}
+
+.btn-upload:hover {
+    background: #b60320;
+    transform: translateY(-1px);
+}
+
 .form-group label {
     font-size: 13px;
     font-weight: 600;
