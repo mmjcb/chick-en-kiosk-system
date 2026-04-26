@@ -126,7 +126,7 @@ function renderTable(data) {
     tbody.innerHTML = data.map(s => `
         <tr>
             <td>${s.id}</td>
-            <td>${s.customer}</td>
+            <td>${s.branch ? s.branch + ' - ' : ''}${s.customer}</td>
             <td>${s.date}</td>
             <td>₱${s.total.toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
             <td>${s.method}</td>
@@ -226,6 +226,7 @@ function setupModal() {
     closeBtn.onclick = () => modal.classList.add("hidden");
 
     saveBtn.onclick = () => {
+        const branch = document.getElementById("branch").value;
         const name = document.getElementById("customer-name").value.trim();
         const amount = parseFloat(document.getElementById("sale-amount").value);
         const method = document.getElementById("payment-method").value;
@@ -237,6 +238,7 @@ function setupModal() {
 
         const newSale = {
             id: "TXN-" + String(salesData.length + 1).padStart(3, "0"),
+            branch: branch,
             customer: name,
             date: new Date().toISOString().split("T")[0],
             total: amount,
@@ -251,6 +253,7 @@ function setupModal() {
         modal.classList.add("hidden");
 
         // reset fields
+        document.getElementById("branch").value = "Branch 1";
         document.getElementById("customer-name").value = "";
         document.getElementById("sale-amount").value = "";
 

@@ -72,6 +72,7 @@ function setupNavigation() {
 
 let products = [];
 let editingId = null;
+let currentImageData = "";
 
 /* =============================
    INIT
@@ -142,7 +143,7 @@ function render() {
         <tr>
             <td>#${p.id}</td>
             <td class="product-cell">
-                <img class="product-img" src="https://via.placeholder.com/40" alt="product">
+                <img class="product-img" src="${p.image || 'https://via.placeholder.com/40'}" alt="product">
                 <span>${p.name}</span>
             </td>
             <td>${p.category}</td>
@@ -176,6 +177,10 @@ function openAddModal() {
     document.getElementById("price").value = "";
     document.getElementById("stock").value = "";
     document.getElementById("category-input").value = "Poultry";
+    document.getElementById("image").value = "";
+    document.getElementById("image-preview").src = "https://via.placeholder.com/120";
+    currentImageData = "";
+    document.getElementById("image").onchange = handleImageUpload;
 
     document.getElementById("modal-overlay").classList.remove("hidden");
 }
@@ -192,6 +197,10 @@ function openEditModal(id) {
     document.getElementById("price").value = p.price;
     document.getElementById("stock").value = p.stock;
     document.getElementById("category-input").value = p.category;
+    document.getElementById("image").value = "";
+    document.getElementById("image-preview").src = p.image || "https://via.placeholder.com/120";
+    currentImageData = p.image || "";
+    document.getElementById("image").onchange = handleImageUpload;
 
     document.getElementById("modal-overlay").classList.remove("hidden");
 }
@@ -224,6 +233,7 @@ function saveProduct() {
             product.category = category;
             product.price = price;
             product.stock = stock;
+            if (currentImageData) product.image = currentImageData;
         }
     } 
     // ADD MODE
@@ -233,7 +243,8 @@ function saveProduct() {
             name,
             category,
             price,
-            stock
+            stock,
+            image: currentImageData || ""
         };
 
         products.push(newProduct);
@@ -243,6 +254,19 @@ function saveProduct() {
     render();
     closeModal();
 }
+
+function handleImageUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+        currentImageData = reader.result;
+        document.getElementById("image-preview").src = currentImageData;
+    };
+    reader.readAsDataURL(file);
+}
+
 
 /* =============================
    DELETE
