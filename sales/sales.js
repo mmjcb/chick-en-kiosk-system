@@ -1,13 +1,10 @@
-/**
- * Chick-en Kiosk | Sales Management Logic
- * Includes Fake Transaction History for Demo
- */
-
-// 1. Sidebar Template
+/*********************************
+ * SIDEBAR (STATIONARY UI)
+ *********************************/
 const sidebarHTML = `
 <aside class="sidebar">
     <div class="logo-section">
-        <img src="../assets/logo.png" alt="Logo" class="brand-logo">
+        <img src="../assets/logo.png" class="brand-logo">
         <div class="brand-names">
             <span class="name-top">Chick en</span>
             <span class="name-bottom">Kiosk</span>
@@ -16,7 +13,7 @@ const sidebarHTML = `
 
     <nav class="nav-menu">
         <ul>
-            <li class="nav-item" data-page="../index.html">
+            <li class="nav-item" data-page="dashboard.html">
                 <i class='bx bxs-grid-alt'></i> <span>Dashboard</span>
             </li>
             <li class="nav-item" data-page="../pos/pos.html">
@@ -33,7 +30,7 @@ const sidebarHTML = `
 
     <div class="sidebar-footer">
         <div class="user-profile">
-            <img src="https://ui-avatars.com/api/?name=Admin&background=fdda50&color=4b3b10" alt="User">
+            <div class="avatar" style="width:40px; height:40px; background:#ffb703; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#000; font-weight:bold;">A</div>
             <div class="user-info">
                 <span class="user-name">Manager</span>
                 <span class="user-role">Administrator</span>
@@ -43,260 +40,268 @@ const sidebarHTML = `
 </aside>
 `;
 
-// 2. Global State & Fake Data Records
-let sales = [];
-let inventory = [];
-let reportType = 'all';
-let reportMonth = new Date().toISOString().slice(0, 7);
-let reportYear = new Date().getFullYear();
+document.addEventListener("DOMContentLoaded", () => {
 
-// Large set of fake transaction records
-const mockSales = [
-    { id: "ORD-1001", date: "2026-04-24 10:15", items: [{name: "Fried Chicken Drumstick", qty: 2}, {name: "Rice", qty: 2}], total: 185.00, paymentMethod: "cash", status: "Completed" },
-    { id: "ORD-1002", date: "2026-04-24 11:30", items: [{name: "Chicken Inasal", qty: 1}, {name: "Iced Tea", qty: 1}], total: 145.00, paymentMethod: "gcash", platform: "G-Cash", status: "Completed" },
-    { id: "ORD-1003", date: "2026-04-24 12:45", items: [{name: "Whole Chicken", qty: 1}, {name: "Coke 1.5L", qty: 1}], total: 550.00, paymentMethod: "cash", status: "Completed" },
-    { id: "ORD-1004", date: "2026-04-23 18:20", items: [{name: "Crispy Isaw", qty: 10}, {name: "Rice", qty: 3}], total: 325.00, paymentMethod: "gcash", platform: "G-Cash", status: "Completed" },
-    { id: "ORD-1005", date: "2026-04-23 14:10", items: [{name: "Chicken Wings (6pcs)", qty: 2}], total: 598.00, paymentMethod: "cash", status: "Completed" },
-    { id: "ORD-1006", date: "2026-04-22 09:15", items: [{name: "Breakfast Chicken", qty: 1}, {name: "Coffee", qty: 1}], total: 120.00, paymentMethod: "cash", status: "Completed" },
-    { id: "ORD-1007", date: "2026-04-22 13:00", items: [{name: "Pares Chicken", qty: 2}], total: 240.00, paymentMethod: "gcash", platform: "G-Cash", status: "Completed" },
-    { id: "ORD-1008", date: "2026-04-21 19:45", items: [{name: "Bucket Meal A", qty: 1}], total: 899.00, paymentMethod: "cash", status: "Completed" },
-    { id: "ORD-1009", date: "2026-04-20 12:05", items: [{name: "Chicken Burger", qty: 3}, {name: "Fries", qty: 3}], total: 450.00, paymentMethod: "cash", status: "Completed" },
-    { id: "ORD-1010", date: "2026-04-19 15:30", items: [{name: "Halo-Halo", qty: 4}], total: 320.00, paymentMethod: "gcash", platform: "G-Cash", status: "Completed" },
-    { id: "ORD-1011", date: "2026-03-15 11:00", items: [{name: "Chicken Skin Bag", qty: 2}], total: 150.00, paymentMethod: "cash", status: "Completed" },
-    { id: "ORD-1012", date: "2026-03-10 17:20", items: [{name: "Whole Chicken", qty: 2}], total: 900.00, paymentMethod: "cash", status: "Completed" }
-];
-
-// 3. Initialization
-document.addEventListener('DOMContentLoaded', async () => {
     // Inject Sidebar
-    const container = document.getElementById('sidebar-container');
+    const container = document.getElementById("sidebar-container");
     if (container) {
         container.innerHTML = sidebarHTML;
         setupNavigation();
     }
-
-    await loadData();
-    setupReportControls();
-    renderAll();
 });
 
-// 4. Data Loading Logic
-async function loadData() {
-    try {
-        // Load sales: Priority LocalStorage -> then Fetch -> then Mock Data
-        const storedSales = localStorage.getItem('sales');
-        if (storedSales) {
-            sales = JSON.parse(storedSales);
-        } else {
-            try {
-                const res = await fetch('../db.json');
-                const data = await res.json();
-                // Combine real storage with mock if mock isn't in DB
-                sales = data.recent_sales && data.recent_sales.length > 0 ? data.recent_sales : mockSales;
-            } catch (e) {
-                sales = mockSales; 
-            }
-        }
-
-        // Load inventory for summary cards
-        const storedInv = localStorage.getItem('inventory');
-        if (storedInv) {
-            inventory = JSON.parse(storedInv);
-        } else {
-            try {
-                const res = await fetch('../db.json');
-                const data = await res.json();
-                inventory = data.inventory || [];
-            } catch (e) {
-                inventory = [];
-            }
-        }
-    } catch (err) {
-        console.error("Critical error loading analytics:", err);
-    }
-}
-
-// 5. Navigation State
+/*********************************
+ * NAVIGATION ACTIVE STATE
+ *********************************/
 function setupNavigation() {
-    const navItems = document.querySelectorAll('.nav-item');
+    const current = window.location.pathname.split("/").pop();
+    const navItems = document.querySelectorAll(".nav-item");
+
     navItems.forEach(item => {
-        item.addEventListener('click', () => {
-            const page = item.getAttribute('data-page');
-            if (page) window.location.href = page;
+        const page = item.getAttribute("data-page");
+
+        if (current === page || (current === "" && page.includes("dashboard"))) {
+            item.classList.add("active");
+        }
+
+        item.addEventListener("click", () => {
+            window.location.href = page;
         });
     });
 }
 
-// 6. UI Controls & Event Listeners
-function setupReportControls() {
-    const typeEl = document.getElementById('report-type');
-    const monthEl = document.getElementById('report-month');
-    const downloadBtn = document.getElementById('download-report-btn');
+/*********************************
+ * DATA
+ *********************************/
+let salesData = [
+    { id: "CEK-TR-0001", customer: "Juan Dela Cruz", date: "2026-04-1", total: 3200, method: "Cash" },
+    { id: "CEK-TR-0002", customer: "Maria Santos", date: "2026-04-3", total: 5400, method: "GCash" },
+    { id: "CEK-TR-0003", customer: "Pedro Reyes", date: "2026-04-5", total: 1800, method: "Cash" },
+    { id: "CEK-TR-0004", customer: "Ana Lopez", date: "2026-04-7", total: 6100, method: "GCash" },
+    { id: "CEK-TR-0001", customer: "Juan Dela Cruz", date: "2026-04-15", total: 3200, method: "Cash" },
+    { id: "CEK-TR-0002", customer: "Maria Santos", date: "2026-04-16", total: 5400, method: "GCash" },
+    { id: "CEK-TR-0003", customer: "Pedro Reyes", date: "2026-04-17", total: 1800, method: "Cash" },
+    { id: "CEK-TR-0004", customer: "Ana Lopez", date: "2026-05-23", total: 6100, method: "GCash" },
+    { id: "CEK-TR-0001", customer: "Juan Dela Cruz", date: "2026-05-26", total: 3200, method: "Cash" },
+    { id: "CEK-TR-0002", customer: "Maria Santos", date: "2026-05-25", total: 5400, method: "GCash" },
+    { id: "CEK-TR-0003", customer: "Pedro Reyes", date: "2026-05-24", total: 1800, method: "Cash" },
+    { id: "CEK-TR-0004", customer: "Ana Lopez", date: "2026-05-23", total: 6100, method: "GCash" },
+];
 
-    if (typeEl) {
-        typeEl.addEventListener('change', (e) => {
-            reportType = e.target.value;
-            const monthContainer = document.getElementById('month-control');
-            if (monthContainer) {
-                monthContainer.classList.toggle('hidden', reportType !== 'monthly');
-            }
-            renderSales();
-        });
-    }
+let chart;
 
-    if (monthEl) {
-        monthEl.value = reportMonth;
-        monthEl.addEventListener('change', (e) => {
-            reportMonth = e.target.value;
-            renderSales();
-        });
-    }
+/*********************************
+ * INIT
+ *********************************/
+document.addEventListener("DOMContentLoaded", () => {
 
-    if (downloadBtn) {
-        downloadBtn.addEventListener('click', downloadReport);
-    }
-}
+    // Initial render
+    renderTable(salesData);
+    updateKPIs();
+    initChart();
 
-// 7. Filtering Logic for Reports
-function getFilteredSales() {
-    if (reportType === 'all') return sales;
+    // Setup features
+    setupDateFilters();
+    setupModal();
+    setupExport();
+});
 
-    return sales.filter(sale => {
-        const saleDate = new Date(sale.date);
-        if (reportType === 'monthly') {
-            const [year, month] = reportMonth.split('-').map(Number);
-            return saleDate.getFullYear() === year && (saleDate.getMonth() + 1) === month;
-        }
-        if (reportType === 'annual') {
-            return saleDate.getFullYear() === Number(reportYear);
-        }
-        return true;
-    });
-}
+/*********************************
+ * TABLE RENDER
+ *********************************/
+function renderTable(data) {
+    const tbody = document.getElementById("sales-body");
 
-// 8. Main Render Functions
-function renderAll() {
-    renderSummary();
-    renderSales();
-}
-
-function renderSummary() {
-    // Calculate totals from ALL sales (not just filtered)
-    const totalRevenue = sales.reduce((sum, s) => sum + s.total, 0);
-    const lowStockCount = inventory.filter(p => p.stock <= 10).length;
-
-    const revEl = document.getElementById('daily-revenue');
-    const ordEl = document.getElementById('total-orders');
-    const stockEl = document.getElementById('low-stock');
-
-    if (revEl) revEl.innerText = `₱${totalRevenue.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
-    if (ordEl) ordEl.innerText = sales.length;
-    if (stockEl) stockEl.innerText = lowStockCount;
-}
-
-function renderSales() {
-    const tbody = document.getElementById('sales-body');
-    if (!tbody) return;
-
-    const filtered = getFilteredSales();
-
-    if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 40px; color: #94a3b8;">No transaction records found for this period.</td></tr>`;
+    if (!data.length) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="5" style="padding:40px; text-align:center; color:#8d99ae;">
+                    No records found
+                </td>
+            </tr>
+        `;
         return;
     }
 
-    // Sort: Newest transactions at the top
-    const sorted = [...filtered].sort((a, b) => new Date(b.date) - new Date(a.date));
-
-    tbody.innerHTML = sorted.map(s => `
+    tbody.innerHTML = data.map(s => `
         <tr>
-            <td style="font-weight: 600; color: var(--brand-red);">#${s.id}</td>
+            <td>${s.id}</td>
+            <td>${s.customer}</td>
             <td>${s.date}</td>
-            <td style="max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-                ${s.items.map(i => `${i.qty}x ${i.name}`).join(', ')}
-            </td>
-            <td style="font-weight: 700;">₱${s.total.toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
-            <td>
-                <span style="text-transform: capitalize; display: flex; align-items: center; gap: 5px;">
-                    ${s.paymentMethod === 'cash' 
-                        ? '<i class="bx bx-money" style="color:#16a34a"></i> Cash' 
-                        : '<i class="bx bx-mobile-alt" style="color:#3b82f6"></i> ' + (s.platform || 'Digital')}
-                </span>
-            </td>
-            <td><span class="status-badge completed">Completed</span></td>
+            <td>₱${s.total.toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
+            <td>${s.method}</td>
         </tr>
-    `).join('');
+    `).join("");
 }
 
-// 9. PDF Report Generation (Using jsPDF)
-async function downloadReport() {
-    const { jsPDF } = window.jspdf;
-    if (!jsPDF) {
-        alert("PDF library not loaded. Please ensure jsPDF is included in your HTML.");
-        return;
-    }
+/*********************************
+ * DATE FILTER
+ *********************************/
+function setupDateFilters() {
+    const start = document.getElementById("start-date");
+    const end = document.getElementById("end-date");
 
-    const doc = new jsPDF('p', 'mm', 'a4');
-    const filtered = getFilteredSales();
-    const timestamp = new Date().toLocaleString();
+    function filter() {
+        const s = start.value;
+        const e = end.value;
 
-    // -- PDF Header --
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(22);
-    doc.setTextColor(184, 8, 2); // Brand Red
-    doc.text("CHICK-EN KIOSK", 15, 20);
-    
-    doc.setFontSize(12);
-    doc.setTextColor(100, 100, 100);
-    doc.text("SALES PERFORMANCE REPORT", 15, 28);
-    
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(9);
-    doc.text(`Filter Mode: ${reportType.toUpperCase()}`, 15, 35);
-    doc.text(`Generated On: ${timestamp}`, 15, 40);
-    doc.line(15, 45, 195, 45);
-
-    // -- Summary Stats --
-    const totalRev = filtered.reduce((sum, s) => sum + s.total, 0);
-    doc.setFont("helvetica", "bold");
-    doc.setTextColor(30, 41, 59);
-    doc.text(`Total Period Revenue: PHP ${totalRev.toLocaleString(undefined, {minimumFractionDigits: 2})}`, 15, 55);
-    doc.text(`Transactions Count: ${filtered.length}`, 15, 62);
-
-    // -- Table Drawing --
-    let y = 80;
-    doc.setFillColor(241, 245, 249);
-    doc.rect(15, y - 6, 180, 9, 'F');
-    
-    doc.setFontSize(10);
-    doc.text("Order ID", 17, y);
-    doc.text("Date/Time", 45, y);
-    doc.text("Payment Method", 100, y);
-    doc.text("Total Amount", 160, y);
-
-    y += 10;
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(9);
-    
-    filtered.forEach((s, index) => {
-        // Page break logic
-        if (y > 275) {
-            doc.addPage();
-            y = 20;
+        if (s && e && new Date(s) > new Date(e)) {
+            showAlert("Start date cannot be after end date", "error");
+            end.value = "";
+            return;
         }
 
-        doc.text(s.id, 17, y);
-        doc.text(s.date, 45, y);
-        doc.text(s.paymentMethod.toUpperCase(), 100, y);
-        doc.text(`PHP ${s.total.toFixed(2)}`, 160, y);
-        
-        // Horizontal line separator
-        doc.setDrawColor(241, 245, 249);
-        doc.line(15, y + 2, 195, y + 2);
-        
-        y += 10;
-    });
+        const filtered = salesData.filter(item => {
+            if (s && e) return item.date >= s && item.date <= e;
+            if (s) return item.date >= s;
+            if (e) return item.date <= e;
+            return true;
+        });
 
-    const fileName = `ChickEn_Sales_${reportType}_${new Date().toISOString().slice(0,10)}.pdf`;
-    doc.save(fileName);
+        renderTable(filtered);
+    }
+
+    start.addEventListener("change", filter);
+    end.addEventListener("change", filter);
+}
+
+/*********************************
+ * KPI
+ *********************************/
+function updateKPIs() {
+    const today = new Date().toISOString().split("T")[0];
+
+    const daily = salesData
+        .filter(s => s.date === today)
+        .reduce((sum, s) => sum + s.total, 0);
+
+    const monthly = salesData.reduce((sum, s) => sum + s.total, 0);
+
+    document.getElementById("daily-revenue").textContent =
+        "₱" + daily.toLocaleString(undefined, {minimumFractionDigits: 2});
+
+    document.getElementById("total-monthly-sales").textContent =
+        "₱" + monthly.toLocaleString(undefined, {minimumFractionDigits: 2});
+}
+
+/*********************************
+ * CHART
+ *********************************/
+function initChart() {
+    const canvas = document.getElementById("salesChart");
+    if (!canvas) return;
+
+    if (chart) chart.destroy();
+
+    chart = new Chart(canvas, {
+        type: "line",
+        data: {
+            labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+            datasets: [{
+                data: [3000, 4500, 3200, 6000, 4800, 7000, 5500],
+                borderColor: "#b60320",
+                backgroundColor: "rgba(217,4,41,0.1)",
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } }
+        }
+    });
+}
+
+/*********************************
+ * MODAL
+ *********************************/
+function setupModal() {
+    const modal = document.getElementById("daily-sales-modal");
+    const openBtn = document.getElementById("open-daily-modal");
+    const closeBtn = document.getElementById("close-modal");
+    const saveBtn = document.getElementById("save-sale");
+
+    openBtn.onclick = () => modal.classList.remove("hidden");
+    closeBtn.onclick = () => modal.classList.add("hidden");
+
+    saveBtn.onclick = () => {
+        const name = document.getElementById("customer-name").value.trim();
+        const amount = parseFloat(document.getElementById("sale-amount").value);
+        const method = document.getElementById("payment-method").value;
+
+        if (!name || isNaN(amount)) {
+            showAlert("Please complete all fields", "error");
+            return;
+        }
+
+        const newSale = {
+            id: "TXN-" + String(salesData.length + 1).padStart(3, "0"),
+            customer: name,
+            date: new Date().toISOString().split("T")[0],
+            total: amount,
+            method: method
+        };
+
+        salesData.unshift(newSale);
+
+        renderTable(salesData);
+        updateKPIs();
+
+        modal.classList.add("hidden");
+
+        // reset fields
+        document.getElementById("customer-name").value = "";
+        document.getElementById("sale-amount").value = "";
+
+        showAlert("Sale added!", "success");
+    };
+}
+
+/*********************************
+ * EXPORT PDF
+ *********************************/
+function setupExport() {
+    const btn = document.getElementById("download-report-btn");
+
+    btn.onclick = () => {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        doc.text("Sales Report", 15, 20);
+
+        let y = 30;
+
+        salesData.forEach(s => {
+            doc.text(`${s.id} | ${s.customer} | ${s.date} | ₱${s.total}`, 15, y);
+            y += 10;
+        });
+
+        doc.save("sales-report.pdf");
+    };
+}
+
+/*********************************
+ * ALERT
+ *********************************/
+function showAlert(message, type) {
+    const el = document.createElement("div");
+
+    el.style = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 12px 20px;
+        border-radius: 10px;
+        color: white;
+        font-weight: 600;
+        background: ${type === "error" ? "#b60320" : "#2ecc71"};
+        z-index: 9999;
+    `;
+
+    el.textContent = message;
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 3000);
 }

@@ -1,0 +1,440 @@
+/* ---------------- GLOBAL SETTINGS ---------------- */
+:root {
+    /* Primary Colors */
+    --brand-red: #d90429;
+    --brand-red-light: #ef233c;
+    --brand-yellow: #ffb703;
+    --brand-dark: #2b2d42;
+    
+    /* Neutral Colors */
+    --white: #ffffff;
+    --bg-light: #f8f9fa;
+    --text-main: #2b2d42;
+    --text-muted: #8d99ae;
+    --text-on-dark: #edf2f4;
+    
+    /* Utilities */
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    --card-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    --border-radius: 16px;
+    --input-bg: #f1f3f5;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-light);
+    height: 100vh;
+    color: var(--text-main);
+    overflow: hidden;
+}
+
+/* ---------------- LAYOUT ---------------- */
+.split-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* LEFT PANEL (Visual Section) */
+.image-section {
+    flex: 1.4;
+    background: url('https://thumbs.dreamstime.com/b/various-frozen-meat-cuts-including-chicken-beef-pork-fish-packed-trays-inside-freezer-drawer-white-background-ai-399698324.jpg') center/cover no-repeat;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 80px;
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(43, 45, 66, 0.2) 0%, rgba(43, 45, 66, 0.85) 100%);
+}
+
+.brand-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+}
+
+.brand-title {
+    font-size: 3.8rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+}
+
+.yellow {
+    color: var(--brand-yellow);
+    text-shadow: 0 0 20px rgba(255, 183, 3, 0.3);
+}
+
+.brand-description {
+    max-width: 450px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text-on-dark);
+    opacity: 0.9;
+}
+
+/* RIGHT PANEL (Interaction Section) */
+.action-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 40px;
+    background: var(--white);
+}
+
+/* ---------------- CARDS ---------------- */
+.content-card {
+    background: var(--white);
+    width: 100%;
+    max-width: 440px;
+    padding: 45px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    border: 1px solid #f1f3f5;
+}
+
+.card-header.center {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.card-header h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--brand-dark);
+    margin-bottom: 8px;
+}
+
+.card-header p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* ---------------- FORMS ---------------- */
+.input-group {
+    margin-bottom: 22px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    color: var(--text-muted);
+}
+
+.input-field {
+    display: flex;
+    align-items: center;
+    background: var(--input-bg);
+    border-radius: 12px;
+    padding: 12px 18px;
+    border: 2px solid transparent;
+    transition: var(--transition);
+}
+
+.input-field:focus-within {
+    border-color: var(--brand-red);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(217, 4, 41, 0.1);
+}
+
+.input-field i {
+    margin-right: 12px;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+}
+
+.input-field input {
+    border: none;
+    background: none;
+    width: 100%;
+    outline: none;
+    font-size: 1rem;
+    color: var(--brand-dark);
+    font-family: inherit;
+}
+
+.form-footer {
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+.form-footer a {
+    font-size: 0.85rem;
+    color: var(--brand-red);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.form-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ---------------- BUTTONS ---------------- */
+.primary-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--brand-red);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 15px rgba(217, 4, 41, 0.2);
+}
+
+.primary-btn:hover {
+    background: var(--brand-red-light);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 20px rgba(217, 4, 41, 0.3);
+}
+
+.primary-btn:active {
+    transform: translateY(0);
+}
+
+/* ---------------- ADMIN UTILITIES ---------------- */
+.admin-controls {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    max-width: 440px;
+}
+
+.control-btn {
+    flex: 1;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    border: 1px solid #edf2f7;
+    background: #ffffff;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.control-btn i {
+    font-size: 1.8rem;
+    color: var(--brand-dark);
+}
+
+.control-btn span {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--brand-dark);
+}
+
+.control-btn:hover {
+    transform: translateY(-5px);
+    border-color: var(--brand-yellow);
+    box-shadow: 0 10px 20px rgba(253, 218, 80, 0.2);
+    background: #fffdf5;
+}
+
+.control-btn:hover i {
+    color: var(--brand-red);
+}
+
+/* ---------------- MODALS ---------------- */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(43, 45, 66, 0.8);
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 24px;
+    width: 420px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.modal-content.wide {
+    width: 700px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.modal-header h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.close {
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    transition: 0.3s;
+}
+
+.close:hover {
+    color: var(--brand-red);
+    transform: rotate(90deg);
+}
+
+/* Modal Body Controls */
+.modal-body input,
+.modal-body select {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.modal-body input:focus,
+.modal-body select:focus {
+    outline: none;
+    border-color: var(--brand-red);
+}
+
+/* ---------------- DATA TABLES ---------------- */
+.table-scroll {
+    max-height: 400px;
+    overflow-y: auto;
+    border-radius: 12px;
+    border: 1px solid #edf2f7;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #f8f9fa;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    padding: 15px;
+    position: sticky;
+    top: 0;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #edf2f7;
+    font-size: 0.95rem;
+}
+
+tr:hover td {
+    background: #fdfdfd;
+}
+
+.del-btn {
+    color: var(--brand-red);
+    border: 2px solid var(--brand-red);
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+.del-btn:hover {
+    background: var(--brand-red);
+    color: white;
+}
+
+/* ---------------- TOAST ---------------- */
+#toastContainer {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    z-index: 9999;
+}
+
+.toast {
+    background: white;
+    padding: 16px 24px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-left: 6px solid var(--brand-red);
+    display: flex;
+    align-items: center;
+    animation: slideIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.toast.success { border-left-color: #22c55e; }
+.toast.warning { border-left-color: var(--brand-yellow); }
+
+.toast p {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* ---------------- ANIMATIONS ---------------- */
+@keyframes slideIn {
+    from {
+        transform: translateX(120%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+}
+
+@keyframes pop {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}

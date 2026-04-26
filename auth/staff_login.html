@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chick-en Kiosk | Staff Login</title>
+    <link rel="stylesheet" href="staff_login.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <img src="../assets/logo.png" alt="Logo">
+            <h1>Staff Access</h1>
+        </div>
+        <form id="staffForm">
+            <input type="text" id="staffUser" placeholder="Username" required>
+            <input type="password" id="staffPass" placeholder="Password" required>
+            <button type="submit">Login</button>
+            <a href="#" onclick="forgotPassword('staff')">Forgot Password?</a>
+        </form>
+    </div>
+    <script src="staff_login.js"></script>
+</body>
+</html>

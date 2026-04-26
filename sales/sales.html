@@ -3,134 +3,144 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chick-en Kiosk | Sales Analytics</title>
+    <title>Chick-en Kiosk | Sales</title>
+
+    <!-- ICONS -->
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <!-- FONT -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CHART -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- CSS -->
     <link rel="stylesheet" href="sales.css">
 </head>
+
 <body>
 
-    <div id="sidebar-container"></div>
+<!-- SIDEBAR -->
+<div id="sidebar-container"></div>
 
-    <main class="main-content">
-        <header class="sales-header">
-            <div>
-                <h1>Sales Analytics</h1>
-                <p class="subtitle">Track revenue, orders, and performance metrics</p>
+<main class="main-content">
+
+    <header class="top-header">
+
+        <!-- LEFT SIDE (TABLE COLUMN) -->
+        <div class="header-left">
+            <div class="title-section">
+                <h1>Sales Report</h1>
             </div>
-            <button id="download-report-btn" class="btn-primary">
-                <i class='bx bxs-file-pdf'></i> Export PDF Report
-            </button>
-        </header>
 
-        <section class="sales-summary">
-            <div class="summary-card">
-                <div class="card-icon revenue"><i class='bx bx-trending-up'></i></div>
-                <div class="card-info">
-                    <p>Total Revenue</p>
-                    <h2 id="daily-revenue">₱0.00</h2>
-                    <span class="trend up"><i class='bx bx-up-arrow-alt'></i> 12% vs last month</span>
+            <!-- DATES NOW HERE -->
+            <div class="filter-group">
+                <div class="input-wrapper">
+                    <label>Start Date</label>
+                    <input type="date" id="start-date" class="style-input">
+                </div>
+
+                <div class="input-wrapper">
+                    <label>End Date</label>
+                    <input type="date" id="end-date" class="style-input">
                 </div>
             </div>
+        </div>
 
-            <div class="summary-card">
-                <div class="card-icon orders"><i class='bx bx-shopping-bag'></i></div>
-                <div class="card-info">
-                    <p>Total Orders</p>
-                    <h2 id="total-orders">0</h2>
-                    <span class="trend up"><i class='bx bx-up-arrow-alt'></i> 5% today</span>
-                </div>
+        <!-- RIGHT SIDE (SIDEBAR COLUMN) -->
+        <div class="header-right">
+            <div class="button-group">
+                <button class="btn-secondary" id="open-daily-modal">
+                    <i class='bx bx-plus'></i> Add Sale
+                </button>
+
+                <button id="download-report-btn" class="btn-primary">
+                    <i class='bx bxs-file-pdf'></i> Export PDF
+                </button>
+            </div>
+        </div>
+
+    </header>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard-grid">
+
+        <!-- TABLE -->
+        <section class="table-card">
+
+            <div class="table-header">
+                <div class="col">Transaction ID</div>
+                <div class="col">Customer</div>
+                <div class="col">Date</div>
+                <div class="col">Amount</div>
+                <div class="col">Method</div>
             </div>
 
-            <div class="summary-card">
-                <div class="card-icon stock"><i class='bx bx-package'></i></div>
-                <div class="card-info">
-                    <p>Items Low on Stock</p>
-                    <h2 id="low-stock">0</h2>
-                    <span class="trend warning">Requires attention</span>
-                </div>
+            <div class="table-body-scroll">
+                <table class="main-table">
+                    <tbody id="sales-body"></tbody>
+                </table>
             </div>
+
         </section>
 
-        <div class="analytics-grid">
-            <section class="table-container">
-                <div class="table-header">
-                    <h3>Recent Transactions</h3>
-                    <div class="filter-bar">
-                        <select id="report-type">
-                            <option value="all">All Time</option>
-                            <option value="monthly">By Month</option>
-                            <option value="annual">By Year</option>
-                        </select>
-                        <div id="month-control" class="hidden">
-                            <input type="month" id="report-month">
-                        </div>
-                    </div>
-                </div>
+        <!-- RIGHT SIDEBAR -->
+        <aside class="stats-sidebar">
 
-                <div class="scroll-table">
-                    <table class="sales-table">
-                        <thead>
-                            <tr>
-                                <th>Order ID</th>
-                                <th>Date & Time</th>
-                                <th>Items Ordered</th>
-                                <th>Total Amount</th>
-                                <th>Method</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody id="sales-body">
-                            </tbody>
-                    </table>
+            <div class="glass-card">
+                <h3>Revenue Overview</h3>
+                <div class="chart-wrapper">
+                    <canvas id="salesChart"></canvas>
                 </div>
-            </section>
+            </div>
 
-            <aside class="side-panel">
-                <div class="stats-card">
-                    <h3>Top Selling Items</h3>
-                    <div class="top-item">
-                        <span>Fried Chicken Drumstick</span>
-                        <span class="item-count">42 sold</span>
-                    </div>
-                    <div class="top-item">
-                        <span>Chicken Inasal</span>
-                        <span class="item-count">38 sold</span>
-                    </div>
-                    <div class="top-item">
-                        <span>Crispy Isaw</span>
-                        <span class="item-count">25 sold</span>
-                    </div>
-                </div>
+            <div class="glass-card">
+                <p>Total Sales Today</p>
+                <h2 id="daily-revenue">₱0.00</h2>
+            </div>
 
-                <div class="stats-card">
-                    <h3>Payment Methods</h3>
-                    <div class="method-row">
-                        <div class="method-info">
-                            <span>Cash</span>
-                            <span>70%</span>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress-fill" style="width: 70%"></div>
-                        </div>
-                    </div>
-                    <div class="method-row">
-                        <div class="method-info">
-                            <span>G-Cash / Digital</span>
-                            <span>30%</span>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress-fill" style="width: 30%"></div>
-                        </div>
-                    </div>
-                </div>
-            </aside>
+            <div class="glass-card">
+                <p>Total Monthly Sales</p>
+                <h2 id="total-monthly-sales">₱0.00</h2>
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<!-- ✅ MODAL (HIDDEN BY DEFAULT — CORRECT) -->
+<div id="daily-sales-modal" class="modal hidden">
+    <div class="modal-box">
+
+        <div class="modal-head">
+            <h2>Add Sale</h2>
+            <button id="close-modal"><i class='bx bx-x'></i></button>
         </div>
-    </main>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    
-    <script src="sales.js"></script>
+        <div class="modal-body">
+            <input type="text" id="customer-name" placeholder="Customer Name">
+            <input type="number" id="sale-amount" placeholder="Amount">
+
+            <select id="payment-method">
+                <option value="Cash">Cash</option>
+                <option value="GCash">GCash</option>
+            </select>
+
+            <button id="save-sale" class="btn-primary">
+                Save Sale
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- IMPORTANT: jsPDF (you forgot this earlier) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<!-- JS -->
+<script src="sales.js"></script>
+
 </body>
 </html>

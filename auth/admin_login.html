@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chick-en Kiosk | Admin</title>
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin_login.css">
+</head>
+<body>
+
+<div class="split-container">
+
+    <!-- LEFT SIDE -->
+    <div class="image-section">
+        <div class="image-overlay"></div>
+
+        <div class="brand-content">
+            <h1 class="brand-title">Chick-en <span class="yellow">Kiosk</span></h1>
+            <p class="brand-description">
+                Admin control system for managing users and kiosk operations.
+            </p>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="action-section">
+
+        <!-- LOGIN PANEL -->
+        <div class="content-card">
+
+            <div class="card-header center">
+                <h2>Admin Login</h2>
+                <p>Optional access for admin identity</p>
+            </div>
+
+            <form id="adminLoginForm">
+
+                <div class="input-group">
+                    <label>Username</label>
+                    <div class="input-field">
+                        <i class='bx bx-user'></i>
+                        <input type="text" id="adminUser">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <div class="input-field">
+                        <i class='bx bx-lock-alt'></i>
+                        <input type="password" id="adminPass">
+                    </div>
+                </div>
+
+                <div class="form-footer">
+                    <a href="#">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Login <i class='bx bx-right-arrow-alt'></i>
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- 🔥 ADMIN CONTROLS OUTSIDE -->
+        <div class="admin-controls">
+
+            <button onclick="openModal('addModal')" class="control-btn">
+                <i class='bx bx-user-plus'></i>
+                <span>Add New User</span>
+            </button>
+
+            <button onclick="openModal('viewModal')" class="control-btn">
+                <i class='bx bx-group'></i>
+                <span>Manage Users</span>
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- ADD USER MODAL -->
+<div id="addModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Create User</h3>
+            <span class="close" onclick="closeModal('addModal')">&times;</span>
+        </div>
+
+        <div class="modal-body">
+            <input type="text" id="newUsername" placeholder="Username">
+            <select id="newRole">
+                <option value="Staff">Staff</option>
+                <option value="Admin">Admin</option>
+            </select>
+            <button onclick="saveUser()" class="primary-btn">Create</button>
+        </div>
+    </div>
+</div>
+
+<!-- VIEW USERS -->
+<div id="viewModal" class="modal">
+    <div class="modal-content wide">
+        <div class="modal-header">
+            <h3>User Management</h3>
+            <span class="close" onclick="closeModal('viewModal')">&times;</span>
+        </div>
+
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr><th>User</th><th>Role</th><th>Action</th></tr>
+                </thead>
+                <tbody id="userTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div id="toastContainer"></div>
+
+<script src="admin_login.js"></script>
+</body>
+</html>

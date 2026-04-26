@@ -2,7 +2,7 @@
 const sidebarHTML = `
 <aside class="sidebar">
     <div class="logo-section">
-        <img src="assets/logo.png" alt="Logo" class="brand-logo">
+        <img src="../assets/logo.png" alt="Logo" class="brand-logo">
         <div class="brand-names">
             <span class="name-top">Chick en</span>
             <span class="name-bottom">Kiosk</span>
@@ -10,16 +10,16 @@ const sidebarHTML = `
     </div>
     <nav class="nav-menu">
         <ul>
-            <li class="nav-item" data-page="index.html">
+            <li class="nav-item" data-page="dashboard.html">
                 <i class='bx bxs-grid-alt'></i> <span>Dashboard</span>
             </li>
-            <li class="nav-item" data-page="pos/pos.html">
+            <li class="nav-item" data-page="../pos/pos.html">
                 <i class='bx bxs-cart-add'></i> <span>POS</span>
             </li>
-            <li class="nav-item" data-page="inventory/inventory.html">
+            <li class="nav-item" data-page="../inventory/inventory.html">
                 <i class='bx bxs-package'></i> <span>Inventory</span>
             </li>
-            <li class="nav-item" data-page="sales/sales.html">
+            <li class="nav-item" data-page="../sales/sales.html">
                 <i class='bx bxs-bar-chart-alt-2'></i> <span>Sales</span>
             </li>
         </ul>
@@ -72,7 +72,7 @@ function setupNavigation() {
 // Fetch and Render Data from db.json
 async function loadDashboardData() {
     try {
-        const response = await fetch('db.json');
+        const response = await fetch('../db.json');
         const data = await response.json();
 
         renderStats(data.summary);

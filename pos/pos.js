@@ -10,10 +10,10 @@ const sidebarHTML = `
     </div>
     <nav class="nav-menu">
         <ul>
-            <li class="nav-item" data-page="../index.html">
+            <li class="nav-item" data-page="../dashboard/dashboard.html">
                 <i class='bx bxs-grid-alt'></i> <span>Dashboard</span>
             </li>
-            <li class="nav-item" data-page="../pos/pos.html">
+            <li class="nav-item" data-page="pos.html">
                 <i class='bx bxs-cart-add'></i> <span>POS</span>
             </li>
             <li class="nav-item" data-page="../inventory/inventory.html">
