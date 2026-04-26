@@ -13,7 +13,7 @@ const sidebarHTML = `
 
     <nav class="nav-menu">
         <ul>
-            <li class="nav-item" data-page="dashboard.html">
+            <li class="nav-item" data-page="../dashboard/dashboard.html">
                 <i class='bx bxs-grid-alt'></i> <span>Dashboard</span>
             </li>
             <li class="nav-item" data-page="../pos/pos.html">

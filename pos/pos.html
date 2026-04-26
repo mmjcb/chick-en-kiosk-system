@@ -21,18 +21,28 @@
                         <i class='bx bx-search'></i>
                         <input type="text" id="product-search" placeholder="Search products...">
                     </div>
+                    
                     <select id="type-filter" style="padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 8px; font-family: 'Poppins', sans-serif; background: white; cursor: pointer;">
                         <option value="all">All Types</option>
                         <option value="processed">Processed Food</option>
                         <option value="wholesale">Wholesale</option>
                     </select>
+
+                    <select id="sort-filter" style="padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 8px; font-family: 'Poppins', sans-serif; background: white; cursor: pointer;">
+                        <option value="name-asc">Sort by Name (A-Z)</option>
+                        <option value="name-desc">Sort by Name (Z-A)</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="stock-low">Stock: Low to High</option>
+                        <option value="id-asc">ID Number</option>
+                    </select>
                 </div>
                 <div class="category-filters" id="category-filters">
                     <button class="filter-btn active" data-category="all">All</button>
-                    <button class="filter-btn" data-category="Poultry">Poultry</button>
-                    <button class="filter-btn" data-category="Organs">Organs</button>
-                    <button class="filter-btn" data-category="Pork">Pork</button>
-                    <button class="filter-btn" data-category="Processed">Processed</button>
+                    <button class="filter-btn" data-category="poultry">Poultry</button>
+                    <button class="filter-btn" data-category="organs">Organs</button>
+                    <button class="filter-btn" data-category="pork">Pork</button>
+                    <button class="filter-btn" data-category="processed">Processed</button>
                 </div>
             </div>
             <div class="product-grid" id="product-grid"></div>
@@ -41,7 +51,7 @@
         <section class="order-panel">
             <div class="order-header">
                 <h3>Current Order</h3>
-                <button class="btn-void" id="void-order"><i class='bx bx-trash'></i> Clear</button>
+                <button class="btn-void" id="void-order"><i class='bx bx-trash'></i> Void Order</button>
             </div>
 
             <div class="cart-scroll-area">

@@ -1,33 +1,39 @@
 {
   "inventory": [
-    { "id": 1, "name": "Dressed Chicken", "price": 185, "category": "Poultry", "stock": 45 },
-    { "id": 2, "name": "Dcut", "price": 190, "category": "Poultry", "stock": 30 },
-    { "id": 3, "name": "Dressed Chicken Magnolia", "price": 185, "category": "Poultry", "stock": 20 },
-    { "id": 4, "name": "Liver", "price": 260, "category": "Organs", "stock": 15 },
-    { "id": 5, "name": "Gizzard", "price": 160, "category": "Organs", "stock": 18 },
-    { "id": 6, "name": "Head", "price": 60, "category": "Organs", "stock": 50 },
-    { "id": 7, "name": "Feet", "price": 100, "category": "Organs", "stock": 40 },
-    { "id": 8, "name": "Small Intestine", "price": 100, "category": "Organs", "stock": 25 },
-    { "id": 9, "name": "Proven", "price": 100, "category": "Organs", "stock": 22 },
-    { "id": 10, "name": "Neck", "price": 125, "category": "Poultry", "stock": 35 },
-    { "id": 11, "name": "Drumstick", "price": 225, "category": "Poultry", "stock": 12 },
-    { "id": 12, "name": "Wings", "price": 225, "category": "Poultry", "stock": 10 },
-    { "id": 13, "name": "Thigh", "price": 225, "category": "Poultry", "stock": 15 },
-    { "id": 14, "name": "Breast", "price": 225, "category": "Poultry", "stock": 8 },
-    { "id": 15, "name": "Soupack", "price": 125, "category": "Poultry", "stock": 20 },
-    { "id": 16, "name": "Pork Mask", "price": 185, "category": "Pork", "stock": 15 },
-    { "id": 17, "name": "Pork Jowl", "price": 240, "category": "Pork", "stock": 12 },
-    { "id": 18, "name": "Pork Belly", "price": 280, "category": "Pork", "stock": 5 },
-    { "id": 19, "name": "Rosary Bone", "price": 185, "category": "Pork", "stock": 20 },
-    { "id": 20, "name": "Pork Liver", "price": 175, "category": "Pork", "stock": 10 },
-    { "id": 21, "name": "Chorizo Jumbo", "price": 125, "category": "Processed", "stock": 60 },
-    { "id": 22, "name": "Ready to Cook Fried Chicken 1kg", "price": 245, "category": "Processed", "stock": 25 }
+    { "id": "1", "name": "Dressed Chicken", "price": 185, "category": "Poultry", "type": "processed", "stock": 45 },
+    { "id": "2", "name": "Dcut", "price": 190, "category": "Poultry", "type": "processed", "stock": 30 },
+    { "id": "3", "name": "Dressed Chicken Magnolia", "price": 185, "category": "Poultry", "type": "processed", "stock": 20 },
+    
+    { "id": "4", "name": "Liver", "price": 260, "category": "Organs", "type": "processed", "stock": 15 },
+    { "id": "5", "name": "Gizzard", "price": 160, "category": "Organs", "type": "processed", "stock": 18 },
+    { "id": "6", "name": "Head", "price": 60, "category": "Organs", "type": "processed", "stock": 50 },
+    { "id": "7", "name": "Feet", "price": 100, "category": "Organs", "type": "processed", "stock": 40 },
+    { "id": "8", "name": "Small Intestine", "price": 100, "category": "Organs", "type": "processed", "stock": 25 },
+    { "id": "9", "name": "Proven", "price": 100, "category": "Organs", "type": "processed", "stock": 22 },
+
+    { "id": "10", "name": "Neck", "price": 125, "category": "Poultry", "type": "processed", "stock": 35 },
+    { "id": "11", "name": "Drumstick", "price": 225, "category": "Poultry", "type": "processed", "stock": 12 },
+    { "id": "12", "name": "Wings", "price": 225, "category": "Poultry", "type": "processed", "stock": 10 },
+    { "id": "13", "name": "Thigh", "price": 225, "category": "Poultry", "type": "processed", "stock": 15 },
+    { "id": "14", "name": "Breast", "price": 225, "category": "Poultry", "type": "processed", "stock": 8 },
+    { "id": "15", "name": "Soupack", "price": 125, "category": "Poultry", "type": "processed", "stock": 20 },
+
+    { "id": "16", "name": "Pork Mask", "price": 185, "category": "Pork", "type": "processed", "stock": 15 },
+    { "id": "17", "name": "Pork Jowl", "price": 240, "category": "Pork", "type": "processed", "stock": 12 },
+    { "id": "18", "name": "Pork Belly", "price": 280, "category": "Pork", "type": "processed", "stock": 5 },
+    { "id": "19", "name": "Rosary Bone", "price": 185, "category": "Pork", "type": "processed", "stock": 20 },
+    { "id": "20", "name": "Pork Liver", "price": 175, "category": "Pork", "type": "processed", "stock": 10 },
+
+    { "id": "21", "name": "Chorizo Jumbo", "price": 125, "category": "Processed", "type": "processed", "stock": 60 },
+    { "id": "22", "name": "Ready to Cook Fried Chicken 1kg", "price": 245, "category": "Processed", "type": "processed", "stock": 25 }
   ],
+
   "recent_sales": [
     { "id": "CK-1001", "time": "08:30 AM", "items": "Pork Belly, Extra Rice", "total": 300, "status": "Paid" },
     { "id": "CK-1002", "time": "09:15 AM", "items": "Drumstick (x2)", "total": 450, "status": "Paid" },
     { "id": "CK-1003", "time": "10:05 AM", "items": "Wings, Liver", "total": 485, "status": "Pending" }
   ],
+
   "summary": {
     "daily_revenue": 1235.00,
     "total_orders": 3,

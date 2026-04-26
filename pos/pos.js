@@ -1,19 +1,22 @@
-// 1. Sidebar HTML Component (STAYS UNCHANGED)
+/*********************************
+ * SIDEBAR (STATIONARY UI)
+ *********************************/
 const sidebarHTML = `
 <aside class="sidebar">
     <div class="logo-section">
-        <img src="../assets/logo.png" alt="Logo" class="brand-logo">
+        <img src="../assets/logo.png" class="brand-logo">
         <div class="brand-names">
             <span class="name-top">Chick en</span>
             <span class="name-bottom">Kiosk</span>
         </div>
     </div>
+
     <nav class="nav-menu">
         <ul>
             <li class="nav-item" data-page="../dashboard/dashboard.html">
                 <i class='bx bxs-grid-alt'></i> <span>Dashboard</span>
             </li>
-            <li class="nav-item" data-page="pos.html">
+            <li class="nav-item active" data-page="../pos/pos.html">
                 <i class='bx bxs-cart-add'></i> <span>POS</span>
             </li>
             <li class="nav-item" data-page="../inventory/inventory.html">
@@ -24,9 +27,10 @@ const sidebarHTML = `
             </li>
         </ul>
     </nav>
+
     <div class="sidebar-footer">
         <div class="user-profile">
-            <img src="https://ui-avatars.com/api/?name=Admin&background=fdda50&color=4b3b10" alt="User">
+            <div class="avatar" style="width:40px; height:40px; background:#ffb703; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#000; font-weight:bold;">A</div>
             <div class="user-info">
                 <span class="user-name">Manager</span>
                 <span class="user-role">Administrator</span>
@@ -36,13 +40,33 @@ const sidebarHTML = `
 </aside>
 `;
 
+document.addEventListener("DOMContentLoaded", () => {
+
+    // Inject Sidebar
+    const container = document.getElementById("sidebar-container");
+    if (container) {
+        container.innerHTML = sidebarHTML;
+        setupNavigation();
+    }
+});
+
+/*********************************
+ * NAVIGATION ACTIVE STATE
+ *********************************/
 function setupNavigation() {
-    const currentPath = "../" + window.location.pathname.substring(1);
-    const navItems = document.querySelectorAll('.nav-item');
+    const current = window.location.pathname.split("/").pop();
+    const navItems = document.querySelectorAll(".nav-item");
+
     navItems.forEach(item => {
-        const page = item.getAttribute('data-page');
-        if (currentPath.includes(page.replace('..', ''))) item.classList.add('active');
-        item.addEventListener('click', () => { window.location.href = page; });
+        const page = item.getAttribute("data-page");
+
+        if (current === page || (current === "" && page.includes("dashboard"))) {
+            item.classList.add("active");
+        }
+
+        item.addEventListener("click", () => {
+            window.location.href = page;
+        });
     });
 }
 
@@ -71,15 +95,36 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 async function loadProducts() {
     try {
+        console.log("📡 Fetching db.json FIRST...");
+
+        const res = await fetch('../db.json');
+
+        if (!res.ok) throw new Error("Fetch failed");
+
+        const data = await res.json();
+        console.log("📦 JSON loaded:", data);
+
+        // ALWAYS use db.json as source of truth
+        products = data.inventory || [];
+
+        // Save to localStorage (optional cache)
+        localStorage.setItem('inventory', JSON.stringify(products));
+
+        console.log("✅ Loaded from db.json (fresh)");
+
+    } catch (err) {
+        console.warn("⚠️ Failed to fetch db.json, using localStorage fallback");
+
         const stored = localStorage.getItem('inventory');
+
         if (stored) {
             products = JSON.parse(stored);
+            console.log("✅ Loaded from localStorage fallback:", products);
         } else {
-            const res = await fetch('../db.json');
-            const data = await res.json();
-            products = data.inventory;
+            console.error("❌ No data available at all");
+            products = [];
         }
-    } catch (err) { console.error(err); }
+    }
 }
 
 function setupEventListeners() {
@@ -162,46 +207,91 @@ function setupEventListeners() {
 
 function renderProducts() {
     const grid = document.getElementById('product-grid');
-    const filtered = products.filter(p =>
-        (currentCategory === "all" || p.category === currentCategory) &&
-        (currentType === "all" || (p.type || 'processed') === currentType) &&
-        p.name.toLowerCase().includes(currentSearch)
-    );
+    const sortValue = document.getElementById('sort-filter').value; // Get the current sort selection
 
+    // 1. FILTERING
+    let filtered = products.filter(p => {
+        const category = (p.category || "").toLowerCase().trim();
+        const type = (p.type || "processed").toLowerCase();
+        const search = (p.name || "").toLowerCase();
+
+        return (
+            (currentCategory === "all" || category === currentCategory.toLowerCase()) &&
+            (currentType === "all" || type === currentType.toLowerCase()) &&
+            search.includes(currentSearch)
+        );
+    });
+
+    // 2. SORTING (New logic added here)
+    filtered.sort((a, b) => {
+        switch (sortValue) {
+            case 'name-asc':
+                return a.name.localeCompare(b.name);
+            case 'name-desc':
+                return b.name.localeCompare(a.name);
+            case 'price-low':
+                return a.price - b.price;
+            case 'price-high':
+                return b.price - a.price;
+            case 'stock-low':
+                return a.stock - b.stock;
+            case 'id-asc':
+                return a.id - b.id;
+            default:
+                return 0;
+        }
+    });
+
+    // 3. RENDERING
     grid.innerHTML = filtered.map(p => {
         const disabled = p.stock <= 0;
         const isWholesale = (p.type === 'wholesale');
         const typeLabel = isWholesale ? '(per kg)' : '';
-        
+
         return `
-        <div class="product-card" style="${disabled ? 'opacity:0.5;' : ''}" onclick="${disabled ? '' : `addToCart(${p.id})`}">
+        <div class="product-card ${disabled ? 'disabled' : ''}" data-id="${p.id}">
             <div class="product-img"><i class='bx bx-package'></i></div>
             <h4>${p.name}</h4>
             <p class="price">₱${p.price.toFixed(2)} ${typeLabel}</p>
             <small>${disabled ? 'Out of Stock' : `Stock: ${p.stock}`}</small>
         </div>`;
     }).join('');
+
+    // ✅ ADD EVENT LISTENERS AFTER RENDER
+    document.querySelectorAll('.product-card').forEach(card => {
+        if (!card.classList.contains('disabled')) {
+            card.addEventListener('click', () => {
+                const id = parseInt(card.dataset.id);
+                addToCart(id);
+            });
+        }
+    });
 }
 
 function addToCart(id) {
-    const product = products.find(p => p.id === id);
-    const item = cart.find(i => i.id === id);
-    
+    const product = products.find(p => String(p.id) === String(id));
+
+    if (!product) {
+        console.error("❌ Product not found for ID:", id, products);
+        return;
+    }
+
+    const item = cart.find(i => String(i.id) === String(id));
+
     if (product.type === 'wholesale') {
-        // For wholesale, default to 500g
         if (item) {
             item.weight += 500;
         } else {
             cart.push({ ...product, weight: 500, qty: 1 });
         }
     } else {
-        // For processed, qty is in units
         if (item) {
             if (item.qty < product.stock) item.qty++;
         } else {
             cart.push({ ...product, qty: 1 });
         }
     }
+
     updateUI();
 }
 
@@ -325,7 +415,7 @@ function validateGCashReference() {
 
     if (errors.length > 0) {
         gcashError.innerText = errors.join('. ');
-        gcashError.style.color = '#e74c3c';
+        gcashError.style.color = '#b60320';
         confirmRefBtn.disabled = true;
         return false;
     } else {
