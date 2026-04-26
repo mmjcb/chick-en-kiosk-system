@@ -1,7 +1,6 @@
 /* ================= ROOT ================= */
 :root {
     --brand-red: #b60320;
-    --brand-red-dark: #b60320;
     --brand-dark: #2b2d42;
     --brand-yellow: #ffb703;
     --sidebar-dark: #121212;
@@ -203,7 +202,7 @@ body {
 }
 
 .btn-primary:hover {
-    background: var(--brand-red-dark);
+    background: var(--brand-red);
 }
 
 .btn-secondary {

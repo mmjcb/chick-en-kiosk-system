@@ -1,8 +1,7 @@
 /* ---------------- GLOBAL SETTINGS ---------------- */
 :root {
     /* Primary Colors */
-    --brand-red: #d90429;
-    --brand-red-light: #ef233c;
+    --brand-red: #b60320;
     --brand-yellow: #ffb703;
     --brand-dark: #2b2d42;
     
@@ -206,7 +205,7 @@ body {
 }
 
 .primary-btn:hover {
-    background: var(--brand-red-light);
+    background: var(--brand-red);
     transform: translateY(-2px);
     box-shadow: 0 12px 20px rgba(217, 4, 41, 0.3);
 }

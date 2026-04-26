@@ -1,16 +1,19 @@
-// 1. Sidebar HTML Component
+/*********************************
+ * SIDEBAR (STATIONARY UI)
+ *********************************/
 const sidebarHTML = `
 <aside class="sidebar">
     <div class="logo-section">
-        <img src="../assets/logo.png" alt="Logo" class="brand-logo">
+        <img src="../assets/logo.png" class="brand-logo">
         <div class="brand-names">
             <span class="name-top">Chick en</span>
             <span class="name-bottom">Kiosk</span>
         </div>
     </div>
+
     <nav class="nav-menu">
         <ul>
-            <li class="nav-item" data-page="dashboard.html">
+            <li class="nav-item active" data-page="dashboard.html">
                 <i class='bx bxs-grid-alt'></i> <span>Dashboard</span>
             </li>
             <li class="nav-item" data-page="../pos/pos.html">
@@ -24,9 +27,10 @@ const sidebarHTML = `
             </li>
         </ul>
     </nav>
+
     <div class="sidebar-footer">
         <div class="user-profile">
-            <img src="https://ui-avatars.com/api/?name=Admin&background=fdda50&color=4b3b10" alt="User">
+            <div class="avatar" style="width:40px; height:40px; background:#ffb703; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#000; font-weight:bold;">A</div>
             <div class="user-info">
                 <span class="user-name">Manager</span>
                 <span class="user-role">Administrator</span>
@@ -36,14 +40,38 @@ const sidebarHTML = `
 </aside>
 `;
 
-// 2. Main Logic
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", () => {
+
     // Inject Sidebar
-    const container = document.getElementById('sidebar-container');
+    const container = document.getElementById("sidebar-container");
     if (container) {
         container.innerHTML = sidebarHTML;
         setupNavigation();
     }
+});
+
+/*********************************
+ * NAVIGATION ACTIVE STATE
+ *********************************/
+function setupNavigation() {
+    const current = window.location.pathname.split("/").pop();
+    const navItems = document.querySelectorAll(".nav-item");
+
+    navItems.forEach(item => {
+        const page = item.getAttribute("data-page");
+
+        if (current === page || (current === "" && page.includes("dashboard"))) {
+            item.classList.add("active");
+        }
+
+        item.addEventListener("click", () => {
+            window.location.href = page;
+        });
+    });
+}
+
+// 2. Main Logic
+document.addEventListener('DOMContentLoaded', () => {
 
     // Initialize Dashboard Data
     loadDashboardData();

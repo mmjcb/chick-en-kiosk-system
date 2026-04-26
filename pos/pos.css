@@ -2,7 +2,7 @@
    1. GLOBAL VARIABLES & RESET
    ========================================= */
 :root {
-    --brand-red: #b80802;
+    --brand-red: #b60320;
     --brand-yellow: #fdda50;
     --sidebar-dark: #121212;
     --brand-dark: #1a1a1a;
@@ -90,7 +90,7 @@ body {
 .nav-item.active {
     background: var(--brand-red);
     color: var(--white);
-    box-shadow: 0 4px 15px rgba(184, 8, 2, 0.4);
+    box-shadow: 0 4px 15px var(--brand-red);
 }
 
 .sidebar-footer { margin-top: auto; }
@@ -112,6 +112,7 @@ body {
 
 .user-name { font-size: 0.9rem; font-weight: 600; display: block; }
 .user-role { font-size: 0.75rem; color: var(--text-muted); }
+
 
 /* =========================================
    3. MAIN CONTENT LAYOUT
