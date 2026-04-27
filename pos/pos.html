@@ -79,6 +79,14 @@
         <div class="modal-content">
             <h3><i class='bx bx-cart-check'></i> Checkout</h3>
 
+            <!-- CUSTOMER NAME -->
+            <div class="section-block">
+                <label>Customer Name</label>
+                <div class="input-wrapper">
+                    <input type="text" id="customer-name" placeholder="Enter customer name">
+                </div>
+            </div>
+
             <!-- PAYMENT METHOD -->
             <div class="section-block">
                 <label>Payment Method</label>
@@ -160,6 +168,18 @@
             <div class="modal-actions">
                 <button onclick="closeReceiptModal()" class="btn-secondary">Close</button>
                 <button onclick="window.print()" class="btn-primary">Print Receipt</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGOUT CONFIRMATION MODAL -->
+    <div id="logout-modal" class="modal">
+        <div class="modal-content">
+            <h3><i class='bx bx-log-out'></i> Confirm Logout</h3>
+            <p>Are you sure you want to logout?</p>
+            <div class="modal-actions">
+                <button onclick="closeLogoutModal()" class="btn-secondary">Cancel</button>
+                <button onclick="confirmLogout()" class="btn-primary">Logout</button>
             </div>
         </div>
     </div>

@@ -29,7 +29,7 @@ const sidebarHTML = `
     </nav>
 
     <div class="sidebar-footer">
-        <div class="user-profile">
+        <div class="user-profile" onclick="logout()">
             <div class="avatar" style="width:40px; height:40px; background:#ffb703; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#000; font-weight:bold;">A</div>
             <div class="user-info">
                 <span class="user-name">Manager</span>
@@ -193,4 +193,13 @@ function updateTime() {
     const now = new Date();
     timeDisplay.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     dateDisplay.textContent = now.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+
+/* =============================
+   LOGOUT
+============================= */
+function logout() {
+    if (confirm("Are you sure you want to logout?")) {
+        window.location.href = "../auth/login_type.html";
+    }
 }

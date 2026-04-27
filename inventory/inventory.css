@@ -102,6 +102,13 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.user-profile:hover {
+    background: #2a2a2a;
+    transform: translateY(-2px);
 }
 
 .user-profile img {
@@ -492,8 +499,8 @@ body {
 }
 
 .upload-preview img {
-    width: 100px;
-    height: 100px;
+    width: 120px;
+    height: 120px;
     object-fit: cover;
     border-radius: 16px;
     border: 1px solid #e2e8f0;

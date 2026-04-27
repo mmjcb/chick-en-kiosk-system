@@ -100,16 +100,14 @@ body, html {
     display: flex;
     align-items: center;
     gap: 10px;
+    cursor: pointer;
+    transition: var(--transition);
 }
 
-.user-profile img {
-    width: 35px;
-    border-radius: 8px;
-    border: 2px solid var(--brand-yellow);
+.user-profile:hover {
+    background: #2a2a2a;
+    transform: translateY(-2px);
 }
-
-.user-name { font-size: 0.9rem; font-weight: 600; display: block; }
-.user-role { font-size: 0.75rem; color: var(--text-muted); }
 
 /* --- MAIN CONTENT & SPACING --- */
 .main-content {

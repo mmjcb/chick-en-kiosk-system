@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chick-en Kiosk | Login</title>
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin_login.css">
+</head>
+<body>
+
+<div class="split-container">
+
+    <!-- LEFT SIDE -->
+    <div class="image-section">
+        <div class="image-overlay"></div>
+
+        <div class="brand-content">
+            <h1 class="brand-title">Chick-en <span class="yellow">Kiosk</span></h1>
+            <p class="brand-description">
+                Point of Sale system for efficient daily operations.
+            </p>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="action-section">
+
+        <!-- LOGIN CHOICE PANEL -->
+        <div class="content-card">
+
+            <div class="card-header center">
+                <h2>Welcome</h2>
+            </div>
+
+            <div class="choice-buttons">
+                <button onclick="window.location.href='admin_login.html'" class="choice-btn admin-btn">
+                    <i class='bx bx-shield-alt-2'></i>
+                    <span>Admin Login</span>
+                </button>
+
+                <button onclick="window.location.href='staff_login.html'" class="choice-btn staff-btn">
+                    <i class='bx bx-user'></i>
+                    <span>Staff Login</span>
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<style>
+.choice-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.choice-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    color: white;
+}
+
+.admin-btn {
+    background: var(--brand-red);
+}
+
+.admin-btn:hover {
+    background: #960702;
+    transform: translateY(-2px);
+}
+
+.staff-btn {
+    background: var(--brand-yellow);
+    color: var(--brand-dark);
+}
+
+.staff-btn:hover {
+    background: #e6a502;
+    transform: translateY(-2px);
+}
+
+.choice-btn i {
+    font-size: 1.2rem;
+}
+</style>
+
+</body>
+</html>

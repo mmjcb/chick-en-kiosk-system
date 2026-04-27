@@ -102,6 +102,13 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.user-profile:hover {
+    background: #2a2a2a;
+    transform: translateY(-2px);
 }
 
 .user-profile img {
@@ -813,6 +820,7 @@ body.modal-open .sidebar {
     display: flex;
     gap: 10px;
     margin-top: 14px;
+    align-items: center;
 }
 
 /* UPDATED BUTTON BASE */

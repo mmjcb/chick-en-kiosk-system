@@ -29,7 +29,7 @@ const sidebarHTML = `
     </nav>
 
     <div class="sidebar-footer">
-        <div class="user-profile">
+        <div class="user-profile" onclick="logout()">
             <div class="avatar" style="width:40px; height:40px; background:#ffb703; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#000; font-weight:bold;">A</div>
             <div class="user-info">
                 <span class="user-name">Manager</span>
@@ -74,18 +74,18 @@ function setupNavigation() {
  * DATA
  *********************************/
 let salesData = [
-    { id: "CEK-TR-0001", customer: "Juan Dela Cruz", date: "2026-04-1", total: 3200, method: "Cash" },
-    { id: "CEK-TR-0002", customer: "Maria Santos", date: "2026-04-3", total: 5400, method: "GCash" },
-    { id: "CEK-TR-0003", customer: "Pedro Reyes", date: "2026-04-5", total: 1800, method: "Cash" },
-    { id: "CEK-TR-0004", customer: "Ana Lopez", date: "2026-04-7", total: 6100, method: "GCash" },
-    { id: "CEK-TR-0001", customer: "Juan Dela Cruz", date: "2026-04-15", total: 3200, method: "Cash" },
-    { id: "CEK-TR-0002", customer: "Maria Santos", date: "2026-04-16", total: 5400, method: "GCash" },
-    { id: "CEK-TR-0003", customer: "Pedro Reyes", date: "2026-04-17", total: 1800, method: "Cash" },
-    { id: "CEK-TR-0004", customer: "Ana Lopez", date: "2026-05-23", total: 6100, method: "GCash" },
-    { id: "CEK-TR-0001", customer: "Juan Dela Cruz", date: "2026-05-26", total: 3200, method: "Cash" },
-    { id: "CEK-TR-0002", customer: "Maria Santos", date: "2026-05-25", total: 5400, method: "GCash" },
-    { id: "CEK-TR-0003", customer: "Pedro Reyes", date: "2026-05-24", total: 1800, method: "Cash" },
-    { id: "CEK-TR-0004", customer: "Ana Lopez", date: "2026-05-23", total: 6100, method: "GCash" },
+    { id: "CEK-TR-0001", customer: "Juan Dela Cruz", branch: "Sambag", date: "2026-04-1", total: 3200, method: "Cash" },
+    { id: "CEK-TR-0002", customer: "Maria Santos", branch: "Sambag", date: "2026-04-3", total: 5400, method: "GCash" },
+    { id: "CEK-TR-0003", customer: "Pedro Reyes", branch: "Sambag", date: "2026-04-5", total: 1800, method: "Cash" },
+    { id: "CEK-TR-0004", customer: "Ana Lopez", branch: "Sambag", date: "2026-04-7", total: 6100, method: "GCash" },
+    { id: "CEK-TR-0001", customer: "Juan Dela Cruz", branch: "Sambag", date: "2026-04-15", total: 3200, method: "Cash" },
+    { id: "CEK-TR-0002", customer: "Maria Santos", branch: "Sambag", date: "2026-04-16", total: 5400, method: "GCash" },
+    { id: "CEK-TR-0003", customer: "Pedro Reyes", branch: "Sambag", date: "2026-04-17", total: 1800, method: "Cash" },
+    { id: "CEK-TR-0004", customer: "Ana Lopez", branch: "Sambag", date: "2026-05-23", total: 6100, method: "GCash" },
+    { id: "CEK-TR-0001", customer: "Juan Dela Cruz", branch: "Sambag", date: "2026-05-26", total: 3200, method: "Cash" },
+    { id: "CEK-TR-0002", customer: "Maria Santos", branch: "Sambag", date: "2026-05-25", total: 5400, method: "GCash" },
+    { id: "CEK-TR-0003", customer: "Pedro Reyes", branch: "Sambag", date: "2026-05-24", total: 1800, method: "Cash" },
+    { id: "CEK-TR-0004", customer: "Ana Lopez", branch: "Sambag", date: "2026-05-23", total: 6100, method: "GCash" },
 ];
 
 let chart;
@@ -126,7 +126,8 @@ function renderTable(data) {
     tbody.innerHTML = data.map(s => `
         <tr>
             <td>${s.id}</td>
-            <td>${s.branch ? s.branch + ' - ' : ''}${s.customer}</td>
+            <td>${s.customer}</td>
+            <td>${s.branch || ''}</td>
             <td>${s.date}</td>
             <td>₱${s.total.toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
             <td>${s.method}</td>
@@ -307,4 +308,21 @@ function showAlert(message, type) {
     document.body.appendChild(el);
 
     setTimeout(() => el.remove(), 3000);
+}
+
+/* =============================
+   LOGOUT
+============================= */
+function logout() {
+    document.getElementById('logout-modal').style.display = 'flex';
+    document.body.classList.add('modal-open');
+}
+
+function closeLogoutModal() {
+    document.getElementById('logout-modal').style.display = 'none';
+    document.body.classList.remove('modal-open');
+}
+
+function confirmLogout() {
+    window.location.href = "../auth/login_type.html";
 }

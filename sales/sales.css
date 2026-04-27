@@ -103,6 +103,8 @@ body {
     display: flex;
     align-items: center;
     gap: 5px;
+    cursor: pointer;
+    transition: var(--transition);
 }
 
 .user-profile img {
@@ -157,6 +159,7 @@ body {
     padding: 8px 15px;
     border-radius: 12px;
     border: 1px solid #e5e7eb;
+    height: 52px; /* Match button height */
 }
 
 .input-wrapper {
@@ -238,7 +241,7 @@ body {
 /* HEADER */
 .table-header {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1.3fr 1fr 1.2fr 1fr 1fr;
     background: var(--brand-red);
     padding: 16px 20px;
 }
@@ -247,6 +250,7 @@ body {
     color: white;
     font-size: 12px;
     font-weight: 700;
+    text-align: center;
 }
 
 /* BODY */
@@ -261,7 +265,7 @@ body {
 
 .main-table tr {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+    grid-template-columns: 1.3fr 1.3fr 1fr 1.3fr 1fr 1fr;
 }
 
 .main-table td {
@@ -317,35 +321,97 @@ body {
     display: none !important;
 }
 
-.modal {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.5);
+.modal { 
+    display: none; position: fixed; inset: 0; 
+    background: rgba(0,0,0,0.6); justify-content: center; 
+    align-items: center; z-index: 2000; backdrop-filter: blur(3px);
+}
+.modal-content { 
+    background: white; width: min(380px, calc(100% - 32px)); 
+    padding: 28px; border-radius: 20px; max-height: 90vh; overflow-y: auto;
+    scrollbar-width: none; -ms-overflow-style: none;
+}
+
+.modal-content::-webkit-scrollbar {
+    display: none;
+}
+
+body.modal-open .main-content,
+body.modal-open .sidebar {
+    filter: blur(4px);
+}
+
+.modal-actions {
     display: flex;
-    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
     align-items: center;
 }
 
-.modal-box {
-    width: 400px;
-    background: white;
-    border-radius: 16px;
-    overflow: hidden;
+/* UPDATED BUTTON BASE */
+.btn-primary,
+.btn-secondary {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    padding: 0 15px;
+    border-radius: 10px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    
+    white-space: nowrap; 
+    line-height: normal; 
+    
+    box-sizing: border-box;
+    border: none;
+    cursor: pointer;
 }
 
-.modal-head {
+/* PRIMARY (RED BUTTON) */
+.btn-primary {
+    flex: 2; 
     background: var(--brand-red);
     color: white;
-    padding: 15px 20px;
-    display: flex;
-    justify-content: space-between;
+    font-weight: 700;
+    gap: 8px;
 }
 
-.modal-body {
-    padding: 20px;
+/* SECONDARY (CANCEL BUTTON) */
+.btn-secondary {
+    flex: 0.8;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #1e293b;
+    font-weight: 600;
+}
+
+/* ICON ALIGNMENT */
+.btn-primary i {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
+    align-items: center;
+    font-size: 1.1rem;
+    flex-shrink: 0; 
+}
+
+/* DISABLED STATE */
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* HOVER */
+.btn-primary:not(:disabled):hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.btn-secondary:hover {
+    background: #eef2f7;
+    color: #1e293b;
 }
 
 .modal-body input,

@@ -29,7 +29,7 @@ const sidebarHTML = `
     </nav>
 
     <div class="sidebar-footer">
-        <div class="user-profile">
+        <div class="user-profile" onclick="logout()">
             <div class="avatar" style="width:40px; height:40px; background:#ffb703; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#000; font-weight:bold;">A</div>
             <div class="user-info">
                 <span class="user-name">Manager</span>
@@ -271,11 +271,40 @@ function handleImageUpload(event) {
 /* =============================
    DELETE
 ============================= */
+let deleteId = null;
+
 function deleteProduct(id) {
-    if (!confirm("Delete this product?")) return;
+    deleteId = id;
+    document.getElementById("delete-modal").classList.remove("hidden");
+}
 
-    products = products.filter(p => p.id !== id);
+function closeDeleteModal(e) {
+    if (!e || e.target.id === "delete-modal") {
+        document.getElementById("delete-modal").classList.add("hidden");
+        deleteId = null;
+    }
+}
 
-    save();
-    render();
+function confirmDelete() {
+    if (deleteId !== null) {
+        products = products.filter(p => p.id !== deleteId);
+        save();
+        render();
+        closeDeleteModal();
+    }
+}
+
+/* =============================
+   LOGOUT
+============================= */
+function logout() {
+    document.getElementById("logout-modal").classList.remove("hidden");
+}
+
+function closeLogoutModal() {
+    document.getElementById("logout-modal").classList.add("hidden");
+}
+
+function confirmLogout() {
+    window.location.href = "../auth/login_type.html";
 }

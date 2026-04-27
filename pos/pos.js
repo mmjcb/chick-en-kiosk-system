@@ -29,7 +29,7 @@ const sidebarHTML = `
     </nav>
 
     <div class="sidebar-footer">
-        <div class="user-profile">
+        <div class="user-profile" onclick="logout()">
             <div class="avatar" style="width:40px; height:40px; background:#ffb703; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#000; font-weight:bold;">A</div>
             <div class="user-info">
                 <span class="user-name">Manager</span>
@@ -649,4 +649,21 @@ function closeCheckoutModal() {
 function closeReceiptModal() { 
     document.getElementById('receipt-modal').style.display = 'none';
     document.body.classList.remove('modal-open');
+}
+
+/* =============================
+   LOGOUT
+============================= */
+function logout() {
+    document.getElementById('logout-modal').style.display = 'flex';
+    document.body.classList.add('modal-open');
+}
+
+function closeLogoutModal() {
+    document.getElementById('logout-modal').style.display = 'none';
+    document.body.classList.remove('modal-open');
+}
+
+function confirmLogout() {
+    window.location.href = "../auth/login_type.html";
 }

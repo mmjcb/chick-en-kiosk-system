@@ -71,6 +71,7 @@
             <div class="table-header">
                 <div class="col">Transaction ID</div>
                 <div class="col">Customer</div>
+                <div class="col">Branch</div>
                 <div class="col">Date</div>
                 <div class="col">Amount</div>
                 <div class="col">Method</div>
@@ -142,8 +143,18 @@
     </div>
 </div>
 
-<!-- IMPORTANT: jsPDF (you forgot this earlier) -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<!-- LOGOUT CONFIRMATION MODAL -->
+<div id="logout-modal" class="modal">
+    <div class="modal-content">
+        <h3><i class='bx bx-log-out'></i> Confirm Logout</h3>
+        <p>Are you sure you want to logout?</p>
+        <div class="modal-actions">
+            <button onclick="closeLogoutModal()" class="btn-secondary">Cancel</button>
+            <button onclick="confirmLogout()" class="btn-primary">Logout</button>
+        </div>
+    </div>
+</div>
+
 
 <!-- JS -->
 <script src="sales.js"></script>
