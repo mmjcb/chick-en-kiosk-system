@@ -147,8 +147,11 @@ function setupEventListeners() {
         });
     });
 
-    document.getElementById('amount-input').addEventListener('input', validatePayment);
-    
+    document.getElementById('amount-input').addEventListener('input', () => {
+        updateChangeDisplay();
+        validatePayment();
+    });    
+
     document.querySelectorAll('input[name="payment-mode"]').forEach(radio => {
         radio.addEventListener('change', (e) => {
             paymentMode = e.target.value;
@@ -250,11 +253,22 @@ function renderProducts() {
 
         return `
         <div class="product-card ${disabled ? 'disabled' : ''}" data-id="${p.id}">
-            <div class="product-img"><i class='bx bx-package'></i></div>
-            <h4>${p.name}</h4>
-            <p class="price">₱${p.price.toFixed(2)} ${typeLabel}</p>
-            <small>${disabled ? 'Out of Stock' : `Stock: ${p.stock}`}</small>
-        </div>`;
+            
+            <div class="product-img">
+                <i class='bx bx-package'></i>
+            </div>
+
+            <div class="product-info">
+                <span class="product-name">${p.name}</span>
+                <span class="product-price">₱${p.price.toFixed(2)}</span>
+                <span class="product-category">${p.category || 'Uncategorized'}</span>
+                <span class="product-stock">
+                    ${disabled ? 'Out of Stock' : `Stock: ${p.stock}`}
+                </span>
+            </div>
+
+        </div>
+        `;
     }).join('');
 
     // ✅ ADD EVENT LISTENERS AFTER RENDER
@@ -309,40 +323,50 @@ function updateUI() {
         emptyMsg.style.display = 'none';
         tbody.innerHTML = cart.map(i => {
             const isWholesale = i.type === 'wholesale';
-            const itemTotal = isWholesale ? 
-                (i.price * i.weight / 1000) : 
-                (i.price * i.qty);
-            
-            if (isWholesale) {
-                return `
-                <tr>
-                    <td>${i.name}</td>
-                    <td>₱${itemTotal.toFixed(2)}</td>
-                    <td>
-                        <div style="display: flex; align-items: center; gap: 8px;">
-                            <input type="number" id="weight-${i.id}" value="${i.weight}" min="100" step="100" 
-                                   style="width: 80px; padding: 6px; border: 1px solid #e2e8f0; border-radius: 6px; font-family: 'Poppins', sans-serif;"
-                                   onchange="updateWeight(${i.id}, this.value)">
-                            <span style="font-size: 0.9rem; color: #64748b;">g</span>
-                        </div>
-                    </td>
-                    <td><button class="btn-remove-item" onclick="removeCartItem(${i.id})"><i class='bx bx-trash'></i></button></td>
-                </tr>`;
-            } else {
-                return `
-                <tr>
-                    <td>${i.name}</td>
-                    <td>₱${itemTotal.toFixed(2)}</td>
-                    <td>
-                        <div class="qty-btn-group">
-                            <button class="qty-control" onclick="changeQty(${i.id}, -1)">−</button>
-                            <span>${i.qty}</span>
-                            <button class="qty-control" onclick="changeQty(${i.id}, 1)">+</button>
-                        </div>
-                    </td>
-                    <td><button class="btn-remove-item" onclick="removeCartItem(${i.id})"><i class='bx bx-trash'></i></button></td>
-                </tr>`;
-            }
+            const itemTotal = isWholesale 
+                ? (i.price * i.weight / 1000) 
+                : (i.price * i.qty);
+
+            return `
+            <div class="cart-item">
+
+                <!-- IMAGE -->
+                <div class="cart-img">
+                    <i class='bx bx-package'></i>
+                </div>
+
+                <!-- DETAILS -->
+                <div class="cart-details">
+                    <div class="cart-top">
+                        <span class="cart-name">${i.name}</span>
+                        <button class="btn-remove-item" onclick="removeCartItem(${i.id})">
+                            <i class='bx bx-trash'></i>
+                        </button>
+                    </div>
+
+                    <div class="cart-bottom">
+                        <span class="cart-price">₱${itemTotal.toFixed(2)}</span>
+
+                        ${
+                            isWholesale
+                            ? `
+                            <input type="number" value="${i.weight}" min="100" step="100"
+                                class="weight-input"
+                                onchange="updateWeight(${i.id}, this.value)">
+                            `
+                            : `
+                            <div class="qty-btn-group">
+                                <button class="qty-control" onclick="changeQty(${i.id}, -1)">−</button>
+                                <span>${i.qty}</span>
+                                <button class="qty-control" onclick="changeQty(${i.id}, 1)">+</button>
+                            </div>
+                            `
+                        }
+                    </div>
+                </div>
+
+            </div>
+            `;
         }).join('');
         
         const total = cart.reduce((s,i) => {
@@ -370,19 +394,28 @@ function updateWeight(id, weight) {
 }
 
 function changeQty(id, delta) {
-    const item = cart.find(i => i.id === id);
-    const product = products.find(p => p.id === id);
-    
+    const item = cart.find(i => String(i.id) === String(id));
+    const product = products.find(p => String(p.id) === String(id));
+
+    if (!item || !product) return; // safety guard
+
     if (product.type === 'wholesale') {
-        // For wholesale, adjust weight in grams
         item.weight += delta;
-        if (item.weight <= 0) cart = cart.filter(i => i.id !== id);
+        if (item.weight <= 0) {
+            cart = cart.filter(i => String(i.id) !== String(id));
+        }
     } else {
-        // For processed, adjust quantity
         item.qty += delta;
-        if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
-        if (item.qty > product.stock) item.qty = product.stock;
+
+        if (item.qty <= 0) {
+            cart = cart.filter(i => String(i.id) !== String(id));
+        }
+
+        if (item.qty > product.stock) {
+            item.qty = product.stock;
+        }
     }
+
     updateUI();
 }
 
@@ -442,29 +475,40 @@ function confirmGCashReference() {
 }
 
 function validatePayment() {
-    const total = cart.reduce((s,i) => {
+    const completeBtn = document.getElementById('complete-checkout-btn');
+
+    const hasItems = cart.length > 0;
+    const { discountedTotal, amount } = updateChangeDisplay();
+
+    let isValid = false;
+
+    if (paymentMode === 'gcash' || paymentMode === 'grab') {
+        isValid = hasItems && gcashConfirmed;
+    } else {
+        isValid = hasItems && amount > 0 && amount >= discountedTotal;
+    }
+
+    completeBtn.disabled = !isValid;
+}
+
+function updateChangeDisplay() {
+    const total = cart.reduce((s, i) => {
         if (i.type === 'wholesale') {
             return s + (i.price * i.weight / 1000);
         } else {
             return s + (i.price * i.qty);
         }
     }, 0);
-    const discountedTotal = Math.max(0, total - discountAmount);
-    const amountReceived = parseFloat(document.getElementById('amount-input').value) || 0;
-    const completeBtn = document.getElementById('complete-checkout-btn');
 
-    const change = amountReceived - discountedTotal;
-    document.getElementById('change-amount').innerText = `₱${change >= 0 ? change.toFixed(2) : "0.00"}`;
-    
-    let isPaymentValid = false;
-    
-    if (paymentMode === 'gcash' || paymentMode === 'grab') {
-        isPaymentValid = gcashConfirmed && cart.length > 0;
-    } else {
-        isPaymentValid = cart.length > 0 && amountReceived >= discountedTotal;
-    }
-    
-    completeBtn.disabled = !isPaymentValid;
+    const discountedTotal = Math.max(0, total - discountAmount);
+    const amount = parseFloat(document.getElementById('amount-input').value) || 0;
+
+    const change = amount - discountedTotal;
+
+    document.getElementById('change-amount-display').innerText =
+        `₱${change >= 0 ? change.toFixed(2) : '0.00'}`;
+
+    return { discountedTotal, amount };
 }
 
 function completeTransaction() {
@@ -569,16 +613,31 @@ function completeTransaction() {
 }
 
 function openCheckoutModal() {
-    const total = cart.reduce((s,i) => s + (i.price * i.qty), 0);
-    discountAmount = Math.min(Math.max(parseFloat(document.getElementById('discount-input').value) || 0, 0), total);
-    
+    const total = cart.reduce((s,i) => {
+        if (i.type === 'wholesale') {
+            return s + (i.price * i.weight / 1000);
+        } else {
+            return s + (i.price * i.qty);
+        }
+    }, 0);
+
+    discountAmount = Math.min(
+        Math.max(parseFloat(document.getElementById('discount-input').value) || 0, 0),
+        total
+    );
+
     document.getElementById('discount-input').value = discountAmount > 0 ? discountAmount : '';
     document.getElementById('remarks-input').value = remarksText;
     document.getElementById('amount-input').value = '';
-    document.getElementById('change-amount').innerText = '₱0.00';
-    
+
+    // ✅ FIX: update checkout total display
+    document.getElementById('grand-total-checkout').innerText = `₱${total.toFixed(2)}`;
+
+    document.getElementById('change-amount-display').innerText = `₱0.00`;
+
     document.getElementById('checkout-modal').style.display = 'flex';
     document.body.classList.add('modal-open');
+
     validatePayment();
 }
 
