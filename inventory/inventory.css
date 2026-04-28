@@ -295,7 +295,7 @@ body {
 /* ================= BODY ================= */
 .inventory-table tbody td {
     padding: 14px 18px;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: none;
     font-size: 13px;
     color: var(--brand-dark);
     vertical-align: middle;
@@ -349,11 +349,6 @@ body {
     text-overflow: unset;     /* REMOVE ELLIPSIS */
 }
 
-/* ================= HOVER ================= */
-.inventory-table tbody tr:hover td {
-    background: #f9fafb;
-}
-
 /* ================= SCROLLBAR ================= */
 .table-scroll::-webkit-scrollbar {
     width: 6px;
@@ -367,6 +362,7 @@ body {
 /* ================= ACTION BUTTONS ================= */
 .edit-btn,
 .del-btn,
+.restock-btn
 .save-btn {
     border: none;
     padding: 7px;
@@ -376,14 +372,8 @@ body {
     transition: var(--transition);
 }
 
-.edit-btn {
-    background: #f1f5f9;
-}
-
-.edit-btn:hover {
-    background: #e2e8f0;
-}
-
+.edit-btn,
+.restock-btn,
 .del-btn {
     background: #fee2e2;
     color: #ef4444;
@@ -398,17 +388,25 @@ body {
     color: #166534;
 }
 
+.restock-btn {
+    border: none;
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
 /* ================= MODAL OVERLAY ================= */
 .modal-overlay {
     position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.7); /* Deeper, slightly blue-tinted overlay */
-    backdrop-filter: blur(4px); /* Modern blur effect */
-    display: flex;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none;
     justify-content: center;
     align-items: center;
-    z-index: 2000;
-    transition: all 0.3s ease;
+    z-index: 9999;
 }
 
 /* ================= MODAL CARD ================= */
@@ -465,6 +463,18 @@ body {
 /* ================= MODAL BODY & FORM ================= */
 .modal-body {
     padding: 30px;
+}
+
+/* ================= UTILS ================= */
+.hidden {
+    display: none !important;
+}
+
+/* Ensure that when we show the modal, it overrides everything */
+.modal-overlay:not(.hidden) {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
 }
 
 .form-grid {
@@ -604,9 +614,4 @@ body {
     background: #f1f5f9;
     color: #1e293b;
     border-color: #cbd5e1;
-}
-
-/* ================= UTILS ================= */
-.hidden {
-    display: none !important;
 }

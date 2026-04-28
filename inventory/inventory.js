@@ -13,7 +13,7 @@ const sidebarHTML = `
 
     <nav class="nav-menu">
         <ul>
-            <li class="nav-item" data-page="dashboard.html">
+            <li class="nav-item" data-page="../dashboard/dashboard.html">
                 <i class='bx bxs-grid-alt'></i> <span>Dashboard</span>
             </li>
             <li class="nav-item" data-page="../pos/pos.html">
@@ -40,14 +40,58 @@ const sidebarHTML = `
 </aside>
 `;
 
+/*********************************
+ * NAVIGATION ACTIVE STATE
+ *********************************/
+function setupNavigation() {
+    const current = window.location.pathname.split("/").pop();
+    const navItems = document.querySelectorAll(".nav-item");
+
+    navItems.forEach(item => {
+        const page = item.getAttribute("data-page");
+
+        if (current === page || (current === "" && page.includes("dashboard"))) {
+            item.classList.add("active");
+        }
+
+        item.addEventListener("click", () => {
+            window.location.href = page;
+        });
+    });
+}
+
+/*********************************
+ * GLOBAL STATE
+ *********************************/
+let products = [];
+let editingId = null;
+let currentImageData = "";
+let restockId = null;
+let deleteId = null;
+
+/*********************************
+ * INIT (FIXED - SINGLE DOM LOAD)
+ *********************************/
 document.addEventListener("DOMContentLoaded", () => {
 
-    // Inject Sidebar
+    // Sidebar inject
     const container = document.getElementById("sidebar-container");
     if (container) {
         container.innerHTML = sidebarHTML;
         setupNavigation();
     }
+
+    // Load data FIRST
+    loadData();
+
+    // Events
+    const search = document.getElementById("search");
+    const category = document.getElementById("category");
+    const sort = document.getElementById("sort");
+
+    if (search) search.addEventListener("input", render);
+    if (category) category.addEventListener("change", render);
+    if (sort) sort.addEventListener("change", render);
 });
 
 /*********************************
@@ -70,57 +114,52 @@ function setupNavigation() {
     });
 }
 
-let products = [];
-let editingId = null;
-let currentImageData = "";
-
-/* =============================
-   INIT
-============================= */
-document.addEventListener("DOMContentLoaded", () => {
-    loadData();
-    render();
-
-    document.getElementById("search").addEventListener("input", render);
-    document.getElementById("category").addEventListener("change", render);
-    document.getElementById("sort").addEventListener("change", render);
-});
-
-/* =============================
-   LOAD DATA
-============================= */
+/*********************************
+ * LOAD DATA (FIXED: localStorage support)
+ *********************************/
 async function loadData() {
+
+    // ✅ FIRST: try localStorage
+    const saved = localStorage.getItem("inventory");
+
+    if (saved) {
+        products = JSON.parse(saved);
+        render();
+        return;
+    }
+
+    // fallback to db.json
     try {
         const res = await fetch("../db.json");
         const data = await res.json();
 
-        // IMPORTANT: your JSON structure
-        products = data.inventory;
-
+        products = data.inventory || [];
         render();
+
     } catch (error) {
         console.error("Failed to load inventory:", error);
-
-        // fallback data (optional safety)
         products = [];
         render();
     }
 }
 
-/* =============================
-   SAVE
-============================= */
+/*********************************
+ * SAVE
+ *********************************/
 function save() {
     localStorage.setItem("inventory", JSON.stringify(products));
 }
 
-/* =============================
-   RENDER TABLE
-============================= */
+/*********************************
+ * RENDER TABLE
+ *********************************/
 function render() {
-    const search = document.getElementById("search").value.toLowerCase();
-    const category = document.getElementById("category").value;
-    const sort = document.getElementById("sort").value;
+
+    if (!document.getElementById("tbody")) return;
+
+    const search = (document.getElementById("search")?.value || "").toLowerCase();
+    const category = document.getElementById("category")?.value || "all";
+    const sort = document.getElementById("sort")?.value || "id";
 
     let list = [...products];
 
@@ -143,14 +182,18 @@ function render() {
         <tr>
             <td>#${p.id}</td>
             <td class="product-cell">
-                <img class="product-img" src="${p.image || 'https://via.placeholder.com/40'}" alt="product">
+                <img class="product-img"
+                    src="${p.image || '../assets/logo.png'}"
+                    onerror="this.src='../assets/logo.png'">
                 <span>${p.name}</span>
             </td>
             <td>${p.category}</td>
             <td>₱${Number(p.price).toFixed(2)}</td>
-            <td>${p.stock}</td>
-
+            <td>${formatStock(p.stock)}</td>
             <td style="text-align:right;">
+                <button class="restock-btn" onclick="openRestockModal(${p.id})">
+                    <i class='bx bx-layer-plus'></i>
+                </button>
 
                 <button class="edit-btn" onclick="openEditModal(${p.id})">
                     <i class='bx bxs-edit'></i>
@@ -159,61 +202,81 @@ function render() {
                 <button class="del-btn" onclick="deleteProduct(${p.id})">
                     <i class='bx bxs-trash'></i>
                 </button>
-
             </td>
         </tr>
     `).join("");
 }
 
-/* =============================
-   MODAL CONTROL
-============================= */
+function formatStock(stock) {
+    if (stock >= 1000) {
+        return (stock / 1000).toFixed(2) + " kg";
+    }
+    return stock.toLocaleString() + " g";
+}
+
+/*********************************
+ * MODALS
+ *********************************/
 function openAddModal() {
     editingId = null;
-
+    const modal = document.getElementById("modal-overlay");
+    
     document.getElementById("modal-title").innerText = "Add Product";
-    document.getElementById("edit-id").value = "";
     document.getElementById("name").value = "";
     document.getElementById("price").value = "";
     document.getElementById("stock").value = "";
     document.getElementById("category-input").value = "Poultry";
-    document.getElementById("image").value = "";
     document.getElementById("image-preview").src = "https://via.placeholder.com/120";
     currentImageData = "";
-    document.getElementById("image").onchange = handleImageUpload;
 
-    document.getElementById("modal-overlay").classList.remove("hidden");
+    modal.classList.remove("hidden");
 }
 
 function openEditModal(id) {
-    const p = products.find(x => x.id === id);
-    if (!p) return;
+    const product = products.find(p => p.id === id);
+    if (!product) return;
 
     editingId = id;
+    const modal = document.getElementById("modal-overlay");
 
+    // UI Updates
     document.getElementById("modal-title").innerText = "Edit Product";
-    document.getElementById("edit-id").value = p.id;
-    document.getElementById("name").value = p.name;
-    document.getElementById("price").value = p.price;
-    document.getElementById("stock").value = p.stock;
-    document.getElementById("category-input").value = p.category;
-    document.getElementById("image").value = "";
-    document.getElementById("image-preview").src = p.image || "https://via.placeholder.com/120";
-    currentImageData = p.image || "";
-    document.getElementById("image").onchange = handleImageUpload;
+    document.getElementById("name").value = product.name;
+    document.getElementById("price").value = product.price;
+    document.getElementById("stock").value = product.stock;
+    document.getElementById("category-input").value = product.category;
 
-    document.getElementById("modal-overlay").classList.remove("hidden");
+    currentImageData = product.image ?? "";
+    document.getElementById("image-preview").src = product.image || "https://via.placeholder.com/120";
+
+    // Show Modal
+    modal.classList.remove("hidden");
+}
+
+function openRestockModal(id) {
+    const product = products.find(p => p.id === id);
+    if (!product) return;
+
+    restockId = id;
+    const modal = document.getElementById("restock-modal");
+
+    document.getElementById("restock-name").value = product.name;
+    document.getElementById("restock-amount").value = "";
+
+    modal.classList.remove("hidden");
 }
 
 function closeModal(e) {
     if (!e || e.target.id === "modal-overlay") {
-        document.getElementById("modal-overlay").classList.add("hidden");
+        const modal = document.getElementById("modal-overlay");
+        modal.classList.add("hidden");
+        modal.style.display = "none";
     }
 }
 
-/* =============================
-   SAVE (ADD / EDIT)
-============================= */
+/*********************************
+ * SAVE PRODUCT
+ *********************************/
 function saveProduct() {
     const name = document.getElementById("name").value.trim();
     const category = document.getElementById("category-input").value;
@@ -225,19 +288,22 @@ function saveProduct() {
         return;
     }
 
-    // EDIT MODE
     if (editingId !== null) {
+
         const product = products.find(p => p.id === editingId);
         if (product) {
             product.name = name;
             product.category = category;
             product.price = price;
             product.stock = stock;
-            if (currentImageData) product.image = currentImageData;
+
+            if (currentImageData) {
+                product.image = currentImageData;
+            }
         }
-    } 
-    // ADD MODE
-    else {
+
+    } else {
+
         const newProduct = {
             id: products.length ? Math.max(...products.map(p => p.id)) + 1 : 1,
             name,
@@ -255,6 +321,9 @@ function saveProduct() {
     closeModal();
 }
 
+/*********************************
+ * IMAGE
+ *********************************/
 function handleImageUpload(event) {
     const file = event.target.files[0];
     if (!file) return;
@@ -267,12 +336,33 @@ function handleImageUpload(event) {
     reader.readAsDataURL(file);
 }
 
+function closeRestockModal(e) {
+    if (!e || e.target.id === "restock-modal") {
+        const modal = document.getElementById("restock-modal");
+        modal.classList.add("hidden");
+        modal.style.display = "none";
+    }
+}
 
-/* =============================
-   DELETE
-============================= */
-let deleteId = null;
+function confirmRestock() {
+    const amount = parseInt(document.getElementById("restock-amount").value);
 
+    if (isNaN(amount) || amount <= 0) {
+        alert("Please enter a valid amount.");
+        return;
+    }
+
+    const product = products.find(p => p.id === restockId);
+    if (product) product.stock += amount;
+
+    save();
+    render();
+    closeRestockModal();
+}
+
+/*********************************
+ * DELETE
+ *********************************/
 function deleteProduct(id) {
     deleteId = id;
     document.getElementById("delete-modal").classList.remove("hidden");
@@ -280,8 +370,9 @@ function deleteProduct(id) {
 
 function closeDeleteModal(e) {
     if (!e || e.target.id === "delete-modal") {
-        document.getElementById("delete-modal").classList.add("hidden");
-        deleteId = null;
+        const modal = document.getElementById("delete-modal");
+        modal.classList.add("hidden");
+        modal.style.display = "none";
     }
 }
 
@@ -294,15 +385,19 @@ function confirmDelete() {
     }
 }
 
-/* =============================
-   LOGOUT
-============================= */
+/*********************************
+ * LOGOUT
+ *********************************/
 function logout() {
     document.getElementById("logout-modal").classList.remove("hidden");
 }
 
-function closeLogoutModal() {
-    document.getElementById("logout-modal").classList.add("hidden");
+function closeLogoutModal(e) {
+    if (!e || e.target.id === "modal-overlay") {
+        const modal = document.getElementById("modal-overlay");
+        modal.classList.add("hidden");
+        modal.style.display = "none";
+    }
 }
 
 function confirmLogout() {

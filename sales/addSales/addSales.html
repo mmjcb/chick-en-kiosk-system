@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chick-en Kiosk | Add Sales</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="addSales.css">
+</head>
+<body>
+
+<main class="main-content">
+    <header class="sales-toolbar">
+        <div class="page-title">
+            <h1>ADD DAILY <span class="highlight">SALES</span></h1>
+        </div>
+        <div class="action-buttons">
+            <button class="btn btn-yellow" onclick="addRow()"><i class='bx bx-plus'></i> ADD ITEM</button>
+            <button class="btn btn-dark" onclick="deleteLastRow()"><i class='bx bx-trash'></i> DELETE ITEM</button>
+            <button class="btn btn-dark" onclick="window.print()"><i class='bx bx-printer'></i> PRINT REPORT</button>
+            <button class="btn btn-outline" onclick="history.back()">CANCEL</button>
+            <button class="btn btn-red" onclick="saveSales()">SAVE</button>
+        </div>
+    </header>
+
+    <div class="entry-container">
+        <div class="entry-header-grid">
+            <div class="brand-display">
+                <img src="../../assets/logo.png" alt="Logo" class="brand-logo">
+                <div class="brand-text-group">
+                    <h2>DAILY SALES ENTRY</h2>
+                </div>
+            </div>
+
+            <div class="meta-form">
+                <div class="meta-field">
+                    <label>Sales ID</label>
+                    <input type="text" id="sales-id" value="SLS-2026-0001" readonly>
+                </div>
+                <div class="meta-field">
+                    <label>Date</label>
+                    <input type="date" id="sales-date">
+                </div>
+                <div class="meta-field">
+                    <label>Branch</label>
+                    <select id="branch-name">
+                        <option>Main Branch</option>
+                        <option>Jaro Branch</option>
+                        <option>Molo Branch</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-section">
+            <table class="sales-table">
+                <thead>
+                    <tr>
+                        <th style="width: 15%;">Product ID</th>
+                        <th style="width: 45%;">Product Name / Search</th>
+                        <th>Qty</th>
+                        <th>Price (₱)</th>
+                        <th style="text-align: right;">Total</th>
+                    </tr>
+                </thead>
+                <tbody id="sales-tbody">
+                    </tbody>
+            </table>
+        </div>
+
+        <footer class="entry-footer">
+            <div class="total-label">GRAND TOTAL</div>
+            <div class="total-amount" id="grand-total">₱ 0.00</div>
+        </footer>
+    </div>
+</main>
+
+<script src="addSales.js"></script>
+</body>
+</html>

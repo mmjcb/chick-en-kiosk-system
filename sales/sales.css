@@ -118,48 +118,46 @@ body {
 
 /* ================= MAIN CONTENT ================= */
 .main-content {
-    margin-left: 260px; /* MATCH SIDEBAR */
+    margin-left: 260px;
     width: calc(100% - 260px);
     padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
-/* ================= HEADER (GRID FIX) ================= */
+/* ================= HEADER ================= */
 .top-header {
     display: grid;
-    grid-template-columns: 1fr 340px; /* SAME as table + sidebar */
+    grid-template-columns: 1fr 340px;
     gap: 20px;
-    align-items: end;
-    margin-bottom: 20px;
+    align-items: center;
 }
 
-/* LEFT COLUMN (TABLE SIDE) */
+/* LEFT SIDE */
 .header-left {
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    justify-content: space-between; /* pushes title left, dates right */
     gap: 20px;
-
-    padding: 0;
 }
 
-/* RIGHT COLUMN (CARDS SIDE) */
+/* RIGHT SIDE */
 .header-right {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    align-items: stretch;
 }
 
-/* FILTER */
+/* ================= FILTER ================= */
 .filter-group {
     display: flex;
-    align-items: center; /* ✅ aligns inputs vertically with title */
+    align-items: center;
     gap: 15px;
     background: white;
-    padding: 8px 15px;
+    padding: 10px 15px;
     border-radius: 12px;
     border: 1px solid #e5e7eb;
-    height: 52px; /* Match button height */
 }
 
 .input-wrapper {
@@ -176,13 +174,11 @@ body {
     font-size: 12px;
 }
 
-/* BUTTONS */
+/* ================= BUTTONS ================= */
 .button-group {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-    width: 100%;
-    max-width: 340px;
 }
 
 .btn-primary,
@@ -204,107 +200,154 @@ body {
     color: white;
 }
 
-.btn-primary:hover {
-    background: var(--brand-red);
-}
-
 .btn-secondary {
     background: white;
     border: 1px solid var(--border);
 }
 
-.btn-secondary:hover {
-    border-color: var(--brand-red);
-}
 
 /* ================= GRID ================= */
 .dashboard-grid {
     display: grid;
     grid-template-columns: 1fr 340px;
     gap: 20px;
-
-    height: 600px; /* ✅ SAME height reference for both sides */
+    align-items: stretch;
 }
 
-/* ================= TABLE ================= */
+/* ================= TABLE CARD ================= */
 .table-card {
     background: white;
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    overflow: hidden;
+    border: 1px solid var(--border-color);
 
     display: flex;
     flex-direction: column;
-    height: 100%; /* ✅ fills grid height */
+    overflow: hidden;
+
+    height: 600px;
 }
 
-/* HEADER */
+/* ================= TABLE HEADER ================= */
 .table-header {
     display: grid;
-    grid-template-columns: 1fr 1.3fr 1fr 1.2fr 1fr 1fr;
-    background: var(--brand-red);
-    padding: 16px 20px;
+    grid-template-columns: 1.3fr 1.3fr 1fr 1.3fr 1fr 1fr;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border-color);
+
+    flex-shrink: 0;
 }
 
+/* HEADER CELLS */
 .table-header .col {
-    color: white;
-    font-size: 12px;
+    padding: 14px 20px; /* ✅ move padding here */
+    font-size: 11px;
     font-weight: 700;
-    text-align: center;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
 }
 
-/* BODY */
+/* ================= TABLE BODY ================= */
 .table-body-scroll {
-    flex: 1; /* ✅ fills remaining space */
+    flex: 1;
     overflow-y: auto;
+
+    /* ✅ THIS FIXES MISALIGNMENT */
+    scrollbar-gutter: stable;
 }
 
+/* Scrollbar */
+.table-body-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.table-body-scroll::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+/* ================= TABLE ================= */
 .main-table {
     width: 100%;
+    border-collapse: collapse;
 }
 
+/* MATCH HEADER EXACTLY */
 .main-table tr {
     display: grid;
     grid-template-columns: 1.3fr 1.3fr 1fr 1.3fr 1fr 1fr;
 }
 
-.main-table td {
-    padding: 16px 20px;
-    border-bottom: 1px solid #f1f5f9;
-    font-size: 13px;
+.main-table tr:hover {
+    background: #f9fafb;
 }
 
-/* AMOUNT */
+/* BODY CELLS */
+.main-table td {
+    padding: 14px 20px; /* ✅ SAME as header */
+    border-bottom: 1px solid var(--border-color);
+    font-size: 13px;
+
+    display: flex;
+    align-items: center;
+}
+
+/* ================= PRODUCT CELL ================= */
+.product-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.product-cell img {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid #e2e8f0;
+}
+
+.product-cell span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ================= PRICE ================= */
 .main-table td:nth-child(4) {
     color: var(--brand-red);
     font-weight: 800;
 }
 
-/* ================= RIGHT SIDE ================= */
+/* ================= SIDEBAR CARDS ================= */
 .stats-sidebar {
     display: flex;
     flex-direction: column;
     gap: 15px;
-
-    height: 100%; /* ✅ match table height */
+    height: 100%;
 }
 
+/* ================= CARD ================= */
 .glass-card {
     background: white;
     border-radius: var(--radius);
     padding: 20px;
     box-shadow: var(--shadow);
 
-    flex: 1; /* ✅ THIS MAKES ALL 3 CARDS EQUAL HEIGHT */
+    flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
 }
 
+/* ================= CHART ================= */
 .chart-wrapper {
-    height: 250px;
+    height: 220px;
 }
 
+/* ================= TEXT ================= */
 .glass-card p {
     font-size: 11px;
     color: var(--text-muted);
@@ -346,28 +389,6 @@ body.modal-open .sidebar {
     gap: 10px;
     margin-top: 14px;
     align-items: center;
-}
-
-/* UPDATED BUTTON BASE */
-.btn-primary,
-.btn-secondary {
-    height: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    
-    padding: 0 15px;
-    border-radius: 10px;
-
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.85rem;
-    
-    white-space: nowrap; 
-    line-height: normal; 
-    
-    box-sizing: border-box;
-    border: none;
-    cursor: pointer;
 }
 
 /* PRIMARY (RED BUTTON) */

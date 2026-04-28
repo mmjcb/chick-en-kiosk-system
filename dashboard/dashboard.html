@@ -4,60 +4,150 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chick-en Kiosk | Dashboard</title>
+
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="dashboard.css">
 </head>
+
 <body>
 
-    <div id="sidebar-container"></div>
+<div id="sidebar-container"></div>
 
-    <main class="main-content">
-        <header class="top-bar">
-            <div class="page-title">
-                <p class="welcome-msg">Good Morning, Admin</p>
-                <h1>Dashboard Overview</h1>
+<main class="main-content">
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <div class="page-title">
+            <p class="welcome-msg">Good Morning, Admin</p>
+            <h1>Dashboard Overview</h1>
+        </div>
+
+        <div class="date-time">
+            <div class="date-wrapper">
+                <i class='bx bx-calendar'></i>
+                <span class="date">April 24, 2026</span>
             </div>
-            <div class="date-time" id="live-clock">
-                <div class="date-wrapper">
-                    <i class='bx bx-calendar'></i>
-                    <span class="date">April 24, 2026</span>
+            <span class="time">12:43:00 AM</span>
+        </div>
+    </header>
+
+    <!-- STATS -->
+    <section class="stats-grid"></section>
+
+    <!-- QUICK ACTIONS + CHART -->
+    <section class="quick-section">
+
+        <div class="quick-actions">
+            <h3>Quick Actions</h3>
+
+            <button onclick="location.href='../pos/pos.html'">
+                <i class='bx bxs-cart-add'></i> New Sale
+            </button>
+
+            <button onclick="location.href='../inventory/inventory.html'">
+                <i class='bx bxs-package'></i> Manage Inventory
+            </button>
+
+            <button onclick="location.href='../sales/sales.html'">
+                <i class='bx bxs-bar-chart-alt-2'></i> View Sales
+            </button>
+        </div>
+
+        <div class="chart-box">
+            <div class="box-header">
+                <div>
+                    <h3>Sales Overview</h3>
+                    <p>Last 7 days performance</p>
                 </div>
-                <span class="time">12:43:00 AM</span>
             </div>
-        </header>
 
-        <section class="stats-grid"></section>
+            <div class="chart-placeholder">
+                📊 Chart goes here (Chart.js / ApexCharts ready)
+            </div>
+        </div>
 
-        <section class="dashboard-details">
-            <div class="detail-box notifications">
-                <div class="box-header">
-                    <div class="header-text">
-                        <h3>Notifications</h3>
-                        <p>Inventory Alerts</p>
-                    </div>
-                    <span class="badge">Low Stock</span>
+    </section>
+
+    <!-- MAIN DETAILS -->
+    <section class="dashboard-details">
+
+        <!-- NOTIFICATIONS -->
+        <div class="detail-box notifications">
+            <div class="box-header">
+                <div class="header-text">
+                    <h3>Notifications</h3>
+                    <p>Inventory Alerts</p>
                 </div>
-                <div class="notification-list list-container">
-                    </div>
+                <span class="badge">Low Stock</span>
             </div>
 
-            <div class="detail-box best-sellers">
-                <div class="box-header">
-                    <div class="header-text">
-                        <h3>Top 3 Best Sellers</h3>
-                        <p>Performance based on price</p>
-                    </div>
-                    <button class="btn-manage" onclick="location.href='inventory/inventory.html'">
-                        Manage <i class='bx bx-right-arrow-alt'></i>
-                    </button>
+            <div class="notification-list list-container"></div>
+        </div>
+
+        <!-- BEST SELLERS -->
+        <div class="detail-box best-sellers">
+            <div class="box-header">
+                <div class="header-text">
+                    <h3>Top 3 Best Sellers</h3>
+                    <p>Performance based on price</p>
                 </div>
-                <div class="best-sellers-list list-container">
-                    </div>
-            </div>
-        </section>
-    </main>
 
-    <script src="dashboard.js"></script>
+                <button class="btn-manage"
+                    onclick="location.href='../inventory/inventory.html'">
+                    Manage <i class='bx bx-right-arrow-alt'></i>
+                </button>
+            </div>
+
+            <div class="best-sellers-list list-container"></div>
+        </div>
+
+    </section>
+
+    <!-- RECENT ORDERS -->
+    <section class="recent-orders">
+        <div class="section-header">
+            <h3>Recent Orders</h3>
+            <p>Latest transactions</p>
+        </div>
+
+        <div class="orders-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#1001</td>
+                        <td>Chicken Wings</td>
+                        <td>₱250</td>
+                        <td><span class="status done">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td>#1002</td>
+                        <td>Pork Belly</td>
+                        <td>₱480</td>
+                        <td><span class="status pending">Pending</span></td>
+                    </tr>
+                    <tr>
+                        <td>#1003</td>
+                        <td>Chicken Breast</td>
+                        <td>₱320</td>
+                        <td><span class="status done">Completed</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<script src="dashboard.js"></script>
+
 </body>
 </html>
