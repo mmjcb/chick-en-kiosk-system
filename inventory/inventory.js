@@ -1,5 +1,5 @@
 /*********************************
- * SIDEBAR
+ * SIDEBAR (STATIONARY UI)
  *********************************/
 const sidebarHTML = `
 <aside class="sidebar">
@@ -27,8 +27,8 @@ const sidebarHTML = `
             </li>
         </ul>
     </nav>
-    
-        <div class="sidebar-footer">
+
+    <div class="sidebar-footer">
         <div class="user-profile" onclick="logout()">
             <div class="avatar" style="width:40px; height:40px; background:#ffb703; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#000; font-weight:bold;">A</div>
             <div class="user-info">
@@ -37,7 +37,6 @@ const sidebarHTML = `
             </div>
         </div>
     </div>
-</aside>
 </aside>
 `;
 
