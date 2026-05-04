@@ -73,35 +73,16 @@ function setupNavigation() {
 /*********************************
  * DATA
  *********************************/
-let salesData = [
-    { id: "CEK-TR-0001", customer: "Juan Dela Cruz", branch: "Sambag", date: "2026-04-1", total: 3200, method: "Cash" },
-    { id: "CEK-TR-0002", customer: "Maria Santos", branch: "Sambag", date: "2026-04-3", total: 5400, method: "GCash" },
-    { id: "CEK-TR-0003", customer: "Pedro Reyes", branch: "Sambag", date: "2026-04-5", total: 1800, method: "Cash" },
-    { id: "CEK-TR-0004", customer: "Ana Lopez", branch: "Sambag", date: "2026-04-7", total: 6100, method: "GCash" },
-    { id: "CEK-TR-0001", customer: "Juan Dela Cruz", branch: "Sambag", date: "2026-04-1", total: 3200, method: "Cash" },
-    { id: "CEK-TR-0002", customer: "Maria Santos", branch: "Sambag", date: "2026-04-3", total: 5400, method: "GCash" },
-    { id: "CEK-TR-0003", customer: "Pedro Reyes", branch: "Sambag", date: "2026-04-5", total: 1800, method: "Cash" },
-    { id: "CEK-TR-0004", customer: "Ana Lopez", branch: "Sambag", date: "2026-04-7", total: 6100, method: "GCash" },
-    { id: "CEK-TR-0001", customer: "Juan Dela Cruz", branch: "Sambag", date: "2026-04-15", total: 3200, method: "Cash" },
-    { id: "CEK-TR-0002", customer: "Maria Santos", branch: "Sambag", date: "2026-04-16", total: 5400, method: "GCash" },
-    { id: "CEK-TR-0003", customer: "Pedro Reyes", branch: "Sambag", date: "2026-04-17", total: 1800, method: "Cash" },
-    { id: "CEK-TR-0004", customer: "Ana Lopez", branch: "Sambag", date: "2026-05-23", total: 6100, method: "GCash" },
-    { id: "CEK-TR-0001", customer: "Juan Dela Cruz", branch: "Sambag", date: "2026-05-26", total: 3200, method: "Cash" },
-    { id: "CEK-TR-0002", customer: "Maria Santos", branch: "Sambag", date: "2026-05-25", total: 5400, method: "GCash" },
-    { id: "CEK-TR-0003", customer: "Pedro Reyes", branch: "Sambag", date: "2026-05-24", total: 1800, method: "Cash" },
-    { id: "CEK-TR-0004", customer: "Ana Lopez", branch: "Sambag", date: "2026-05-23", total: 6100, method: "GCash" },
-];
+let salesData = [];
 
 let chart;
 
 /*********************************
  * INIT
  *********************************/
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
 
-    // Initial render
-    renderTable(salesData);
-    updateKPIs();
+    await loadSales();
     initChart();
 
     // Setup features
@@ -109,6 +90,51 @@ document.addEventListener("DOMContentLoaded", () => {
     setupModal();
     setupExport();
 });
+
+async function loadSales() {
+    const tbody = document.getElementById("sales-body");
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="6" style="padding:40px; text-align:center; color:#8d99ae;">
+                Loading sales...
+            </td>
+        </tr>
+    `;
+
+    try {
+        const res = await fetch("actions/fetch_sales.php");
+        const result = await res.json();
+
+        if (!res.ok || !result.success) {
+            throw new Error(result.error || "Failed to fetch sales");
+        }
+
+        salesData = result.sales.map(s => ({
+            sales_id: s.sales_id,
+            formatted_sales_id: s.formatted_sales_id || s.sales_id,
+            customer_name: s.customer_name || "",
+            transaction_date: s.transaction_date || "",
+            date: (s.transaction_date || "").split(" ")[0],
+            branch_location: s.branch_location || "",
+            total_amount: parseFloat(s.total_amount) || 0,
+            source_type: s.source_type || ""
+        }));
+
+        renderTable(salesData);
+        updateKPIs();
+    } catch (err) {
+        console.error(err);
+        salesData = [];
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6" style="padding:40px; text-align:center; color:#8d99ae;">
+                    ${err.message}
+                </td>
+            </tr>
+        `;
+        updateKPIs();
+    }
+}
 
 /*********************************
  * TABLE RENDER
@@ -119,9 +145,9 @@ function renderTable(data) {
     if (!data.length) {
         tbody.innerHTML = `
             <tr>
-                <td colspan="5" style="padding:40px; text-align:center; color:#8d99ae;">
-                    No records found
-                </td>
+            <td colspan="6" style="padding:40px; text-align:center; color:#8d99ae;">
+                No records found
+            </td>
             </tr>
         `;
         return;
@@ -129,14 +155,23 @@ function renderTable(data) {
 
     tbody.innerHTML = data.map(s => `
         <tr>
-            <td>${s.id}</td>
-            <td>${s.customer}</td>
-            <td>${s.branch || ''}</td>
-            <td>${s.date}</td>
-            <td>₱${s.total.toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
-            <td>${s.method}</td>
+            <td>${escapeHTML(s.transaction_date)}</td>
+            <td>${escapeHTML(s.customer_name)}</td>
+            <td>${escapeHTML(s.branch_location)}</td>
+            <td>${escapeHTML(s.formatted_sales_id)}</td>
+            <td>₱${s.total_amount.toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
+            <td>${escapeHTML(s.source_type)}</td>
         </tr>
     `).join("");
+}
+
+function escapeHTML(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
 }
 
 /*********************************
@@ -178,9 +213,9 @@ function updateKPIs() {
 
     const daily = salesData
         .filter(s => s.date === today)
-        .reduce((sum, s) => sum + s.total, 0);
+        .reduce((sum, s) => sum + s.total_amount, 0);
 
-    const monthly = salesData.reduce((sum, s) => sum + s.total, 0);
+    const monthly = salesData.reduce((sum, s) => sum + s.total_amount, 0);
 
     document.getElementById("daily-revenue").textContent =
         "₱" + daily.toLocaleString(undefined, {minimumFractionDigits: 2});
@@ -242,12 +277,14 @@ function setupModal() {
         }
 
         const newSale = {
-            id: "TXN-" + String(salesData.length + 1).padStart(3, "0"),
-            branch: branch,
-            customer: name,
+            sales_id: "TEMP-" + String(salesData.length + 1).padStart(3, "0"),
+            formatted_sales_id: "TEMP-" + String(salesData.length + 1).padStart(3, "0"),
+            branch_location: branch,
+            customer_name: name,
+            transaction_date: new Date().toISOString().slice(0, 19).replace("T", " "),
             date: new Date().toISOString().split("T")[0],
-            total: amount,
-            method: method
+            total_amount: amount,
+            source_type: method
         };
 
         salesData.unshift(newSale);
@@ -281,7 +318,7 @@ function setupExport() {
         let y = 30;
 
         salesData.forEach(s => {
-            doc.text(`${s.id} | ${s.customer} | ${s.date} | ₱${s.total}`, 15, y);
+            doc.text(`${s.formatted_sales_id} | ${s.customer_name} | ${s.transaction_date} | ${s.branch_location} | ₱${s.total_amount} | ${s.source_type}`, 15, y);
             y += 10;
         });
 

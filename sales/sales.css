@@ -316,7 +316,7 @@ body {
 }
 
 /* ================= PRICE ================= */
-.main-table td:nth-child(4) {
+.main-table td:nth-child(5) {
     color: var(--brand-red);
     font-weight: 800;
 }
