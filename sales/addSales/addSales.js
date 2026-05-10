@@ -115,16 +115,25 @@ function calculateRow(el) {
     const q = parseFloat(row.querySelector('.qty').value) || 0;
     const p = parseFloat(row.querySelector('.price').value) || 0;
     const total = q * p;
-    row.querySelector('.row-total').innerText = `₱ ${total.toFixed(2)}`;
+    
+    // Ensure there is a non-breaking space or a clear gap
+    row.querySelector('.row-total').innerHTML = `<span>₱</span> ${total.toFixed(2)}`;
     updateGrandTotal();
 }
 
 function updateGrandTotal() {
     let grand = 0;
     document.querySelectorAll('.row-total').forEach(td => {
-        grand += parseFloat(td.innerText.replace('₱ ', '')) || 0;
+        // Use regex to remove everything except numbers and dots
+        const cleanValue = td.innerText.replace(/[^0-9.]/g, '');
+        grand += parseFloat(cleanValue) || 0;
     });
-    document.getElementById('grand-total').innerText = `₱ ${grand.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+    
+    // Update the grand total display
+    document.getElementById('grand-total').innerText = `₱ ${grand.toLocaleString(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    })}`;
 }
 
 function deleteLastRow() {
