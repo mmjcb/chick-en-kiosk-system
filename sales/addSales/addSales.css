@@ -160,7 +160,7 @@ body {
     background: white; 
     border: 1px solid var(--border); 
     border-radius: var(--radius-md); 
-    overflow: hidden; 
+    overflow: visible; 
     margin-bottom: 25px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
 }
@@ -185,6 +185,7 @@ body {
     padding: 12px 15px; 
     border-bottom: 1px solid #f1f5f9; 
     position: relative; 
+    overflow: visible;
 }
 
 .cell-input { 
@@ -212,8 +213,8 @@ body {
     width: 100%; 
     background: white; 
     border: 1px solid var(--border); 
-    z-index: 100; 
-    max-height: 180px; 
+    z-index: 1000; 
+    max-height: 240px; 
     overflow-y: auto; 
     display: none; 
     border-radius: 0 0 var(--radius-sm) var(--radius-sm);

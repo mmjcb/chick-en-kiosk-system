@@ -257,49 +257,9 @@ function initChart() {
  * MODAL
  *********************************/
 function setupModal() {
-    const modal = document.getElementById("daily-sales-modal");
     const openBtn = document.getElementById("open-daily-modal");
-    const closeBtn = document.getElementById("close-modal");
-    const saveBtn = document.getElementById("save-sale");
-
-    openBtn.onclick = () => modal.classList.remove("hidden");
-    closeBtn.onclick = () => modal.classList.add("hidden");
-
-    saveBtn.onclick = () => {
-        const branch = document.getElementById("branch").value;
-        const name = document.getElementById("customer-name").value.trim();
-        const amount = parseFloat(document.getElementById("sale-amount").value);
-        const method = document.getElementById("payment-method").value;
-
-        if (!name || isNaN(amount)) {
-            showAlert("Please complete all fields", "error");
-            return;
-        }
-
-        const newSale = {
-            sales_id: "TEMP-" + String(salesData.length + 1).padStart(3, "0"),
-            formatted_sales_id: "TEMP-" + String(salesData.length + 1).padStart(3, "0"),
-            branch_location: branch,
-            customer_name: name,
-            transaction_date: new Date().toISOString().slice(0, 19).replace("T", " "),
-            date: new Date().toISOString().split("T")[0],
-            total_amount: amount,
-            source_type: method
-        };
-
-        salesData.unshift(newSale);
-
-        renderTable(salesData);
-        updateKPIs();
-
-        modal.classList.add("hidden");
-
-        // reset fields
-        document.getElementById("branch").value = "Branch 1";
-        document.getElementById("customer-name").value = "";
-        document.getElementById("sale-amount").value = "";
-
-        showAlert("Sale added!", "success");
+    openBtn.onclick = () => {
+        window.location.href = "addSales/addSales.html";
     };
 }
 
