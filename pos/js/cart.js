@@ -72,20 +72,18 @@ function updateUI() {
 
                     <div class="cart-bottom">
                         <div class="price-block">
-                            <span class="cart-price">₱${itemTotal.toFixed(2)}</span>
+                            <div class="cart-price-row">
+                                ${
+                                    isEditingPrice
+                                    ? `<input type="text" value="${itemTotal.toFixed(2)}" inputmode="decimal"
+                                        class="cart-price cart-price-input" data-price-edit="${i.id}"
+                                        onkeydown="handlePriceEditKey(event, ${i.id})">`
+                                    : `<span class="cart-price">₱${itemTotal.toFixed(2)}</span>`
+                                }
+                            </div>
                             <button class="price-edit-btn" onclick="${isEditingPrice ? `savePriceEdit(${i.id})` : `startPriceEdit(${i.id})`}">
                                 ${isEditingPrice ? "Save" : "Edit"}
                             </button>
-                            ${
-                                isEditingPrice
-                                ? `
-                                <input type="number" value="${itemTotal.toFixed(2)}" min="0" step="0.01"
-                                    class="price-edit-input" data-price-edit="${i.id}"
-                                    onkeydown="handlePriceEditKey(event, ${i.id})"
-                                    onblur="commitPriceEdit(${i.id}, this.value)">
-                                `
-                                : ""
-                            }
                         </div>
 
                         ${
@@ -202,7 +200,10 @@ function startPriceEdit(id) {
         const input = document.querySelector(`[data-price-edit="${id}"]`);
         if (input) {
             input.focus();
-            input.select();
+            const end = String(input.value || "").length;
+            if (typeof input.setSelectionRange === "function") {
+                input.setSelectionRange(end, end);
+            }
         }
     }, 0);
 }
