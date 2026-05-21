@@ -15,7 +15,7 @@ function addRow() {
             <input type="text" placeholder="Search product..." class="cell-input p-search">
             <div class="search-results"></div>
         </td>
-        <td><input type="number" value="1" min="1" oninput="calculateRow(this)" class="cell-input qty"></td>
+        <td><input type="number" placeholder="0.00" min="0" step="0.01" oninput="calculateRow(this)" class="cell-input qty" placeholder="0"></td>
         <td><input type="number" placeholder="0.00" oninput="calculateRow(this)" class="cell-input price"></td>
         <td class="row-total">₱ 0.00</td>
     `;
@@ -112,9 +112,9 @@ async function runSearch(input, query, list, allowEmpty) {
 
 function calculateRow(el) {
     const row = el.closest('tr');
-    const q = parseFloat(row.querySelector('.qty').value) || 0;
-    const p = parseFloat(row.querySelector('.price').value) || 0;
-    const total = q * p;
+    const grams = parseFloat(row.querySelector('.qty').value) || 0;
+    const pricePerKg = parseFloat(row.querySelector('.price').value) || 0;
+    const total = (grams / 1000) * pricePerKg;
     
     // Ensure there is a non-breaking space or a clear gap
     row.querySelector('.row-total').innerHTML = `<span>₱</span> ${total.toFixed(2)}`;

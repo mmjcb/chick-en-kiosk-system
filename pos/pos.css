@@ -464,6 +464,52 @@ body {
     font-size: 0.95rem;
 }
 
+.price-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.price-edit-btn {
+    align-self: flex-start;
+    background: transparent;
+    border: 1px solid #e2e8f0;
+    color: #374151;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.price-edit-btn:hover {
+    background: #f3f4f6;
+}
+
+.unit-price {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    color: #6b7280;
+}
+
+.price-input {
+    width: 90px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    font-family: 'Poppins', sans-serif;
+}
+
+.price-edit-input {
+    width: 90px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    font-family: 'Poppins', sans-serif;
+}
+
 /* QTY CONTROLS */
 .qty-btn-group { 
     display: flex; 

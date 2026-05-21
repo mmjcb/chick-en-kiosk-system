@@ -54,6 +54,7 @@ function updateUI() {
             const itemTotal = isWholesale
                 ? (i.price * i.weight / 1000)
                 : (i.price * i.qty);
+            const isEditingPrice = Boolean(i.editingTotal);
 
             return `
             <div class="cart-item">
@@ -70,7 +71,22 @@ function updateUI() {
                     </div>
 
                     <div class="cart-bottom">
-                        <span class="cart-price">₱${itemTotal.toFixed(2)}</span>
+                        <div class="price-block">
+                            <span class="cart-price">₱${itemTotal.toFixed(2)}</span>
+                            <button class="price-edit-btn" onclick="${isEditingPrice ? `savePriceEdit(${i.id})` : `startPriceEdit(${i.id})`}">
+                                ${isEditingPrice ? "Save" : "Edit"}
+                            </button>
+                            ${
+                                isEditingPrice
+                                ? `
+                                <input type="number" value="${itemTotal.toFixed(2)}" min="0" step="0.01"
+                                    class="price-edit-input" data-price-edit="${i.id}"
+                                    onkeydown="handlePriceEditKey(event, ${i.id})"
+                                    onblur="commitPriceEdit(${i.id}, this.value)">
+                                `
+                                : ""
+                            }
+                        </div>
 
                         ${
                             isWholesale
@@ -173,6 +189,64 @@ function removeCartItem(id) {
     cart = cart.filter(i => String(i.id) !== String(id));
     updateUI();
     renderProducts();
+}
+
+function startPriceEdit(id) {
+    const item = cart.find(i => String(i.id) === String(id));
+    if (!item) return;
+
+    item.editingTotal = true;
+    updateUI();
+
+    setTimeout(() => {
+        const input = document.querySelector(`[data-price-edit="${id}"]`);
+        if (input) {
+            input.focus();
+            input.select();
+        }
+    }, 0);
+}
+
+function savePriceEdit(id) {
+    const input = document.querySelector(`[data-price-edit="${id}"]`);
+    if (!input) return;
+    commitPriceEdit(id, input.value);
+}
+
+function handlePriceEditKey(event, id) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        commitPriceEdit(id, event.target.value);
+    }
+
+    if (event.key === "Escape") {
+        event.preventDefault();
+        cancelPriceEdit(id);
+    }
+}
+
+function commitPriceEdit(id, value) {
+    const item = cart.find(i => String(i.id) === String(id));
+    if (!item) return;
+
+    const nextTotal = parseFloat(value);
+    const divisor = item.type === "wholesale"
+        ? (parseFloat(item.weight) || 0) / 1000
+        : (parseFloat(item.qty) || 0);
+
+    if (Number.isFinite(nextTotal) && divisor > 0) {
+        item.price = Math.max(0, nextTotal / divisor);
+    }
+
+    item.editingTotal = false;
+    updateUI();
+}
+
+function cancelPriceEdit(id) {
+    const item = cart.find(i => String(i.id) === String(id));
+    if (!item) return;
+    item.editingTotal = false;
+    updateUI();
 }
 
 function getCartTotal() {
