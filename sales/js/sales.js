@@ -15,6 +15,21 @@ document.addEventListener("DOMContentLoaded", async () => {
     setupDateFilters();
     setupModal();
     setupExport();
+    // Listen for cross-tab sale updates and reload when a sale is added elsewhere
+    try {
+        if (typeof BroadcastChannel !== 'undefined') {
+            const bc = new BroadcastChannel('sales-updates');
+            bc.onmessage = (ev) => {
+                try {
+                    if (ev && ev.data && ev.data.type === 'sale-added') {
+                        loadSales();
+                    }
+                } catch (e) { console.error('sales update handler', e); }
+            };
+        }
+    } catch (e) {
+        console.warn('BroadcastChannel not available', e);
+    }
 });
 
 async function loadSales() {

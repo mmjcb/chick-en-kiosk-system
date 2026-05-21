@@ -938,6 +938,16 @@ body.modal-open .sidebar {
     transform: none;
 }
 
+/* Make the checkout modal's complete button match the POS proceed button when enabled */
+#complete-checkout-btn:not(:disabled) {
+    background: var(--brand-red);
+}
+
+#complete-checkout-btn:not(:disabled):hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
 /* HOVER */
 .btn-primary:not(:disabled):hover {
     opacity: 0.9;

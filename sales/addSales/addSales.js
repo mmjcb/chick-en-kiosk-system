@@ -173,6 +173,16 @@ async function saveSales() {
             throw new Error(result.error || "Failed to save sale");
         }
 
+        // Notify other open pages (sales report) that a sale was added
+        try {
+            if (typeof BroadcastChannel !== 'undefined') {
+                const bc = new BroadcastChannel('sales-updates');
+                bc.postMessage({ type: 'sale-added', id: result?.sale?.sales_id ?? null });
+            }
+        } catch (e) {
+            console.warn('BroadcastChannel not available', e);
+        }
+
         window.location.href = "../sales.html";
     } catch (e) {
         alert(e.message || "Failed to save sale.");

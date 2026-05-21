@@ -101,17 +101,29 @@ function setupDateFilters() {
  * KPI
  *********************************/
 function updateKPIs() {
-    const today = new Date().toISOString().split("T")[0];
+    // Use local date (YYYY-MM-DD) to match server-side stored dates
+    const t = new Date();
+    const today = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
 
     const daily = salesData
         .filter(s => s.date === today)
         .reduce((sum, s) => sum + s.total_amount, 0);
 
-    const monthly = salesData.reduce((sum, s) => sum + s.total_amount, 0);
+    // compute totals for current month
+    const now = new Date();
+    const monthly = salesData
+        .filter(s => {
+            const d = new Date(s.date);
+            return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+        })
+        .reduce((sum, s) => sum + s.total_amount, 0);
 
     document.getElementById("daily-revenue").textContent =
         "₱" + daily.toLocaleString(undefined, {minimumFractionDigits: 2});
 
     document.getElementById("total-monthly-sales").textContent =
         "₱" + monthly.toLocaleString(undefined, {minimumFractionDigits: 2});
+
+    // refresh chart to reflect latest salesData
+    if (typeof initChart === 'function') initChart();
 }
