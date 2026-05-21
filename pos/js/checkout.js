@@ -54,6 +54,15 @@ async function completeTransaction() {
 
         // 4. Reset for next customer
         resetAfterTransaction();
+        // Notify other tabs/pages that a sale was added so reports can refresh
+        try {
+            if (typeof BroadcastChannel !== 'undefined') {
+                const bc = new BroadcastChannel('sales-updates');
+                bc.postMessage({ type: 'sale-added', id: result?.receipt_id ?? null });
+            }
+        } catch (e) {
+            console.warn('Could not post sale update', e);
+        }
 
     } catch (error) {
         console.error("Transaction Error:", error);

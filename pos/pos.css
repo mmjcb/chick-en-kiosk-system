@@ -470,6 +470,12 @@ body {
     gap: 4px;
 }
 
+.cart-price-row {
+    min-height: 24px;
+    display: flex;
+    align-items: center;
+}
+
 .price-edit-btn {
     align-self: flex-start;
     background: transparent;
@@ -502,12 +508,17 @@ body {
     font-family: 'Poppins', sans-serif;
 }
 
-.price-edit-input {
-    width: 90px;
-    padding: 4px 6px;
-    border-radius: 6px;
-    border: 1px solid #e2e8f0;
-    font-family: 'Poppins', sans-serif;
+.cart-price-input {
+    width: 110px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--brand-red);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0;
+    margin: 0;
+    caret-color: var(--brand-red);
 }
 
 /* QTY CONTROLS */
@@ -936,6 +947,16 @@ body.modal-open .sidebar {
     opacity: 0.6;
     cursor: not-allowed;
     transform: none;
+}
+
+/* Make the checkout modal's complete button match the POS proceed button when enabled */
+#complete-checkout-btn:not(:disabled) {
+    background: var(--brand-red);
+}
+
+#complete-checkout-btn:not(:disabled):hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
 }
 
 /* HOVER */
