@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: May 21, 2026 at 09:51 PM
+-- Generation Time: May 22, 2026 at 05:14 PM
 -- Server version: 10.4.32-MariaDB-log
 -- PHP Version: 8.2.12
 
@@ -93,20 +93,41 @@ CREATE TABLE `product` (
   `price` decimal(10,2) NOT NULL,
   `stock_quantity` decimal(10,2) NOT NULL,
   `reorder_level` int(11) DEFAULT 0,
-  `unit_type` enum('kg','piece') NOT NULL
+  `unit_type` enum('kg','piece') NOT NULL,
+  `product_image` varchar(255) DEFAULT 'assets/logo.png'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `product`
 --
 
-INSERT INTO `product` (`product_id`, `category_id`, `product_name`, `price`, `stock_quantity`, `reorder_level`, `unit_type`) VALUES
-(10, 1, 'Breast of Chicken', 230.00, 652.00, 0, 'kg'),
-(11, 1, 'Dcut', 190.00, 32.60, 0, 'kg'),
-(12, 1, 'Drumstick', 225.00, 505.70, 0, 'kg'),
-(13, 3, 'Head', 60.00, 41.50, 0, 'kg'),
-(14, 3, 'Liver', 260.00, 13.00, 0, 'kg'),
-(21, 3, 'Adidas', 60.00, 1984.77, 0, 'kg');
+INSERT INTO `product` (`product_id`, `category_id`, `product_name`, `price`, `stock_quantity`, `reorder_level`, `unit_type`, `product_image`) VALUES
+(10, 1, 'Breast of Chicken', 230.00, 652.00, 0, 'kg', 'assets/logo.png'),
+(11, 1, 'Dcut', 190.00, 32.60, 0, 'kg', 'assets/logo.png'),
+(12, 1, 'Drumstick', 225.00, 505.70, 0, 'kg', 'assets/logo.png'),
+(13, 3, 'Head', 60.00, 41.50, 0, 'kg', 'assets/logo.png'),
+(14, 3, 'Liver', 260.00, 13.00, 0, 'kg', 'assets/logo.png'),
+(21, 3, 'Adidas', 60.00, 1984.77, 0, 'kg', 'assets/logo.png'),
+(23, 1, 'Dressed Chicken', 185.00, 10.00, 0, 'kg', 'assets/logo.png'),
+(24, 1, 'Liver', 260.00, 15.00, 0, 'kg', 'uploads/1779457158_6901e879-d9ae-4000-9577-b35ef18b6fb5.jpg'),
+(25, 1, 'Dressed Chicken Magnolia', 185.00, 20.00, 0, 'kg', 'assets/logo.png'),
+(26, 1, 'Gizzard', 160.00, 20.00, 0, 'kg', 'assets/logo.png'),
+(27, 1, 'Feet', 100.00, 20.00, 0, 'kg', 'assets/logo.png'),
+(28, 3, 'Small Intestine', 100.00, 20.00, 0, 'kg', 'assets/logo.png'),
+(29, 3, 'Proven', 100.00, 20.00, 0, 'kg', 'assets/logo.png'),
+(30, 1, 'Neck', 125.00, 20.00, 0, 'kg', 'assets/logo.png'),
+(31, 1, 'Drumstick', 255.00, 20.00, 0, 'kg', 'assets/logo.png'),
+(32, 1, 'Wings', 225.00, 20.00, 0, 'kg', 'assets/logo.png'),
+(33, 1, 'Thigh', 225.00, 20.00, 0, 'kg', 'assets/logo.png'),
+(34, 1, 'Breast', 225.00, 20.00, 0, 'kg', 'assets/logo.png'),
+(35, 1, 'Soupack', 125.00, 20.00, 0, 'piece', 'assets/logo.png'),
+(36, 4, 'Pork Masks', 185.00, 20.00, 0, 'kg', 'assets/logo.png'),
+(37, 4, 'Pork Jowl', 240.00, 20.00, 0, 'kg', 'assets/logo.png'),
+(38, 4, 'Pork Belly', 280.00, 20.00, 0, 'kg', 'assets/logo.png'),
+(39, 4, 'Rosary Bone', 185.00, 20.00, 0, 'kg', 'assets/logo.png'),
+(40, 4, 'Pork Liver', 175.00, 20.00, 0, 'kg', 'assets/logo.png'),
+(41, 2, 'Chorizo Jumbo', 125.00, 20.00, 0, 'piece', 'assets/logo.png'),
+(42, 2, 'Ready to Cook Fried Chicken', 245.00, 20.00, 0, 'piece', 'assets/logo.png');
 
 -- --------------------------------------------------------
 
@@ -575,7 +596,7 @@ ALTER TABLE `inventory_log`
 -- AUTO_INCREMENT for table `product`
 --
 ALTER TABLE `product`
-  MODIFY `product_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `product_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
 
 --
 -- AUTO_INCREMENT for table `sales`
