@@ -122,6 +122,23 @@
     </div>
 </div>
 
+<!-- ADMIN VERIFY (DELETE CONFIRMATION) -->
+<div id="adminVerifyModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Admin Verification</h3>
+            <span class="close" onclick="closeModal('adminVerifyModal')">&times;</span>
+        </div>
+
+        <div class="modal-body">
+            <p id="adminVerifyTarget" style="margin-bottom: 12px; color: #8d99ae; font-weight: 600;"></p>
+            <input type="text" id="verifyAdminUser" placeholder="Admin username">
+            <input type="password" id="verifyAdminPass" placeholder="Admin password">
+            <button id="verifyDeleteBtn" class="primary-btn" type="button">Confirm Delete</button>
+        </div>
+    </div>
+</div>
+
 <!-- TOAST -->
 <div id="toastContainer"></div>
 

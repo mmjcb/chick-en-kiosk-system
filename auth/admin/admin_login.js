@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* ---------------- ELEMENTS ---------------- */
     const loginForm = document.getElementById('adminLoginForm');
+    const verifyDeleteBtn = document.getElementById('verifyDeleteBtn');
 
     /* ---------------- TOAST SYSTEM ---------------- */
     function showToast(message, type = "default") {
@@ -15,14 +16,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const toast = document.createElement('div');
         toast.classList.add('toast');
-
         if (type === "success") toast.classList.add('success');
         if (type === "warning") toast.classList.add('warning');
 
         toast.innerHTML = `<p>${message}</p>`;
         container.appendChild(toast);
 
-        // Auto-remove toast
         setTimeout(() => {
             toast.style.animation = "fadeOut 0.3s ease forwards";
             setTimeout(() => toast.remove(), 300);
@@ -36,24 +35,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const username = document.getElementById('adminUser').value.trim();
             const password = document.getElementById('adminPass').value.trim();
-
             const loginBtn = loginForm.querySelector('button');
             const originalBtnText = loginBtn.innerText;
 
-            // Loading State
             loginBtn.innerText = "Authenticating...";
             loginBtn.disabled = true;
 
             try {
-                const response = await fetch("actions/login.php", {
+                // FIXED PATH: Ensure this matches your folder structure
+                const response = await fetch("../actions/login.php", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ username, password })
                 });
 
-                // Check if the file even exists/responded
                 if (!response.ok) {
-                    throw new Error(`HTTP Error ${response.status}`);
+                    throw new Error(`Server returned ${response.status}: ${response.statusText}`);
                 }
 
                 const result = await response.json();
@@ -61,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (result.success) {
                     showToast(`Welcome back, ${result.username}!`, "success");
                     setTimeout(() => {
-                        window.location.href = "../dashboard/dashboard.html";
+                        window.location.href = result.redirect;
                     }, 800);
                 } else {
                     showToast(result.error || "Invalid Credentials", "warning");
@@ -69,8 +66,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     loginBtn.disabled = false;
                 }
             } catch (error) {
-                console.error("Login Fetch Error:", error);
-                showToast("Server Connection Error. Check console (F12).", "warning");
+                console.error("Detailed Login Error:", error);
+                showToast("Connection Error. Check console (F12) for details.", "warning");
                 loginBtn.innerText = originalBtnText;
                 loginBtn.disabled = false;
             }
@@ -82,10 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const modal = document.getElementById(id);
         if (modal) {
             modal.style.display = "flex";
-            // If opening the view modal, refresh the list
-            if (id === "viewModal") {
-                renderUserList();
-            }
+            if (id === "viewModal") renderUserList();
         }
     };
 
@@ -107,24 +101,23 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         try {
-            const response = await fetch("actions/create_user.php", {
+            const response = await fetch("../actions/create_user.php", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ username: name, role: role })
             });
 
             const result = await response.json();
-
             if (result.success) {
-                showToast(`User "${name}" created successfully`, "success");
+                showToast(`User "${name}" created`, "success");
                 nameInput.value = "";
                 closeModal('addModal');
-                renderUserList(); // Refresh list if open
+                renderUserList();
             } else {
                 showToast(result.error, "warning");
             }
         } catch (error) {
-            showToast("Failed to connect to create_user.php", "warning");
+            showToast("Create user request failed", "warning");
         }
     };
 
@@ -133,14 +126,16 @@ document.addEventListener("DOMContentLoaded", () => {
         const tbody = document.getElementById('userTableBody');
         if (!tbody) return;
 
-        tbody.innerHTML = "<tr><td colspan='3'>Loading database...</td></tr>";
+        tbody.innerHTML = "<tr><td colspan='3'>Loading...</td></tr>";
 
         try {
-            const res = await fetch("actions/get_users.php");
+            const res = await fetch("../actions/get_users.php");
+            if (!res.ok) throw new Error("Could not fetch users");
+
             const users = await res.json();
 
             if (!users || users.length === 0) {
-                tbody.innerHTML = "<tr><td colspan='3'>No users found in 'user' table</td></tr>";
+                tbody.innerHTML = "<tr><td colspan='3'>No users found</td></tr>";
                 return;
             }
 
@@ -156,32 +151,100 @@ document.addEventListener("DOMContentLoaded", () => {
                 </tr>
             `).join('');
         } catch (e) {
-            console.error("List Fetch Error:", e);
-            tbody.innerHTML = "<tr><td colspan='3'>Error connecting to database</td></tr>";
+            tbody.innerHTML = "<tr><td colspan='3'>Error loading database</td></tr>";
         }
     }
 
     /* ---------------- DELETE USER ---------------- */
-    window.deleteUser = async function (id, name) {
-        if (!confirm(`Are you sure you want to remove ${name}?`)) return;
+    let pendingDelete = null; // { id, name }
+
+    function openAdminVerifyModal(targetName) {
+        const target = document.getElementById('adminVerifyTarget');
+        const userEl = document.getElementById('verifyAdminUser');
+        const passEl = document.getElementById('verifyAdminPass');
+
+        if (target) target.innerText = `Enter admin credentials to delete: ${targetName}`;
+        if (userEl) userEl.value = "";
+        if (passEl) passEl.value = "";
+
+        openModal('adminVerifyModal');
+        setTimeout(() => userEl?.focus(), 0);
+    }
+
+    async function performDeleteUser(id, name, adminUsername = "", adminPassword = "") {
+        const res = await fetch("../actions/delete_user.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                user_id: id,
+                admin_username: adminUsername,
+                admin_password: adminPassword
+            })
+        });
+        const result = await res.json();
+
+        if (result.success) {
+            showToast(`${name} removed`, "warning");
+            renderUserList();
+        } else {
+            showToast(result.error || "Delete failed", "warning");
+        }
+    }
+
+    window.deleteUser = function (id, name) {
+        pendingDelete = { id, name };
+        openAdminVerifyModal(name);
+    };
+
+    async function verifyAdminAndDelete() {
+        if (!pendingDelete) return;
+
+        const userEl = document.getElementById('verifyAdminUser');
+        const passEl = document.getElementById('verifyAdminPass');
+        const username = userEl?.value.trim() || "";
+        const password = passEl?.value || "";
+
+        if (!username || !password) {
+            showToast("Admin username and password required", "warning");
+            return;
+        }
+
+        const originalText = verifyDeleteBtn ? verifyDeleteBtn.innerText : "";
+        if (verifyDeleteBtn) {
+            verifyDeleteBtn.innerText = "Verifying...";
+            verifyDeleteBtn.disabled = true;
+        }
 
         try {
-            const res = await fetch("actions/delete_user.php", {
+            const res = await fetch("../actions/verify_admin.php", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ user_id: id })
+                body: JSON.stringify({ username, password })
             });
             const result = await res.json();
 
-            if (result.success) {
-                showToast(`${name} removed`, "warning");
-                renderUserList();
-            } else {
-                showToast(result.error, "warning");
+            if (!result.success) {
+                showToast(result.error || "Invalid admin credentials", "warning");
+                return;
             }
-        } catch (e) {
-            showToast("Delete request failed", "warning");
-        }
-    };
 
+            // Delete using the same admin credentials that were verified
+            closeModal('adminVerifyModal');
+            await performDeleteUser(pendingDelete.id, pendingDelete.name, username, password);
+            pendingDelete = null;
+
+        } catch (e) {
+            showToast("Verification failed", "warning");
+        } finally {
+            if (verifyDeleteBtn) {
+                verifyDeleteBtn.innerText = originalText;
+                verifyDeleteBtn.disabled = false;
+            }
+        }
+    }
+
+    verifyDeleteBtn?.addEventListener('click', verifyAdminAndDelete);
+    document.getElementById('verifyAdminPass')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') verifyAdminAndDelete();
+    });
 });

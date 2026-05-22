@@ -21,6 +21,23 @@ try {
         $ref_num = trim((string)($data['gcash_ref'] ?? ''));
         if ($ref_num === '') throw new Exception("Reference number required");
 
+        // Validate ref format: GCash is numeric (max 13), Grab can be alphanumeric (max 30)
+        if ($source_type === 'grab') {
+            if (!preg_match('/^[A-Za-z0-9]+$/', $ref_num)) {
+                throw new Exception("Grab reference must contain letters and digits only");
+            }
+            if (strlen($ref_num) > 30) {
+                throw new Exception("Grab reference cannot exceed 30 characters");
+            }
+        } else {
+            if (!preg_match('/^\d+$/', $ref_num)) {
+                throw new Exception("GCash reference must contain digits only");
+            }
+            if (strlen($ref_num) > 13) {
+                throw new Exception("GCash reference cannot exceed 13 digits");
+            }
+        }
+
         $col = ($source_type === 'grab') ? 'grab_ref' : 'gcash_ref';
         $refStmt = $conn->prepare("SELECT sales_id FROM sales WHERE $col = ? LIMIT 1");
         $refStmt->execute([$ref_num]);

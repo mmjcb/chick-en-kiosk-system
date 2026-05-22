@@ -140,19 +140,20 @@ function renderReceipt(data, manualRef = "") {
                 <span style="font-family: monospace;">${refToShow}</span>
             </div>
         `;
-    } else {
-        html += `
-            <div class="receipt-row">
-                <span>CASH RECEIVED</span>
-                <span>₱${parseFloat(data.amount_received).toFixed(2)}</span>
-            </div>
-
-            <div class="receipt-row">
-                <span>CHANGE</span>
-                <span>₱${parseFloat(data.change).toFixed(2)}</span>
-            </div>
-        `;
     }
+
+    // Show amount received/change for all payment methods (calculation is unified).
+    html += `
+        <div class="receipt-row">
+            <span>AMOUNT RECEIVED</span>
+            <span>₱${parseFloat(data.amount_received).toFixed(2)}</span>
+        </div>
+
+        <div class="receipt-row">
+            <span>CHANGE</span>
+            <span>₱${parseFloat(data.change).toFixed(2)}</span>
+        </div>
+    `;
 
     if (remarksText) {
         html += `
@@ -189,7 +190,8 @@ function openCheckoutModal() {
     document.getElementById("checkout-modal").style.display = "flex";
     document.body.classList.add("modal-open");
 
-    validatePayment();
+    // Recompute totals/enable states and apply digital-payment rules (auto amount, etc.)
+    updatePaymentUI();
 }
 
 function closeCheckoutModal() {

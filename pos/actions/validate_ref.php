@@ -25,12 +25,20 @@ try {
         throw new Exception("Reference number is required");
     }
 
-    if (!preg_match('/^\d+$/', $reference_number)) {
-        throw new Exception("Reference must contain digits only");
-    }
-
-    if (strlen($reference_number) > 13) {
-        throw new Exception("Reference cannot exceed 13 digits");
+    if ($payment_mode === 'grab') {
+        if (!preg_match('/^[A-Za-z0-9]+$/', $reference_number)) {
+            throw new Exception("Reference must contain letters and digits only");
+        }
+        if (strlen($reference_number) > 30) {
+            throw new Exception("Reference cannot exceed 30 characters");
+        }
+    } else {
+        if (!preg_match('/^\d+$/', $reference_number)) {
+            throw new Exception("Reference must contain digits only");
+        }
+        if (strlen($reference_number) > 13) {
+            throw new Exception("Reference cannot exceed 13 digits");
+        }
     }
 
     $column = $payment_mode === 'grab' ? 'grab_ref' : 'gcash_ref';

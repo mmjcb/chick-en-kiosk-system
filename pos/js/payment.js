@@ -6,13 +6,10 @@ function getPaymentState() {
     const discount = Math.min(discountAmount || 0, subtotal);
     const total = subtotal - discount;
 
-    let amount;
-    if (paymentMode === "gcash" || paymentMode === "grab") {
-        // Automatic mapping for digital payments
-        amount = total;
-    } else {
-        amount = parseFloat(document.getElementById("amount-input")?.value) || 0;
-    }
+    // Use the same amount-received logic for all payment modes.
+    // For GCash/Grab we still require reference confirmation elsewhere, but
+    // change/validation should behave like cash (based on entered amount).
+    const amount = parseFloat(document.getElementById("amount-input")?.value) || 0;
 
     const change = amount - total;
 
@@ -49,6 +46,7 @@ function validateGCashReference() {
 
     if (!ref) return false;
     const value = ref.value.trim();
+    const mode = (typeof paymentMode === "string" ? paymentMode : "gcash");
 
     if (!value) {
         error.innerText = "";
@@ -56,14 +54,18 @@ function validateGCashReference() {
         return false;
     }
 
-    if (!/^\d+$/.test(value)) {
-        error.innerText = "Digits only";
+    const isGrab = mode === "grab";
+    const re = isGrab ? /^[A-Za-z0-9]+$/ : /^\d+$/;
+    const maxLen = isGrab ? 30 : 13;
+
+    if (!re.test(value)) {
+        error.innerText = isGrab ? "Letters and digits only" : "Digits only";
         btn.disabled = true;
         return false;
     }
 
-    if (value.length > 13) {
-        error.innerText = "Max 13 digits";
+    if (value.length > maxLen) {
+        error.innerText = `Max ${maxLen} characters`;
         btn.disabled = true;
         return false;
     }
@@ -129,9 +131,12 @@ function validatePayment(state) {
     const hasItems = cart.length > 0;
     const hasEnough = s.amount >= (s.total - 0.01);
 
-    let valid = (paymentMode === "gcash" || paymentMode === "grab")
-        ? (hasItems && gcashConfirmed)
-        : (hasItems && hasEnough);
+    let valid;
+    if (paymentMode === "gcash" || paymentMode === "grab") {
+        valid = hasItems && hasEnough && gcashConfirmed;
+    } else {
+        valid = hasItems && hasEnough;
+    }
 
     btn.disabled = !valid;
 }
