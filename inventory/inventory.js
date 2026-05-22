@@ -5,6 +5,7 @@ const sidebarHTML = `
 <aside class="sidebar">
     <div class="logo-section">
         <img src="../assets/logo.png" class="brand-logo">
+
         <div class="brand-names">
             <span class="name-top">Chick en</span>
             <span class="name-bottom">Kiosk</span>
@@ -14,23 +15,42 @@ const sidebarHTML = `
     <nav class="nav-menu">
         <ul>
             <li class="nav-item" data-page="../dashboard/dashboard.html">
-                <i class='bx bxs-grid-alt'></i> <span>Dashboard</span>
+                <i class='bx bxs-grid-alt'></i>
+                <span>Dashboard</span>
             </li>
+
             <li class="nav-item" data-page="../pos/pos.html">
-                <i class='bx bxs-cart-add'></i> <span>POS</span>
+                <i class='bx bxs-cart-add'></i>
+                <span>POS</span>
             </li>
+
             <li class="nav-item active" data-page="../inventory/inventory.html">
-                <i class='bx bxs-package'></i> <span>Inventory</span>
+                <i class='bx bxs-package'></i>
+                <span>Inventory</span>
             </li>
+
             <li class="nav-item" data-page="../sales/sales.html">
-                <i class='bx bxs-bar-chart-alt-2'></i> <span>Sales</span>
+                <i class='bx bxs-bar-chart-alt-2'></i>
+                <span>Sales</span>
             </li>
         </ul>
     </nav>
 
     <div class="sidebar-footer">
         <div class="user-profile" onclick="logout()">
-            <div class="avatar" style="width:40px; height:40px; background:#ffb703; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#000; font-weight:bold;">A</div>
+            <div class="avatar"
+                style="width:40px;
+                height:40px;
+                background:#ffb703;
+                border-radius:10px;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                color:#000;
+                font-weight:bold;">
+                A
+            </div>
+
             <div class="user-info">
                 <span class="user-name">Manager</span>
                 <span class="user-role">Administrator</span>
@@ -44,22 +64,47 @@ const sidebarHTML = `
  * GLOBAL STATE
  *********************************/
 let deleteId = null;
+let editingId = null;
+let restockId = null;
+
+let products = [];
+let filteredProducts = [];
+
+const BASE_URL = "/chick-en-kiosk-system";
 
 /*********************************
  * INIT
  *********************************/
 document.addEventListener("DOMContentLoaded", () => {
+
     injectSidebar();
+
     setupNavigation();
+
     loadProducts();
-    setupEvents();
+
+    setupSearchAndFilter();
+
+    document.getElementById("image")
+        .addEventListener("change", function(e) {
+
+            const file = e.target.files[0];
+
+            if (file) {
+                document.getElementById("image-preview")
+                    .src = URL.createObjectURL(file);
+            }
+
+        });
 });
 
 /*********************************
  * SIDEBAR
  *********************************/
 function injectSidebar() {
+
     const container = document.getElementById("sidebar-container");
+
     if (container) {
         container.innerHTML = sidebarHTML;
     }
@@ -69,95 +114,256 @@ function injectSidebar() {
  * NAVIGATION
  *********************************/
 function setupNavigation() {
+
     const navItems = document.querySelectorAll(".nav-item");
 
     navItems.forEach(item => {
+
         item.addEventListener("click", () => {
-            window.location.href = item.getAttribute("data-page");
+
+            window.location.href =
+                item.getAttribute("data-page");
+
         });
+
     });
 }
 
 /*********************************
- * EVENTS
+ * SEARCH + FILTER EVENTS
  *********************************/
-function setupEvents() {
+function setupSearchAndFilter() {
+
     const search = document.getElementById("search");
     const category = document.getElementById("category");
     const sort = document.getElementById("sort");
 
-    if (search) search.addEventListener("input", loadProducts);
-    if (category) category.addEventListener("change", loadProducts);
-    if (sort) sort.addEventListener("change", loadProducts);
+    if (search) {
+        search.addEventListener("input", applyFilters);
+    }
+
+    if (category) {
+        category.addEventListener("change", applyFilters);
+    }
+
+    if (sort) {
+        sort.addEventListener("change", applyFilters);
+    }
 }
 
 /*********************************
- * LOAD PRODUCTS (MYSQL)
+ * LOAD PRODUCTS (MYSQL AJAX)
  *********************************/
-function loadProducts() {
-    fetch("actions/fetch_products.php")
-        .then(res => res.json())
-        .then(data => {
-            console.log("DATA LOADED:", data); // DEBUG
-            renderTable(data);
-        })
-        .catch(err => console.error("LOAD ERROR:", err));
+async function loadProducts() {
+
+    try {
+
+        const response =
+            await fetch("actions/fetch_products.php");
+
+        const data = await response.json();
+
+        console.log("DATA LOADED:", data);
+
+        // MAP DATABASE DATA
+        products = data.map(p => ({
+
+            id: parseInt(p.product_id),
+
+            name: p.product_name,
+
+            price: parseFloat(p.price),
+
+            stock: parseFloat(p.stock_quantity),
+
+            category:
+                p.category_name || "Uncategorized",
+
+            category_id: p.category_id,
+
+            type:
+                (p.unit_type || "").toLowerCase()
+
+        }));
+
+        filteredProducts = [...products];
+
+        renderProducts();
+
+    } catch (err) {
+
+        console.error("LOAD ERROR:", err);
+
+    }
 }
 
+/*********************************
+ * APPLY SEARCH + FILTER + SORT
+ *********************************/
+function applyFilters() {
 
- // RENDER TABLE
+    const searchValue =
+        document
+            .getElementById("search")
+            .value
+            .toLowerCase();
 
-function renderTable(data) {
-    const tbody = document.getElementById("tbody");
+    const categoryValue =
+        document
+            .getElementById("category")
+            .value
+            .toLowerCase();
+
+    const sortValue =
+        document
+            .getElementById("sort")
+            .value;
+
+    // FILTER
+    filteredProducts = products.filter(product => {
+
+        const matchSearch =
+            product.name
+                .toLowerCase()
+                .includes(searchValue);
+
+        const matchCategory =
+            categoryValue === "all" ||
+
+            product.category
+                .toLowerCase() === categoryValue;
+
+        return matchSearch && matchCategory;
+    });
+
+    // SORT
+    if (sortValue === "name") {
+
+        filteredProducts.sort((a, b) =>
+            a.name.localeCompare(b.name)
+        );
+
+    } else if (sortValue === "stock") {
+
+        filteredProducts.sort((a, b) =>
+            a.stock - b.stock
+        );
+
+    } else {
+
+        filteredProducts.sort((a, b) =>
+            a.id - b.id
+        );
+    }
+
+    renderProducts();
+}
+
+/*********************************
+ * RENDER PRODUCTS
+ *********************************/
+function renderProducts() {
+
+    const tbody =
+        document.getElementById("tbody");
+
     if (!tbody) return;
 
     tbody.innerHTML = "";
 
-    data.forEach(p => {
+    if (filteredProducts.length === 0) {
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6"
+                    style="text-align:center;">
+                    No products found
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    filteredProducts.forEach(product => {
+
         tbody.innerHTML += `
+
         <tr>
-            <td>${p.product_id}</td>
-            <td>${p.product_name}</td>
-            <td>${p.category_id}</td>
-            <td>₱${Number(p.price).toFixed(2)}</td>
-            <td>${p.stock_quantity}</td>
+        
+            <td>${product.id}</td>
+
+            <td>${product.name}</td>
+
+            <td>${product.category}</td>
+
+            <td>₱${product.price.toFixed(2)}</td>
+
+            <td>${product.stock}</td>
+
             <td style="text-align:right;">
-               
-                <button onclick="openRestockModal(${p.product_id})" class="restock-btn">
+
+                <button
+                    onclick="openRestockModal(${product.id})"
+                    class="restock-btn">
+
                     <i class='bx bx-layer-plus'></i>
-                </button>
-                       
-                <button onclick="openEditModal(${p.product_id})" class="edit-btn">
-                    <i class='bx bxs-edit'></i>
+
                 </button>
 
-                <button onclick="openDeleteModal(${p.product_id})" class="del-btn">
-                    <i class='bx bxs-trash'></i>
+                <button
+                    onclick="openEditModal(${product.id})"
+                    class="edit-btn">
+
+                    <i class='bx bxs-edit'></i>
+
                 </button>
+
+                <button
+                    onclick="openDeleteModal(${product.id})"
+                    class="del-btn">
+
+                    <i class='bx bxs-trash'></i>
+
+                </button>
+
             </td>
+
         </tr>
+
         `;
+        console.log("FULL PRODUCT:", product);
+        console.log("IMAGE FIELD:", product.product_image);
     });
 }
 
-
-// ADD PRODUCT
-
+/*********************************
+ * ADD PRODUCT
+ *********************************/
 function openAddModal() {
-    document.getElementById("modal-title").innerText = "Add Product";
-    document.getElementById("name").value = "";
-    document.getElementById("price").value = "";
-    document.getElementById("stock").value = "";
-    document.getElementById("category-input").value = "Poultry";
 
-    document.getElementById("modal-overlay").classList.remove("hidden");
+    editingId = null;
+
+    document.getElementById("modal-title")
+        .innerText = "Add Product";
+
+    document.getElementById("name").value = "";
+
+    document.getElementById("price").value = "";
+
+    document.getElementById("stock").value = "";
+
+    document.getElementById("category-input").value = "1";
+
+    document.getElementById("modal-overlay")
+        .classList.remove("hidden");
 }
 
 function closeModal() {
-    document.getElementById("modal-overlay").classList.add("hidden");
-}
 
-let editingId = null;
+    document.getElementById("modal-overlay")
+        .classList.add("hidden");
+}
 
 function saveProduct() {
 
@@ -167,11 +373,36 @@ function saveProduct() {
         formData.append("id", editingId);
     }
 
-    formData.append("name", document.getElementById("name").value);
-    formData.append("category", document.getElementById("category-input").value);
-    formData.append("price", document.getElementById("price").value);
-    formData.append("stock", document.getElementById("stock").value);
-    formData.append("unit_type", document.getElementById("type-input").value);
+    formData.append(
+        "name",
+        document.getElementById("name").value
+    );
+
+    formData.append(
+        "category",
+        document.getElementById("category-input").value
+    );
+
+    formData.append(
+        "price",
+        document.getElementById("price").value
+    );
+
+    formData.append(
+        "stock",
+        document.getElementById("stock").value
+    );
+
+    formData.append(
+        "unit_type",
+        document.getElementById("type-input").value
+    );
+
+    const imageFile = document.getElementById("image").files[0];
+
+    if (imageFile) {
+        formData.append("image", imageFile);
+    }
 
     let url = editingId
         ? "actions/update_product.php"
@@ -181,142 +412,208 @@ function saveProduct() {
         method: "POST",
         body: formData
     })
+
         .then(res => res.text())
+
         .then(res => {
 
             console.log(res);
 
             if (res.trim() === "success") {
+
                 closeModal();
+
                 loadProducts();
+
                 editingId = null;
+
             } else {
+
                 alert(res);
+
             }
 
         });
 }
 
-// RESTOCK PRODUCT
-
+/*********************************
+ * RESTOCK PRODUCT
+ *********************************/
 function closeRestockModal() {
-    document.getElementById("restock-modal").classList.add("hidden");
+
+    document.getElementById("restock-modal")
+        .classList.add("hidden");
 }
+
 function openRestockModal(id) {
 
     restockId = id;
 
-    fetch("actions/fetch_products.php")
-        .then(res => res.json())
-        .then(data => {
-            const product = data.find(p => p.product_id == id);
-            if (!product) return;
+    const product =
+        products.find(p => p.id == id);
 
-            document.getElementById("restock-name").value = product.product_name;
-            document.getElementById("restock-amount").value = "";
+    if (!product) return;
 
-            document.getElementById("restock-modal").classList.remove("hidden");
-        });
+    document.getElementById("restock-name")
+        .value = product.name;
+
+    document.getElementById("restock-amount")
+        .value = "";
+
+    document.getElementById("restock-modal")
+        .classList.remove("hidden");
 }
 
 function confirmRestock() {
 
-    const amount = parseFloat(document.getElementById("restock-amount").value);
+    const amount = parseFloat(
+        document.getElementById("restock-amount").value
+    );
 
     if (isNaN(amount) || amount <= 0) {
+
         alert("Invalid amount");
+
         return;
     }
 
     if (!restockId) {
+
         alert("No product selected");
+
         return;
     }
 
     let formData = new FormData();
+
     formData.append("id", restockId);
+
     formData.append("amount", amount);
 
     fetch("actions/restock_product.php", {
         method: "POST",
         body: formData
     })
+
         .then(res => res.text())
+
         .then(res => {
 
             console.log(res);
 
             if (res.trim() === "success") {
+
                 closeRestockModal();
+
                 loadProducts();
+
             } else {
+
                 alert(res);
+
             }
 
         });
 }
 
-// EDIT PRODUCT
+/*********************************
+ * EDIT PRODUCT
+ *********************************/
 function openEditModal(id) {
 
     editingId = id;
 
-    fetch("actions/fetch_products.php")
-        .then(res => res.json())
-        .then(data => {
-            const product = data.find(p => p.product_id == id);
-            if (!product) return;
+    const product =
+        products.find(p => p.id == id);
 
-            document.getElementById("modal-title").innerText = "Edit Product";
-            document.getElementById("name").value = product.product_name;
-            document.getElementById("price").value = product.price;
-            document.getElementById("stock").value = product.stock_quantity;
-            document.getElementById("category-input").value = product.category_id;
+    if (!product) return;
 
-            document.getElementById("modal-overlay").classList.remove("hidden");
-        });
+    document.getElementById("modal-title")
+        .innerText = "Edit Product";
+
+    document.getElementById("name")
+        .value = product.name;
+
+    document.getElementById("price")
+        .value = product.price;
+
+    document.getElementById("stock")
+        .value = product.stock;
+
+    document.getElementById("category-input")
+        .value = product.category_id;
+
+    document.getElementById("type-input")
+        .value = product.type;
+
+    document.getElementById("modal-overlay")
+        .classList.remove("hidden");
 }
 
-// DELETE PRODUCT
-
+/*********************************
+ * DELETE PRODUCT
+ *********************************/
 function openDeleteModal(id) {
+
     deleteId = id;
-    document.getElementById("delete-modal").classList.remove("hidden");
+
+    document.getElementById("delete-modal")
+        .classList.remove("hidden");
 }
 
 function closeDeleteModal() {
-    document.getElementById("delete-modal").classList.add("hidden");
+
+    document.getElementById("delete-modal")
+        .classList.add("hidden");
 }
 
 function confirmDelete() {
+
     let formData = new FormData();
+
     formData.append("id", deleteId);
 
     fetch("actions/delete_product.php", {
         method: "POST",
         body: formData
     })
+
         .then(res => res.text())
+
         .then(res => {
+
             if (res.trim() === "deleted") {
+
                 closeDeleteModal();
+
                 loadProducts();
+
             } else {
+
                 alert("Delete failed");
+
             }
+
         });
 }
 
-// LOGOUT
-
+/*********************************
+ * LOGOUT
+ *********************************/
 function logout() {
-    document.getElementById("logout-modal").classList.remove("hidden");
+
+    document.getElementById("logout-modal")
+        .classList.remove("hidden");
 }
 
 function closeLogoutModal() {
-    document.getElementById("logout-modal").classList.add("hidden");
+
+    document.getElementById("logout-modal")
+        .classList.add("hidden");
 }
 
 function confirmLogout() {
-    window.location.href = "../auth/login_type.html";
+
+    window.location.href =
+        "../auth/login_type.html";
 }
