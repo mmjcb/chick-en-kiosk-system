@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: May 22, 2026 at 05:14 PM
+-- Generation Time: May 22, 2026 at 05:17 PM
 -- Server version: 10.4.32-MariaDB-log
 -- PHP Version: 8.2.12
 
@@ -109,7 +109,6 @@ INSERT INTO `product` (`product_id`, `category_id`, `product_name`, `price`, `st
 (14, 3, 'Liver', 260.00, 13.00, 0, 'kg', 'assets/logo.png'),
 (21, 3, 'Adidas', 60.00, 1984.77, 0, 'kg', 'assets/logo.png'),
 (23, 1, 'Dressed Chicken', 185.00, 10.00, 0, 'kg', 'assets/logo.png'),
-(24, 1, 'Liver', 260.00, 15.00, 0, 'kg', 'uploads/1779457158_6901e879-d9ae-4000-9577-b35ef18b6fb5.jpg'),
 (25, 1, 'Dressed Chicken Magnolia', 185.00, 20.00, 0, 'kg', 'assets/logo.png'),
 (26, 1, 'Gizzard', 160.00, 20.00, 0, 'kg', 'assets/logo.png'),
 (27, 1, 'Feet', 100.00, 20.00, 0, 'kg', 'assets/logo.png'),
