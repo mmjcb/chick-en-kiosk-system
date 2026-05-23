@@ -2,6 +2,9 @@
 include '../../dbconn.php';
 header("Content-Type: application/json; charset=UTF-8");
 
+require_once __DIR__ . '/../../auth/actions/session_guard.php';
+require_session(null);
+
 try {
     $data = json_decode(file_get_contents("php://input"), true);
     if (!$data) throw new Exception("Invalid JSON payload");
@@ -84,8 +87,29 @@ try {
 
     // Items Logic
     $itemStmt = $conn->prepare("INSERT INTO sales_item (sales_id, product_id, quantity, unit_price, subtotal) VALUES (?, ?, ?, ?, ?)");
+    $lockStmt = $conn->prepare("SELECT stock_quantity FROM product WHERE product_id = ? FOR UPDATE");
+    $stockStmt = $conn->prepare("UPDATE product SET stock_quantity = stock_quantity - ? WHERE product_id = ?");
     foreach ($data['cart'] as $item) {
-        $qty = (($item['type'] ?? '') === 'wholesale') ? (floatval($item['weight'] ?? 0) / 1000) : floatval($item['qty'] ?? 0);
+        $qty = (($item['type'] ?? '') === 'wholesale')
+            ? (floatval($item['weight'] ?? 0) / 1000)
+            : floatval($item['qty'] ?? 0);
+
+        if ($qty <= 0) {
+            throw new Exception("Invalid quantity for product ID: " . ($item['id'] ?? ''));
+        }
+
+        // Decrement stock_quantity in product table (lock row to avoid race conditions)
+        $lockStmt->execute([$item['id']]);
+        $row = $lockStmt->fetch(PDO::FETCH_ASSOC);
+        if (!$row) throw new Exception("Product not found: " . ($item['id'] ?? ''));
+
+        $currentStock = floatval($row['stock_quantity']);
+        if ($currentStock + 1e-9 < $qty) {
+            throw new Exception("Insufficient stock for product ID: " . ($item['id'] ?? '') . ". Available: " . $currentStock);
+        }
+
+        $stockStmt->execute([$qty, $item['id']]);
+
         $u_price = floatval($item['price']);
         $itemStmt->execute([$sales_id, $item['id'], $qty, $u_price, ($u_price * $qty)]);
     }

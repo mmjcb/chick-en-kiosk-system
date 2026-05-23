@@ -77,6 +77,8 @@ const BASE_URL = "/chick-en-kiosk-system";
  *********************************/
 document.addEventListener("DOMContentLoaded", () => {
 
+    ensureSession();
+
     injectSidebar();
 
     setupNavigation();
@@ -97,6 +99,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 });
+
+async function ensureSession(requiredRole) {
+    try {
+        const res = await fetch("../auth/actions/session_check.php", { cache: "no-store" });
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok || !data.success) {
+            window.location.href = "../auth/login_type.html";
+            return;
+        }
+
+        const role = String(data.role || "").toLowerCase();
+
+        if (requiredRole && role !== String(requiredRole).toLowerCase()) {
+            window.location.href = "../auth/login_type.html";
+            return;
+        }
+
+        updateSidebarUserInfo(data.username, data.role);
+
+    } catch {
+        window.location.href = "../auth/login_type.html";
+    }
+}
 
 /*********************************
  * SIDEBAR
@@ -613,7 +639,19 @@ function closeLogoutModal() {
 }
 
 function confirmLogout() {
+    fetch("../auth/actions/logout.php", { method: "POST" })
+        .catch(() => {})
+        .finally(() => {
+            window.location.href = "../auth/login_type.html";
+        });
+}
 
-    window.location.href =
-        "../auth/login_type.html";
+function updateSidebarUserInfo(username, role) {
+    const nameEl = document.querySelector(".user-name");
+    const roleEl = document.querySelector(".user-role");
+    const avatarEl = document.querySelector(".avatar");
+
+    if (nameEl) nameEl.innerText = username;
+    if (roleEl) roleEl.innerText = role.charAt(0).toUpperCase() + role.slice(1);
+    if (avatarEl) avatarEl.innerText = username.charAt(0).toUpperCase();
 }

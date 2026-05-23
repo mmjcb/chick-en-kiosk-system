@@ -12,6 +12,7 @@ async function loadProducts() {
             stock: parseFloat(p.stock_quantity),
             category: p.category_name || "Uncategorized",
             type: (p.unit_type || "").toLowerCase() === "kg" ? "wholesale" : "processed",
+            image: p.product_image || "",
         }));
 
         renderProducts();
@@ -40,6 +41,7 @@ async function searchProducts(query) {
             stock: parseFloat(p.stock_quantity),
             category: p.category_name || "Uncategorized",
             type: (p.unit_type || "").toLowerCase() === "kg" ? "wholesale" : "processed",
+            image: p.product_image || "",
         }));
 
         renderProducts();
@@ -81,11 +83,17 @@ function renderProducts() {
         const stockLabel = p.type === "wholesale"
             ? `${p.stock.toFixed(3).replace(/\.?0+$/, "")}kg`
             : Math.floor(p.stock);
+        const rawImg = String(p.image || "").trim();
+        const imgSrc = rawImg
+            ? (/^https?:\/\//i.test(rawImg) || rawImg.startsWith("/"))
+                ? rawImg
+                : `../${rawImg.replace(/^\.?\//, "")}`
+            : "";
 
         return `
         <div class="product-card ${disabled ? "disabled" : ""}" data-id="${p.id}">
             <div class="product-img">
-                <i class='bx bx-package'></i>
+                ${imgSrc ? `<img src="${imgSrc}" alt="${p.name}">` : `<i class='bx bx-package'></i>`}
             </div>
 
             <div class="product-info">

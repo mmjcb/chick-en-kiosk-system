@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const response = await fetch("../actions/login.php", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ username, password })
+                    body: JSON.stringify({ username, password, expected_role: "admin" })
                 });
 
                 if (!response.ok) {
@@ -57,6 +57,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 if (result.success) {
                     showToast(`Welcome back, ${result.username}!`, "success");
+                    document.getElementById('adminUser').value = "";
+                    document.getElementById('adminPass').value = "";
                     setTimeout(() => {
                         window.location.href = result.redirect;
                     }, 800);
@@ -72,6 +74,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 loginBtn.disabled = false;
             }
         });
+    }
+
+    async function ensureAdminSession() {
+        try {
+            const res = await fetch("../actions/session_check.php", { cache: "no-store" });
+            const data = await res.json().catch(() => ({}));
+            const role = String(data.role || "").toLowerCase();
+            if (!res.ok || !data.success || role !== "admin") return false;
+            return true;
+        } catch {
+            return false;
+        }
     }
 
     /* ---------------- MODAL CONTROLS ---------------- */
@@ -107,14 +121,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 body: JSON.stringify({ username: name, role: role })
             });
 
-            const result = await response.json();
+            const result = await response.json().catch(() => ({}));
             if (result.success) {
                 showToast(`User "${name}" created`, "success");
                 nameInput.value = "";
                 closeModal('addModal');
                 renderUserList();
             } else {
-                showToast(result.error, "warning");
+                showToast(result.error || "Create user request failed", "warning");
             }
         } catch (error) {
             showToast("Create user request failed", "warning");
@@ -130,9 +144,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         try {
             const res = await fetch("../actions/get_users.php");
-            if (!res.ok) throw new Error("Could not fetch users");
-
-            const users = await res.json();
+            const users = await res.json().catch(() => null);
+            if (!res.ok) {
+                const msg = (users && (users.error || users.message)) ? (users.error || users.message) : "Could not fetch users";
+                throw new Error(msg);
+            }
 
             if (!users || users.length === 0) {
                 tbody.innerHTML = "<tr><td colspan='3'>No users found</td></tr>";
@@ -181,7 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 admin_password: adminPassword
             })
         });
-        const result = await res.json();
+        const result = await res.json().catch(() => ({}));
 
         if (result.success) {
             showToast(`${name} removed`, "warning");
@@ -247,4 +263,77 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById('verifyAdminPass')?.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') verifyAdminAndDelete();
     });
+
+    /* ---------------- RESET PASSWORD LOGIC ---------------- */
+    window.resetPassword = async function () {
+
+        const username = document.getElementById('forgotUser').value.trim();
+        const masterKey = document.getElementById('defaultPass').value.trim();
+        const newPass = document.getElementById('newPass').value.trim();
+        const confirmPass = document.getElementById('confirmNewPass').value.trim();
+        const resetBtn = document.getElementById('resetPassBtn');
+
+        if (!username || !masterKey || !newPass || !confirmPass) {
+            showToast("Please fill all fields", "warning");
+            return;
+        }
+
+        if (newPass !== confirmPass) {
+            showToast("Passwords do not match", "warning");
+            return;
+        }
+
+        // MASTER KEY CHECK
+        if (masterKey !== "chick-en-kiosk") {
+            showToast("Invalid Master Key", "warning");
+            return;
+        }
+
+        resetBtn.innerText = "Processing...";
+        resetBtn.disabled = true;
+
+        try {
+
+            const response = await fetch("../actions/forgot_password.php", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username: username,
+                    new_password: newPass,
+                    expected_role: "admin"
+                })
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+
+                showToast("Password updated successfully!", "success");
+
+                // CLEAR FIELDS
+                document.getElementById('forgotUser').value = "";
+                document.getElementById('defaultPass').value = "";
+                document.getElementById('newPass').value = "";
+                document.getElementById('confirmNewPass').value = "";
+
+                closeModal('forgotModal');
+
+            } else {
+                showToast(result.error || "Password update failed", "warning");
+            }
+
+        } catch (error) {
+
+            console.error(error);
+            showToast("Network/server error", "warning");
+
+        } finally {
+
+            resetBtn.innerText = "Update Password";
+            resetBtn.disabled = false;
+
+        }
+    };
 });

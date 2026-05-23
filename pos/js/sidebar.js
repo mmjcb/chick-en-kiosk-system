@@ -40,12 +40,27 @@ const sidebarHTML = `
 </aside>
 `;
 
+async function ensureSession() {
+    try {
+        const res = await fetch("../auth/actions/session_check.php", { cache: "no-store" });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) {
+            window.location.href = "../auth/login_type.html";
+        }
+    } catch {
+        window.location.href = "../auth/login_type.html";
+    }
+}
+
 function initSidebar() {
     const container = document.getElementById("sidebar-container");
     if (container) {
         container.innerHTML = sidebarHTML;
         setupNavigation();
     }
+
+    // Verify active session (redirect on expiry/unauthorized)
+    ensureSession();
 }
 
 /*********************************
@@ -79,5 +94,9 @@ function closeLogoutModal() {
 }
 
 function confirmLogout() {
-    window.location.href = "../auth/login_type.html";
+    fetch("../auth/actions/logout.php", { method: "POST" })
+        .catch(() => {})
+        .finally(() => {
+            window.location.href = "../auth/login_type.html";
+        });
 }

@@ -4,6 +4,9 @@ ob_start(); // ✅ capture ALL unwanted output
 include '../../dbconn.php';
 
 header("Content-Type: application/json; charset=UTF-8");
+
+require_once __DIR__ . '/../../auth/actions/session_guard.php';
+require_session(null);
 ini_set('display_errors', 0);
 error_reporting(0);
 

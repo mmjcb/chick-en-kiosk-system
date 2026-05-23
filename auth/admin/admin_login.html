@@ -55,7 +55,7 @@
                 </div>
 
                 <div class="form-footer">
-                    <a href="#">Forgot password?</a>
+                    <a href="#" onclick="openModal('forgotModal')">Forgot password?</a>
                 </div>
 
                 <button type="submit" class="primary-btn">
@@ -135,6 +135,34 @@
             <input type="text" id="verifyAdminUser" placeholder="Admin username">
             <input type="password" id="verifyAdminPass" placeholder="Admin password">
             <button id="verifyDeleteBtn" class="primary-btn" type="button">Confirm Delete</button>
+        </div>
+    </div>
+</div>
+
+<div id="forgotModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Reset Password</h3>
+            <span class="close" onclick="closeModal('forgotModal')">&times;</span>
+        </div>
+
+        <div class="modal-body">
+            <p style="margin-bottom: 12px; color: #8d99ae; font-size: 0.9rem;">
+                Enter the master key to set a new password.
+            </p>
+
+            <input type="text" id="forgotUser" placeholder="Username">
+
+            <input type="password" id="defaultPass" placeholder="Master Key (chick-en-kiosk)">
+
+            <hr style="margin: 15px 0; border: none; border-top: 1px dashed #ddd;">
+
+            <input type="password" id="newPass" placeholder="New Password">
+            <input type="password" id="confirmNewPass" placeholder="Confirm New Password">
+
+            <button id="resetPassBtn" onclick="resetPassword()" class="primary-btn">
+                Update Password
+            </button>
         </div>
     </div>
 </div>

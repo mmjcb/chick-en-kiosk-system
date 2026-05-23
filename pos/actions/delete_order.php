@@ -2,6 +2,9 @@
 include '../../dbconn.php';
 header("Content-Type: application/json; charset=UTF-8");
 
+require_once __DIR__ . '/../../auth/actions/session_guard.php';
+require_session(null);
+
 try {
     $data = json_decode(file_get_contents("php://input"), true);
 

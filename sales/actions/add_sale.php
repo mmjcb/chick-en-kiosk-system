@@ -3,6 +3,9 @@ include __DIR__ . '/../../dbconn.php';
 
 header("Content-Type: application/json; charset=UTF-8");
 
+require_once __DIR__ . '/../../auth/actions/session_guard.php';
+require_session(null);
+
 try {
     $input = json_decode(file_get_contents("php://input"), true);
     if (!is_array($input)) {

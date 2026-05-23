@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/../../auth/actions/session_guard.php';
+require_session(null);
+
 $receipt_html = $_POST['receipt_html'] ?? '';
 
 if (trim($receipt_html) === '') {

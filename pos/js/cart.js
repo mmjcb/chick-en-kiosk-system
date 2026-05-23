@@ -55,13 +55,19 @@ function updateUI() {
                 ? (i.price * i.weight / 1000)
                 : (i.price * i.qty);
             const isEditingPrice = Boolean(i.editingTotal);
+            const rawImg = String(i.image || "").trim();
+            const imgSrc = rawImg
+                ? (/^https?:\/\//i.test(rawImg) || rawImg.startsWith("/"))
+                    ? rawImg
+                    : `../${rawImg.replace(/^\.?\//, "")}`
+                : "";
 
             return `
             <div class="cart-item">
                 <div class="cart-img">
-                    <i class='bx bx-package'></i>
+                    ${imgSrc ? `<img src="${imgSrc}" alt="${i.name}">` : `<i class='bx bx-package'></i>`}
                 </div>
-
+ 
                 <div class="cart-details">
                     <div class="cart-top">
                         <span class="cart-name">${i.name}</span>

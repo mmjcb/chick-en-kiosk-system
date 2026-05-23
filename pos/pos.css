@@ -272,11 +272,19 @@ body {
     justify-content: center; 
     align-items: center; 
     margin-bottom: 10px;
+    overflow: hidden;
 }
 
 .product-img i { 
     font-size: 32px; 
     color: #cbd5e0; 
+}
+
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 /* TEXT AREA */
@@ -407,11 +415,19 @@ body {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    padding: 6px;
 }
 
 .cart-img i {
     font-size: 24px;
     color: #cbd5e0;
+}
+
+.cart-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
 }
 
 /* DETAILS */

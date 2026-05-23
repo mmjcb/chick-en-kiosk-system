@@ -1,5 +1,4 @@
 <?php
-session_start();
 include '../../dbconn.php'; // Check if this path is correct relative to actions/
 header("Content-Type: application/json; charset=UTF-8");
 

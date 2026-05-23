@@ -46,6 +46,8 @@ const sidebarHTML = `
  *********************************/
 document.addEventListener("DOMContentLoaded", () => {
 
+    ensureSession();
+
     const container = document.getElementById("sidebar-container");
     if (container) {
         container.innerHTML = sidebarHTML;
@@ -57,6 +59,18 @@ document.addEventListener("DOMContentLoaded", () => {
     updateTime();
     setInterval(updateTime, 1000);
 });
+
+async function ensureSession() {
+    try {
+        const res = await fetch("../auth/actions/session_check.php", { cache: "no-store" });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) {
+            window.location.href = "../auth/login_type.html";
+        }
+    } catch {
+        window.location.href = "../auth/login_type.html";
+    }
+}
 
 /*********************************
  * NAVIGATION (FIXED - ONLY ONE VERSION)
@@ -210,6 +224,10 @@ function updateTime() {
  *********************************/
 function logout() {
     if (confirm("Are you sure you want to logout?")) {
-        window.location.href = "../auth/login_type.html";
+        fetch("../auth/actions/logout.php", { method: "POST" })
+            .catch(() => {})
+            .finally(() => {
+                window.location.href = "../auth/login_type.html";
+            });
     }
 }
