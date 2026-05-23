@@ -5,6 +5,7 @@ const sidebarHTML = `
 <aside class="sidebar">
     <div class="logo-section">
         <img src="../assets/logo.png" class="brand-logo">
+
         <div class="brand-names">
             <span class="name-top">Chick en</span>
             <span class="name-bottom">Kiosk</span>
@@ -14,23 +15,42 @@ const sidebarHTML = `
     <nav class="nav-menu">
         <ul>
             <li class="nav-item active" data-page="../dashboard/dashboard.html">
-                <i class='bx bxs-grid-alt'></i> <span>Dashboard</span>
+                <i class='bx bxs-grid-alt'></i>
+                <span>Dashboard</span>
             </li>
+
             <li class="nav-item" data-page="../pos/pos.html">
-                <i class='bx bxs-cart-add'></i> <span>POS</span>
+                <i class='bx bxs-cart-add'></i>
+                <span>POS</span>
             </li>
+
             <li class="nav-item" data-page="../inventory/inventory.html">
-                <i class='bx bxs-package'></i> <span>Inventory</span>
+                <i class='bx bxs-package'></i>
+                <span>Inventory</span>
             </li>
+
             <li class="nav-item" data-page="../sales/sales.html">
-                <i class='bx bxs-bar-chart-alt-2'></i> <span>Sales</span>
+                <i class='bx bxs-bar-chart-alt-2'></i>
+                <span>Sales</span>
             </li>
         </ul>
     </nav>
 
     <div class="sidebar-footer">
         <div class="user-profile" onclick="logout()">
-            <div class="avatar" style="width:40px; height:40px; background:#ffb703; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#000; font-weight:bold;">A</div>
+            <div class="avatar"
+                style="width:40px;
+                height:40px;
+                background:#ffb703;
+                border-radius:10px;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                color:#000;
+                font-weight:bold;">
+                A
+            </div>
+
             <div class="user-info">
                 <span class="user-name">Manager</span>
                 <span class="user-role">Administrator</span>
@@ -39,7 +59,6 @@ const sidebarHTML = `
     </div>
 </aside>
 `;
-
 
 /*********************************
  * INIT
@@ -55,15 +74,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     loadDashboardData();
-
     updateTime();
     setInterval(updateTime, 1000);
 });
 
+/*********************************
+ * SESSION CHECK
+ *********************************/
 async function ensureSession() {
     try {
-        const res = await fetch("../auth/actions/session_check.php", { cache: "no-store" });
+        const res = await fetch("../auth/actions/session_check.php", {
+            cache: "no-store"
+        });
+
         const data = await res.json().catch(() => ({}));
+
         if (!res.ok || !data.success) {
             window.location.href = "../auth/login_type.html";
         }
@@ -73,7 +98,7 @@ async function ensureSession() {
 }
 
 /*********************************
- * NAVIGATION (FIXED - ONLY ONE VERSION)
+ * NAVIGATION
  *********************************/
 function setupNavigation() {
     const current = window.location.pathname.split("/").pop();
@@ -93,19 +118,27 @@ function setupNavigation() {
 }
 
 /*********************************
- * LOAD DASHBOARD DATA
+ * LOAD DATA (MYSQL API)
  *********************************/
 async function loadDashboardData() {
     try {
-        const response = await fetch('../db.json');
+        const response = await fetch("./actions/get_dashboard_data.php");
         const data = await response.json();
 
+        if (!data.success) {
+            console.error(data.message);
+            return;
+        }
+
         renderStats(data.summary);
-        renderNotifications(data.inventory, data.summary.low_stock_threshold);
-        renderBestSellers(data.inventory);
+        renderNotifications(data.notifications);
+        renderBestSellers(data.best_sellers);
+        renderRecentOrders(data.recent_orders);
+
+        renderCharts(data);
 
     } catch (error) {
-        console.error("Error loading db.json:", error);
+        console.error("Dashboard load error:", error);
     }
 }
 
@@ -120,7 +153,7 @@ function renderStats(summary) {
         <div class="stat-card">
             <div class="stat-info">
                 <p>Total Revenue</p>
-                <h2>₱${summary.daily_revenue.toLocaleString()}</h2>
+                <h2>₱${Number(summary.daily_revenue).toLocaleString()}</h2>
             </div>
             <i class='bx bx-money'></i>
         </div>
@@ -146,25 +179,23 @@ function renderStats(summary) {
 /*********************************
  * NOTIFICATIONS
  *********************************/
-function renderNotifications(inventory, threshold) {
+function renderNotifications(items) {
     const list = document.querySelector('.notification-list');
     if (!list) return;
 
-    const lowStockItems = inventory.filter(item => item.stock <= threshold);
-
-    if (lowStockItems.length === 0) {
+    if (!items.length) {
         list.innerHTML = `<p class="empty-state">All stocks are healthy.</p>`;
         return;
     }
 
-    list.innerHTML = lowStockItems.map(item => `
+    list.innerHTML = items.map(item => `
         <div class="notification-item">
             <div class="notif-icon">
                 <i class='bx bxs-error-circle'></i>
             </div>
             <div class="notif-text">
-                <strong>${item.name}</strong>
-                <span>Remaining: ${item.stock}</span>
+                <strong>${item.product_name}</strong>
+                <span>Remaining: ${item.stock_quantity}</span>
             </div>
         </div>
     `).join('');
@@ -173,25 +204,40 @@ function renderNotifications(inventory, threshold) {
 /*********************************
  * BEST SELLERS
  *********************************/
-function renderBestSellers(inventory) {
+function renderBestSellers(items) {
     const list = document.querySelector('.best-sellers-list');
     if (!list) return;
 
-    const topThree = [...inventory]
-        .sort((a, b) => b.price - a.price)
-        .slice(0, 3);
-
-    list.innerHTML = topThree.map((item, index) => `
+    list.innerHTML = items.map((item, i) => `
         <div class="seller-item">
-            <span class="rank">#${index + 1}</span>
+            <div class="rank-circle">#${i + 1}</div>
 
             <div class="seller-info">
-                <strong>${item.name}</strong>
-                <p>${item.category}</p>
+                <strong>${item.product_name}</strong>
+                <p>${item.category_name || ''}</p>
             </div>
 
-            <div class="seller-price">₱${item.price}</div>
+            <div class="seller-price">
+                ₱${Number(item.total_sales).toFixed(2)}
+            </div>
         </div>
+    `).join('');
+}
+
+/*********************************
+ * RECENT ORDERS
+ *********************************/
+function renderRecentOrders(items) {
+    const tbody = document.querySelector(".orders-table tbody");
+    if (!tbody) return;
+
+    tbody.innerHTML = items.map(order => `
+        <tr>
+            <td>#${order.sales_id}</td>
+            <td>${new Date(order.transaction_date).toLocaleString()}</td>
+            <td>₱${Number(order.total_amount).toFixed(2)}</td>
+            <td><span class="status done">Completed</span></td>
+        </tr>
     `).join('');
 }
 
@@ -217,6 +263,72 @@ function updateTime() {
         month: 'long',
         day: 'numeric'
     });
+}
+
+/*********************************
+ * CHARTS
+ *********************************/
+function renderCharts(data) {
+
+    const best = data.best_sellers || [];
+    const recent = data.recent_orders || [];
+
+    /* -------------------------
+       1. SALES LINE CHART
+    ------------------------- */
+    const ctx1 = document.getElementById("salesChart");
+    if (ctx1) {
+        new Chart(ctx1, {
+            type: "line",
+            data: {
+                labels: recent.map(r => r.sales_id),
+                datasets: [{
+                    label: "Sales (₱)",
+                    data: recent.map(r => r.total_amount),
+                    borderWidth: 2,
+                    fill: true
+                }]
+            }
+        });
+    }
+
+    /* -------------------------
+       2. REVENUE VS ORDERS
+    ------------------------- */
+    const ctx2 = document.getElementById("revenueChart");
+    if (ctx2) {
+        new Chart(ctx2, {
+            type: "bar",
+            data: {
+                labels: ["Revenue", "Orders"],
+                datasets: [{
+                    label: "Today",
+                    data: [
+                        data.summary.daily_revenue,
+                        data.summary.total_orders
+                    ],
+                    borderWidth: 1
+                }]
+            }
+        });
+    }
+
+    /* -------------------------
+       3. TOP PRODUCTS PIE
+    ------------------------- */
+    const ctx3 = document.getElementById("productChart");
+    if (ctx3) {
+        new Chart(ctx3, {
+            type: "pie",
+            data: {
+                labels: best.map(b => b.product_name),
+                datasets: [{
+                    data: best.map(b => b.total_sales),
+                    borderWidth: 1
+                }]
+            }
+        });
+    }
 }
 
 /*********************************

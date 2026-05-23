@@ -6,7 +6,9 @@
     <title>Chick-en Kiosk | Admin</title>
 
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="admin_login.css">
 </head>
 <body>
@@ -18,9 +20,9 @@
         <div class="image-overlay"></div>
 
         <div class="brand-content">
-            <h1 class="brand-title">Chick-en <span class="yellow">Kiosk</span></h1>
+            <h1 class="brand-title">CHICK EN <span class="yellow">KIOSK</span></h1>
             <p class="brand-description">
-                Admin control system for managing users and kiosk operations.
+                INVENTORY, SALES AND POS SYSTEM
             </p>
         </div>
     </div>
@@ -33,7 +35,6 @@
 
             <div class="card-header center">
                 <h2>Admin Login</h2>
-                <p>Optional access for admin identity</p>
             </div>
 
             <form id="adminLoginForm">
@@ -42,7 +43,7 @@
                     <label>Username</label>
                     <div class="input-field">
                         <i class='bx bx-user'></i>
-                        <input type="text" id="adminUser">
+                        <input type="text" id="adminUser" placeholder="Enter username">
                     </div>
                 </div>
 
@@ -50,7 +51,7 @@
                     <label>Password</label>
                     <div class="input-field">
                         <i class='bx bx-lock-alt'></i>
-                        <input type="password" id="adminPass">
+                        <input type="password" id="adminPass" placeholder="Enter password">
                     </div>
                 </div>
 
@@ -59,7 +60,7 @@
                 </div>
 
                 <button type="submit" class="primary-btn">
-                    Login <i class='bx bx-right-arrow-alt'></i>
+                    <i class='bx bx-log-in'></i> Login
                 </button>
 
             </form>

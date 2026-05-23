@@ -6,59 +6,127 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const form = document.getElementById("staffForm");
 
+    /* ---------------- TOAST ALERT ---------------- */
+    function showToast(message, type = "success") {
+
+        const container =
+            document.getElementById("toastContainer");
+
+        if (!container) return;
+
+        const toast =
+            document.createElement("div");
+
+        toast.classList.add("toast");
+
+        if (type === "success") {
+            toast.classList.add("success");
+            toast.innerHTML = `
+                <i class='bx bx-check-circle'></i>
+                <p>${message}</p>
+            `;
+        } else {
+            toast.classList.add("error");
+            toast.innerHTML = `
+                <i class='bx bx-error-circle'></i>
+                <p>${message}</p>
+            `;
+        }
+
+        container.appendChild(toast);
+
+        setTimeout(() => {
+            toast.classList.add("fade-out");
+
+            setTimeout(() => {
+                toast.remove();
+            }, 300);
+
+        }, 3000);
+    }
+
     /* ---------------- LOGIN ---------------- */
 
     form?.addEventListener("submit", async (e) => {
 
         e.preventDefault();
 
-        const username = document.getElementById("staffUser").value.trim();
-        const password = document.getElementById("staffPass").value.trim();
+        const username =
+            document.getElementById("staffUser").value.trim();
 
-        const loginBtn = form.querySelector("button");
-        const originalBtnText = loginBtn.innerText;
+        const password =
+            document.getElementById("staffPass").value.trim();
+
+        const loginBtn =
+            form.querySelector("button");
+
+        const originalBtnText =
+            loginBtn.innerText;
 
         loginBtn.innerText = "Authenticating...";
         loginBtn.disabled = true;
 
         try {
 
-            const response = await fetch("../actions/login.php", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    username,
-                    password,
-                    expected_role: "staff"
-                })
-            });
+            const response =
+                await fetch("../actions/login.php", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        username,
+                        password,
+                        expected_role: "staff"
+                    })
+                });
 
-            const result = await response.json();
+            const result =
+                await response.json();
 
             if (result.success) {
+
+                showToast(
+                    "Login successful!",
+                    "success"
+                );
 
                 document.getElementById("staffUser").value = "";
                 document.getElementById("staffPass").value = "";
 
-                window.location.href =
-                    result.redirect || "/dashboard/dashboard.html";
+                setTimeout(() => {
+                    window.location.href =
+                        result.redirect ||
+                        "/dashboard/dashboard.html";
+                }, 800);
 
             } else {
 
-                alert(result.error || "Invalid username or password.");
+                showToast(
+                    result.error ||
+                    "Invalid username or password.",
+                    "error"
+                );
 
             }
 
         } catch (err) {
 
-            console.error("Staff Login Error:", err);
-            alert("Connection error. Please try again.");
+            console.error(
+                "Staff Login Error:",
+                err
+            );
+
+            showToast(
+                "Connection error. Please try again.",
+                "error"
+            );
 
         } finally {
 
-            loginBtn.innerText = originalBtnText;
+            loginBtn.innerText =
+                originalBtnText;
+
             loginBtn.disabled = false;
 
         }
@@ -67,88 +135,180 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* ---------------- MODAL ---------------- */
 
-    window.openForgotModal = function () {
-        document.getElementById("forgotModal").style.display = "flex";
-    };
+    window.openForgotModal =
+        function () {
 
-    window.closeForgotModal = function () {
-        document.getElementById("forgotModal").style.display = "none";
-    };
+            document.getElementById(
+                "forgotModal"
+            ).style.display = "flex";
+
+        };
+
+    window.closeForgotModal =
+        function () {
+
+            document.getElementById(
+                "forgotModal"
+            ).style.display = "none";
+
+        };
 
     /* ---------------- RESET PASSWORD ---------------- */
 
-    window.resetPassword = async function () {
+    window.resetPassword =
+        async function () {
 
-        const username = document.getElementById("forgotUser").value.trim();
-        const masterKey = document.getElementById("masterKey").value.trim();
-        const newPass = document.getElementById("newPass").value.trim();
-        const confirmPass = document.getElementById("confirmPass").value.trim();
+            const username =
+                document.getElementById(
+                    "forgotUser"
+                ).value.trim();
 
-        const resetBtn = document.getElementById("resetBtn");
+            const masterKey =
+                document.getElementById(
+                    "masterKey"
+                ).value.trim();
 
-        if (!username || !masterKey || !newPass || !confirmPass) {
-            alert("Please fill all fields.");
-            return;
-        }
+            const newPass =
+                document.getElementById(
+                    "newPass"
+                ).value.trim();
 
-        if (newPass !== confirmPass) {
-            alert("Passwords do not match.");
-            return;
-        }
+            const confirmPass =
+                document.getElementById(
+                    "confirmPass"
+                ).value.trim();
 
-        if (masterKey !== "chick-en-kiosk") {
-            alert("Invalid master key.");
-            return;
-        }
+            const resetBtn =
+                document.getElementById(
+                    "resetBtn"
+                );
 
-        resetBtn.innerText = "Processing...";
-        resetBtn.disabled = true;
+            if (
+                !username ||
+                !masterKey ||
+                !newPass ||
+                !confirmPass
+            ) {
 
-        try {
+                showToast(
+                    "Please fill all fields.",
+                    "error"
+                );
+                return;
+            }
 
-            const response = await fetch("../actions/forgot_password.php", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    username: username,
-                    new_password: newPass,
-                    expected_role: "staff"
-                })
-            });
+            if (
+                newPass !== confirmPass
+            ) {
 
-            const result = await response.json();
+                showToast(
+                    "Passwords do not match.",
+                    "error"
+                );
+                return;
+            }
 
-            if (result.success) {
+            if (
+                masterKey !==
+                "chick-en-kiosk"
+            ) {
 
-                alert("Password updated successfully!");
+                showToast(
+                    "Invalid master key.",
+                    "error"
+                );
+                return;
+            }
 
-                document.getElementById("forgotUser").value = "";
-                document.getElementById("masterKey").value = "";
-                document.getElementById("newPass").value = "";
-                document.getElementById("confirmPass").value = "";
+            resetBtn.innerText =
+                "Processing...";
 
-                closeForgotModal();
+            resetBtn.disabled =
+                true;
 
-            } else {
+            try {
 
-                alert(result.error || "Password update failed.");
+                const response =
+                    await fetch(
+                        "../actions/forgot_password.php",
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+                            body: JSON.stringify({
+                                username:
+                                    username,
+                                new_password:
+                                    newPass,
+                                expected_role:
+                                    "staff"
+                            })
+                        }
+                    );
+
+                const result =
+                    await response.json();
+
+                if (
+                    result.success
+                ) {
+
+                    showToast(
+                        "Password updated successfully!",
+                        "success"
+                    );
+
+                    document.getElementById(
+                        "forgotUser"
+                    ).value = "";
+
+                    document.getElementById(
+                        "masterKey"
+                    ).value = "";
+
+                    document.getElementById(
+                        "newPass"
+                    ).value = "";
+
+                    document.getElementById(
+                        "confirmPass"
+                    ).value = "";
+
+                    closeForgotModal();
+
+                } else {
+
+                    showToast(
+                        result.error ||
+                        "Password update failed.",
+                        "error"
+                    );
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    error
+                );
+
+                showToast(
+                    "Network/Server Error",
+                    "error"
+                );
+
+            } finally {
+
+                resetBtn.innerText =
+                    "Update Password";
+
+                resetBtn.disabled =
+                    false;
 
             }
 
-        } catch (error) {
-
-            console.error(error);
-            alert("Network/Server Error");
-
-        } finally {
-
-            resetBtn.innerText = "Update Password";
-            resetBtn.disabled = false;
-
-        }
-
-    };
+        };
 
 });

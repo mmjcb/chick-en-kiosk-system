@@ -5,15 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chick-en Kiosk | Dashboard</title>
 
+    <!-- ICONS + FONTS -->
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CHART JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- CSS -->
     <link rel="stylesheet" href="dashboard.css">
 </head>
 
 <body>
 
+<!-- SIDEBAR -->
 <div id="sidebar-container"></div>
 
+<!-- MAIN -->
 <main class="main-content">
 
     <!-- TOP BAR -->
@@ -26,50 +34,74 @@
         <div class="date-time">
             <div class="date-wrapper">
                 <i class='bx bx-calendar'></i>
-                <span class="date">April 24, 2026</span>
+                <span class="date">Loading...</span>
             </div>
-            <span class="time">12:43:00 AM</span>
+            <span class="time">--:--:--</span>
         </div>
     </header>
 
     <!-- STATS -->
     <section class="stats-grid"></section>
 
-    <!-- QUICK ACTIONS + CHART -->
+    <!-- QUICK SECTION -->
     <section class="quick-section">
 
-        <div class="quick-actions">
-            <h3>Quick Actions</h3>
+    <!-- QUICK ACTIONS -->
+    <div class="quick-actions">
+        <h3>Quick Actions</h3>
 
-            <button onclick="location.href='../pos/pos.html'">
-                <i class='bx bxs-cart-add'></i> New Sale
-            </button>
+        <button onclick="location.href='../pos/pos.html'">
+            <i class='bx bxs-cart-add'></i> New Sale
+        </button>
 
-            <button onclick="location.href='../inventory/inventory.html'">
-                <i class='bx bxs-package'></i> Manage Inventory
-            </button>
+        <button onclick="location.href='../inventory/inventory.html'">
+            <i class='bx bxs-package'></i> Manage Inventory
+        </button>
 
-            <button onclick="location.href='../sales/sales.html'">
-                <i class='bx bxs-bar-chart-alt-2'></i> View Sales
-            </button>
-        </div>
+        <button onclick="location.href='../sales/sales.html'">
+            <i class='bx bxs-bar-chart-alt-2'></i> View Sales
+        </button>
 
+        <!-- NEW VIDEO TUTORIAL BUTTON -->
+        <button onclick="document.getElementById('video-section').scrollIntoView({behavior:'smooth'})">
+            <i class='bx bx-play-circle'></i> Video Tutorial
+        </button>
+    </div>
+
+        <!-- BEST SELLERS -->
         <div class="chart-box">
-            <div class="box-header">
-                <div>
-                    <h3>Sales Overview</h3>
-                    <p>Last 7 days performance</p>
-                </div>
+            <div class="chart-header">
+                <h3>Top 3 Best Sellers</h3>
+                <p>Based on sales</p>
             </div>
 
-            <div class="chart-placeholder">
-                CHART HERE
-            </div>
+            <div class="best-sellers-list"></div>
         </div>
 
     </section>
 
-    <!-- MAIN DETAILS -->
+    <!-- CHART SECTION -->
+    <section class="chart-section">
+
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3>Sales Overview</h3>
+                <p>Recent transactions trend</p>
+            </div>
+            <canvas id="salesChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3>Revenue vs Orders</h3>
+                <p>Today performance</p>
+            </div>
+            <canvas id="revenueChart"></canvas>
+        </div>
+
+    </section>
+
+    <!-- NOTIFICATIONS + RECENT ORDERS SIDE BY SIDE -->
     <section class="dashboard-details">
 
         <!-- NOTIFICATIONS -->
@@ -85,68 +117,55 @@
             <div class="notification-list list-container"></div>
         </div>
 
-        <!-- BEST SELLERS -->
-        <div class="detail-box best-sellers">
+        <!-- RECENT ORDERS (MOVED HERE) -->
+        <div class="detail-box recent-orders-box">
+
             <div class="box-header">
                 <div class="header-text">
-                    <h3>Top 3 Best Sellers</h3>
-                    <p>Performance based on price</p>
+                    <h3>Recent Orders</h3>
+                    <p>Latest transactions</p>
                 </div>
-
-                <button class="btn-manage"
-                    onclick="location.href='../inventory/inventory.html'">
-                    Manage <i class='bx bx-right-arrow-alt'></i>
-                </button>
             </div>
 
-            <div class="best-sellers-list list-container"></div>
+            <div class="orders-table list-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody></tbody>
+                </table>
+            </div>
+
         </div>
 
     </section>
 
-    <!-- RECENT ORDERS -->
-    <section class="recent-orders">
-        <div class="section-header">
-            <h3>Recent Orders</h3>
-            <p>Latest transactions</p>
+    <!-- VIDEO SECTION -->
+    <section class="video-tutorial">
+
+        <div class="video-card">
+            <div class="video-header">
+                <h3>System Tutorial</h3>
+                <p>Learn how to use Chick-en Kiosk POS</p>
+            </div>
+
+            <div class="video-placeholder">
+                <i class='bx bx-play-circle'></i>
+                <p>Video Tutorial Coming Soon</p>
+            </div>
         </div>
 
-        <div class="orders-table">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Order ID</th>
-                        <th>Items</th>
-                        <th>Total</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>#1001</td>
-                        <td>Chicken Wings</td>
-                        <td>₱250</td>
-                        <td><span class="status done">Completed</span></td>
-                    </tr>
-                    <tr>
-                        <td>#1002</td>
-                        <td>Pork Belly</td>
-                        <td>₱480</td>
-                        <td><span class="status pending">Pending</span></td>
-                    </tr>
-                    <tr>
-                        <td>#1003</td>
-                        <td>Chicken Breast</td>
-                        <td>₱320</td>
-                        <td><span class="status done">Completed</span></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
     </section>
 
 </main>
 
+<!-- JS -->
 <script src="dashboard.js"></script>
 
 </body>

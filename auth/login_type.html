@@ -1,72 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chick-en Kiosk | Login</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chick-en Kiosk | Login</title>
 
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-</head>
-<body>
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
 
-<div class="split-container">
-
-    <!-- LEFT SIDE -->
-    <div class="image-section">
-        <div class="image-overlay"></div>
-
-        <div class="brand-content">
-            <h1 class="brand-title">Chick-en <span class="yellow">Kiosk</span></h1>
-            <p class="brand-description">
-                Point of Sale system for efficient daily operations.
-            </p>
-        </div>
-    </div>
-
-    <!-- RIGHT SIDE -->
-    <div class="action-section">
-
-        <!-- LOGIN CHOICE PANEL -->
-        <div class="content-card">
-
-            <div class="card-header center">
-                <h2>Welcome</h2>
-            </div>
-
-            <div class="choice-buttons">
-                <a href="admin/admin_login.html" class="choice-btn admin-btn">
-                    <i class='bx bx-shield-alt-2'></i>
-                    <span>Admin Login</span>
-                </a>
-
-                <a href="staff/staff_login.html" class="choice-btn staff-btn">
-                    <i class='bx bx-user'></i>
-                    <span>Staff Login</span>
-                </a>
-            </div>
-
-        </div>
-
-    </div>
-</div>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+/* ---------------------------------------------------------
+   CHICK EN KIOSK - LOGIN CHOICE PAGE
+--------------------------------------------------------- */
+
 /* ---------------- GLOBAL SETTINGS ---------------- */
 :root {
-    /* Primary Colors */
     --brand-red: #b60320;
     --brand-yellow: #ffb703;
     --brand-dark: #2b2d42;
-    
-    /* Neutral Colors */
+
     --white: #ffffff;
     --bg-light: #f8f9fa;
     --text-main: #2b2d42;
     --text-muted: #8d99ae;
     --text-on-dark: #edf2f4;
-    
-    /* Utilities */
+
     --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
     --card-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
     --border-radius: 16px;
@@ -93,10 +54,12 @@ body {
     height: 100vh;
 }
 
-/* LEFT PANEL (Visual Section) */
+/* LEFT PANEL */
 .image-section {
     flex: 1.4;
-    background: url('https://thumbs.dreamstime.com/b/various-frozen-meat-cuts-including-chicken-beef-pork-fish-packed-trays-inside-freezer-drawer-white-background-ai-399698324.jpg') center/cover no-repeat;
+    background:
+        url('https://thumbs.dreamstime.com/b/various-frozen-meat-cuts-including-chicken-beef-pork-fish-packed-trays-inside-freezer-drawer-white-background-ai-399698324.jpg')
+        center/cover no-repeat;
     position: relative;
     display: flex;
     align-items: flex-end;
@@ -106,7 +69,12 @@ body {
 .image-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(43, 45, 66, 0.2) 0%, rgba(43, 45, 66, 0.85) 100%);
+    background:
+        linear-gradient(
+            180deg,
+            rgba(43, 45, 66, 0.2) 0%,
+            rgba(43, 45, 66, 0.85) 100%
+        );
 }
 
 .brand-content {
@@ -136,19 +104,17 @@ body {
     opacity: 0.9;
 }
 
-/* RIGHT PANEL (Interaction Section) */
+/* RIGHT PANEL */
 .action-section {
     flex: 1;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 30px;
     padding: 40px;
     background: var(--white);
 }
 
-/* ---------------- CARDS ---------------- */
+/* ---------------- CARD ---------------- */
 .content-card {
     background: var(--white);
     width: 100%;
@@ -159,7 +125,7 @@ body {
     border: 1px solid #f1f3f5;
 }
 
-.card-header.center {
+.card-header {
     text-align: center;
     margin-bottom: 35px;
 }
@@ -176,117 +142,131 @@ body {
     color: var(--text-muted);
 }
 
-/* ---------------- FORMS ---------------- */
-.input-group {
-    margin-bottom: 22px;
-}
-
-.input-group label {
-    display: block;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 10px;
-    color: var(--text-muted);
-}
-
-.input-field {
-    display: flex;
-    align-items: center;
-    background: var(--input-bg);
-    border-radius: 12px;
-    padding: 12px 18px;
-    border: 2px solid transparent;
-    transition: var(--transition);
-}
-
-.input-field:focus-within {
-    border-color: var(--brand-red);
-    background: white;
-    box-shadow: 0 0 0 4px rgba(217, 4, 41, 0.1);
-}
-
-.input-field i {
-    margin-right: 12px;
-    color: var(--text-muted);
-    font-size: 1.2rem;
-}
-
-.input-field input {
-    border: none;
-    background: none;
-    width: 100%;
-    outline: none;
-    font-size: 1rem;
-    color: var(--brand-dark);
-    font-family: inherit;
-}
-
-.form-footer {
-    text-align: right;
-    margin-bottom: 20px;
-}
-
-.form-footer a {
-    font-size: 0.85rem;
-    color: var(--brand-red);
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.form-footer a:hover {
-    text-decoration: underline;
-}
-
 /* ---------------- BUTTONS ---------------- */
-
 .choice-buttons {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 18px;
 }
 
 .choice-btn {
     width: 100%;
     padding: 16px;
-    border: none;
     border-radius: 12px;
-    font-weight: 700;
     font-size: 1rem;
-    cursor: pointer;
-    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
+    font-weight: 700;
     text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: var(--transition);
+    box-shadow: 0 8px 15px rgba(0,0,0,.08);
+}
+
+/* ADMIN BUTTON */
+.admin-btn {
+    background: var(--brand-red);
     color: white;
 }
 
-.admin-btn {
-    background: var(--brand-red);
-}
-
 .admin-btn:hover {
-    background: #960702;
     transform: translateY(-2px);
+    box-shadow: 0 12px 20px rgba(217, 4, 41, 0.3);
 }
 
+/* STAFF BUTTON */
 .staff-btn {
     background: var(--brand-yellow);
     color: var(--brand-dark);
 }
 
 .staff-btn:hover {
-    background: #e6a502;
     transform: translateY(-2px);
+    box-shadow: 0 12px 20px rgba(255, 183, 3, 0.3);
 }
 
 .choice-btn i {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 900px) {
+    .split-container {
+        flex-direction: column;
+    }
+
+    .image-section {
+        min-height: 300px;
+        padding: 40px;
+    }
+
+    .brand-title {
+        font-size: 2.8rem;
+    }
+
+    .action-section {
+        padding: 25px;
+    }
+
+    .content-card {
+        padding: 35px;
+    }
 }
 </style>
+</head>
+
+<body>
+
+<div class="split-container">
+
+    <!-- LEFT SIDE -->
+    <div class="image-section">
+
+        <div class="image-overlay"></div>
+
+        <div class="brand-content">
+            <h1 class="brand-title">
+                CHICK EN <span class="yellow">KIOSK</span>
+            </h1>
+
+            <p class="brand-description">
+                INVENTORY, SALES AND POS SYSTEM
+            </p>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="action-section">
+
+        <div class="content-card">
+
+            <div class="card-header">
+                <h2>Hello!</h2>
+                <p>Select User Type to proceed</p>
+            </div>
+
+            <div class="choice-buttons">
+
+                <a href="admin/admin_login.html"
+                   class="choice-btn admin-btn">
+                    <i class='bx bx-shield-alt-2'></i>
+                    <span>Admin Login</span>
+                </a>
+
+                <a href="staff/staff_login.html"
+                   class="choice-btn staff-btn">
+                    <i class='bx bx-user'></i>
+                    <span>Staff Login</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
 </body>
 </html>

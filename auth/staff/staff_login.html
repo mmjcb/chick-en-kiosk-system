@@ -4,53 +4,94 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chick-en Kiosk | Staff Login</title>
+
     <link rel="stylesheet" href="staff_login.css">
+    <!-- Boxicons for icons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<div class="login-container">
+<!-- Toast Notification Container -->
+<div id="toastContainer"></div>
 
-    <div class="login-header">
-        <img src="../assets/logo.png" alt="Logo">
-        <h1>Staff Access</h1>
+<div class="split-container">
+
+    <!-- LEFT SIDE -->
+    <div class="image-section">
+        <div class="image-overlay"></div>
+        <div class="brand-content">
+            <h1 class="brand-title">
+                CHICK EN <span class="yellow">KIOSK</span>
+            </h1>
+            <p class="brand-description">
+                INVENTORY, SALES AND POS SYSTEM
+            </p>
+        </div>
     </div>
 
-    <form id="staffForm">
+    <!-- RIGHT SIDE -->
+    <div class="action-section">
+        <div class="content-card">
+            <div class="card-header">
+                <h2>Staff Login</h2>
+            </div>
 
-        <input type="text" id="staffUser" placeholder="Username" required>
+            <form id="staffForm">
+                <div class="input-group">
+                    <label>Username</label>
+                    <div class="input-field">
+                        <i class='bx bx-user'></i>
+                        <input type="text" id="staffUser" placeholder="Enter username" required>
+                    </div>
+                </div>
 
-        <input type="password" id="staffPass" placeholder="Password" required>
+                <div class="input-group">
+                    <label>Password</label>
+                    <div class="input-field">
+                        <i class='bx bx-lock-alt'></i>
+                        <input type="password" id="staffPass" placeholder="Enter password" required>
+                    </div>
+                </div>
 
-        <button type="submit">Login</button>
+                <div class="form-footer">
+                    <a href="#" onclick="document.getElementById('forgotModal').style.display='flex'">
+                        Forgot Password?
+                    </a>
+                </div>
 
-        <a href="#" onclick="openForgotModal()">Forgot Password?</a>
-
-    </form>
+                <button class="primary-btn" type="submit">
+                    <i class='bx bx-log-in'></i> Login
+                </button>
+            </form>
+        </div>
+    </div>
 
 </div>
 
 <!-- FORGOT PASSWORD MODAL -->
 <div id="forgotModal" class="modal">
-
     <div class="modal-content">
-
-        <span class="close" onclick="closeForgotModal()">&times;</span>
-
-        <h2>Reset Password</h2>
-
-        <input type="text" id="forgotUser" placeholder="Username">
-        <input type="password" id="masterKey" placeholder="Master Key">
-        <input type="password" id="newPass" placeholder="New Password">
-        <input type="password" id="confirmPass" placeholder="Confirm Password">
-        <button id="resetBtn" onclick="resetPassword()">
-            Update Password
-        </button>
-
+        <div class="modal-header">
+            <h3>Reset Password</h3>
+            <span class="close" onclick="document.getElementById('forgotModal').style.display='none'">&times;</span>
+        </div>
+        
+        <div class="modal-body">
+            <input type="text" id="forgotUser" placeholder="Username">
+            <input type="password" id="masterKey" placeholder="Master Key">
+            <input type="password" id="newPass" placeholder="New Password">
+            <input type="password" id="confirmPass" placeholder="Confirm Password">
+            
+            <button id="resetBtn" class="primary-btn" onclick="resetPassword()">
+                Update Password
+            </button>
+        </div>
     </div>
-
 </div>
 
 <script src="staff_login.js"></script>
-
 </body>
 </html>
