@@ -7,7 +7,6 @@
 
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="admin_login.css">
 </head>
 <body>
 
@@ -53,6 +52,195 @@
 </div>
 
 <style>
+/* ---------------- GLOBAL SETTINGS ---------------- */
+:root {
+    /* Primary Colors */
+    --brand-red: #b60320;
+    --brand-yellow: #ffb703;
+    --brand-dark: #2b2d42;
+    
+    /* Neutral Colors */
+    --white: #ffffff;
+    --bg-light: #f8f9fa;
+    --text-main: #2b2d42;
+    --text-muted: #8d99ae;
+    --text-on-dark: #edf2f4;
+    
+    /* Utilities */
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    --card-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    --border-radius: 16px;
+    --input-bg: #f1f3f5;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-light);
+    height: 100vh;
+    color: var(--text-main);
+    overflow: hidden;
+}
+
+/* ---------------- LAYOUT ---------------- */
+.split-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* LEFT PANEL (Visual Section) */
+.image-section {
+    flex: 1.4;
+    background: url('https://thumbs.dreamstime.com/b/various-frozen-meat-cuts-including-chicken-beef-pork-fish-packed-trays-inside-freezer-drawer-white-background-ai-399698324.jpg') center/cover no-repeat;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 80px;
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(43, 45, 66, 0.2) 0%, rgba(43, 45, 66, 0.85) 100%);
+}
+
+.brand-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+}
+
+.brand-title {
+    font-size: 3.8rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+}
+
+.yellow {
+    color: var(--brand-yellow);
+    text-shadow: 0 0 20px rgba(255, 183, 3, 0.3);
+}
+
+.brand-description {
+    max-width: 450px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text-on-dark);
+    opacity: 0.9;
+}
+
+/* RIGHT PANEL (Interaction Section) */
+.action-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 40px;
+    background: var(--white);
+}
+
+/* ---------------- CARDS ---------------- */
+.content-card {
+    background: var(--white);
+    width: 100%;
+    max-width: 440px;
+    padding: 45px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    border: 1px solid #f1f3f5;
+}
+
+.card-header.center {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.card-header h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--brand-dark);
+    margin-bottom: 8px;
+}
+
+.card-header p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* ---------------- FORMS ---------------- */
+.input-group {
+    margin-bottom: 22px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    color: var(--text-muted);
+}
+
+.input-field {
+    display: flex;
+    align-items: center;
+    background: var(--input-bg);
+    border-radius: 12px;
+    padding: 12px 18px;
+    border: 2px solid transparent;
+    transition: var(--transition);
+}
+
+.input-field:focus-within {
+    border-color: var(--brand-red);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(217, 4, 41, 0.1);
+}
+
+.input-field i {
+    margin-right: 12px;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+}
+
+.input-field input {
+    border: none;
+    background: none;
+    width: 100%;
+    outline: none;
+    font-size: 1rem;
+    color: var(--brand-dark);
+    font-family: inherit;
+}
+
+.form-footer {
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+.form-footer a {
+    font-size: 0.85rem;
+    color: var(--brand-red);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.form-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ---------------- BUTTONS ---------------- */
+
 .choice-buttons {
     display: flex;
     flex-direction: column;
