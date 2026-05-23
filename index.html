@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chick-en Kiosk | Welcome</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="split-container">
+        <!-- TOP SECTION (Image) -->
+        <div class="image-section">
+            <div class="image-overlay"></div>
+            <div class="brand-content">
+                <h1 class="brand-title">Chick-en <span class="yellow">Kiosk</span></h1>
+                <p class="brand-description">
+                    Sell Smarter. Manage Better.
+                </p>
+            </div>
+        </div>
+
+        <!-- LOGO (Centered between sections) -->
+        <img src="assets/logo.png" alt="Chick-en Kiosk Logo" class="centered-logo">
+
+        <!-- BOTTOM SECTION (Content) -->
+        <div class="action-section">
+            <div class="content-card">
+                <div class="card-content">
+                    <div class="card-header">
+                        <h2>Welcome!</h2>
+                        <p>Manage your business efficiently</p>
+                    </div>
+
+                    <p class="welcome-text">
+                        Access the complete management system for inventory tracking, sales analytics, and order processing.
+                    </p>
+
+                    <a href="auth/login_type.html" class="btn-primary">
+                        <i class='bx bx-log-in'></i>
+                        Get Started
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+<style>
+        /* -------------------- GLOBAL SETTINGS -------------------- */
+        :root {
+            /* Primary Colors */
+            --brand-red: #b60320;
+            --brand-yellow: #ffb703;
+            --brand-dark: #2b2d42;
+            
+            /* Neutral Colors */
+            --white: #ffffff;
+            --bg-light: #f8f9fa;
+            --text-main: #2b2d42;
+            --text-muted: #8d99ae;
+            --text-on-dark: #edf2f4;
+            
+            /* Utilities */
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --card-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            --border-radius: 16px;
+            --input-bg: #f1f3f5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-light);
+            height: 100vh;
+            color: var(--text-main);
+            overflow: hidden;
+        }
+
+        /* -------------------- LAYOUT -------------------- */
+        .split-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* TOP PANEL (Image Section) */
+        .image-section {
+            flex: 0 0 40%;
+            background: url('https://thumbs.dreamstime.com/b/various-frozen-meat-cuts-including-chicken-beef-pork-fish-packed-trays-inside-freezer-drawer-white-background-ai-399698324.jpg') center/cover no-repeat;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 40px;
+        }
+
+        .image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(43, 45, 66, 0.2) 0%, rgba(43, 45, 66, 0.85) 100%);
+        }
+
+        .brand-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-align: center;
+        }
+
+        .brand-title {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+        }
+
+        .yellow {
+            color: var(--brand-yellow);
+            text-shadow: 0 0 20px rgba(255, 183, 3, 0.3);
+        }
+
+        .brand-description {
+            max-width: 450px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-on-dark);
+            opacity: 0.9;
+            margin: 0 auto;
+        }
+
+        /* CENTERED LOGO (Between sections) */
+        .centered-logo {
+            position: absolute;
+            top: 43%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 250px;
+            height: 250px;
+            object-fit: contain;
+            z-index: 10;
+            background: transparent;
+            border-radius: 0;
+            padding: 0;
+        }
+
+        /* BOTTOM PANEL (Action Section) */
+        .action-section {
+            flex: 0 0 60%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            padding: 40px;
+            background: var(--white);
+            padding-top: 100px;
+        }
+
+        /* -------------------- CARDS -------------------- */
+        .content-card {
+            background: var(--white);
+            width: 100%;
+            max-width: 900px;
+            padding: 45px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .card-content {
+            flex: 1;
+            min-width: 0;
+            text-align: center;
+        }
+
+        .card-header {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .card-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--brand-dark);
+            margin-bottom: 8px;
+        }
+
+        .card-header p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        /* -------------------- CONTENT -------------------- */
+        .welcome-text {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        /* -------------------- BUTTONS -------------------- */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 35px;
+            background: var(--brand-red);
+            color: var(--white);
+            text-decoration: none;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(182, 3, 32, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #9a0219;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(182, 3, 32, 0.3);
+        }
+
+        .btn-primary i {
+            font-size: 1.2rem;
+        }
+
+        /* -------------------- RESPONSIVE -------------------- */
+        @media (max-width: 1024px) {
+            .image-section {
+                flex: 0 0 30%;
+                padding: 30px;
+            }
+
+            .action-section {
+                flex: 0 0 70%;
+            }
+
+            .centered-logo {
+                width: 220px;
+                height: 220px;
+            }
+
+            .brand-title {
+                font-size: 2rem;
+            }
+
+            .content-card {
+                flex-direction: column;
+                max-width: 600px;
+            }
+
+            .card-content {
+                text-align: center;
+            }
+
+            .card-header {
+                text-align: center;
+            }
+
+            .welcome-text {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .split-container {
+                flex-direction: column;
+            }
+
+            .image-section {
+                flex: 0 0 35%;
+                padding: 20px;
+            }
+
+            .action-section {
+                flex: 0 0 65%;
+                padding-top: 40px;
+            }
+
+            .brand-title {
+                font-size: 1.5rem;
+            }
+
+            .brand-description {
+                font-size: 0.85rem;
+            }
+
+            .centered-logo {
+                width: 160px;
+                height: 160px;
+                top: 35%;
+            }
+
+            .content-card {
+                padding: 30px;
+                max-width: 100%;
+                flex-direction: column;
+            }
+
+            .card-content {
+                text-align: center;
+            }
+
+            .card-header {
+                text-align: center;
+                margin-bottom: 15px;
+            }
+
+            .card-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .card-header p {
+                font-size: 0.8rem;
+            }
+
+            .welcome-text {
+                text-align: center;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+
+</html>
