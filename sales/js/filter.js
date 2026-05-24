@@ -13,17 +13,18 @@ function setupDateFilters() {
         const e = end.value;
         const filterType = type.value;
 
-        if (s && e && new Date(s) > new Date(e)) {
+        if (s && e && parseFilterDate(s) > parseFilterDate(e)) {
             showAlert("Start date cannot be after end date", "error");
             end.value = "";
             return;
         }
 
         const today = new Date();
+        const todayKey = toDateKey(today);
 
         const filtered = salesData.filter(item => {
 
-            const itemDate = new Date(item.date);
+            const itemDate = parseFilterDate(item.date);
 
             /* =====================
                CUSTOM DATE FILTER
@@ -47,8 +48,7 @@ function setupDateFilters() {
                DAILY
             ===================== */
             if (filterType === "daily") {
-
-                return itemDate.toDateString() === today.toDateString();
+                return item.date === todayKey;
             }
 
             /* =====================
@@ -56,9 +56,7 @@ function setupDateFilters() {
             ===================== */
             if (filterType === "weekly") {
 
-                const firstDay = new Date(today);
-                firstDay.setDate(today.getDate() - today.getDay());
-
+                const firstDay = getFilterWeekStart(today);
                 const lastDay = new Date(firstDay);
                 lastDay.setDate(firstDay.getDate() + 6);
 
@@ -89,7 +87,15 @@ function setupDateFilters() {
             return true;
         });
 
-        renderTable(filtered);
+        filteredSalesData = filtered;
+        currentChartContext = {
+            filterType: (s || e) ? "range" : filterType,
+            startDate: s,
+            endDate: e,
+            targetDate: todayKey
+        };
+        renderTable(filteredSalesData);
+        if (typeof initChart === 'function') initChart(filteredSalesData, currentChartContext);
     }
 
     start.addEventListener("change", filter);
@@ -97,33 +103,44 @@ function setupDateFilters() {
     type.addEventListener("change", filter);
 }
 
+function parseFilterDate(dateKey) {
+    const [year, month, day] = String(dateKey).split("-").map(Number);
+    return new Date(year, month - 1, day);
+}
+
+function toDateKey(date) {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
+function getFilterWeekStart(date) {
+    const firstDay = new Date(date);
+    const day = firstDay.getDay();
+    const diff = day === 0 ? -6 : 1 - day;
+    firstDay.setDate(firstDay.getDate() + diff);
+    firstDay.setHours(0, 0, 0, 0);
+    return firstDay;
+}
+
 /*********************************
  * KPI
  *********************************/
 function updateKPIs() {
-    // Use local date (YYYY-MM-DD) to match server-side stored dates
-    const t = new Date();
-    const today = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+    const now = new Date();
+    const today = toDateKey(now);
 
     const daily = salesData
         .filter(s => s.date === today)
         .reduce((sum, s) => sum + s.total_amount, 0);
 
-    // compute totals for current month
-    const now = new Date();
     const monthly = salesData
         .filter(s => {
-            const d = new Date(s.date);
+            const d = parseFilterDate(s.date);
             return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
         })
         .reduce((sum, s) => sum + s.total_amount, 0);
 
-    document.getElementById("daily-revenue").textContent =
-        "₱" + daily.toLocaleString(undefined, {minimumFractionDigits: 2});
+    document.getElementById("daily-revenue").textContent = formatSalesCurrency(daily);
+    document.getElementById("total-monthly-sales").textContent = formatSalesCurrency(monthly);
 
-    document.getElementById("total-monthly-sales").textContent =
-        "₱" + monthly.toLocaleString(undefined, {minimumFractionDigits: 2});
-
-    // refresh chart to reflect latest salesData
-    if (typeof initChart === 'function') initChart();
+    if (typeof initChart === 'function') initChart(filteredSalesData, currentChartContext);
 }
