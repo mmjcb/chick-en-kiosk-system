@@ -30,7 +30,7 @@ const sidebarHTML = `
                 <span>Inventory</span>
             </li>
 
-            <li class="nav-item" data-page="../sales/sales.html">
+            <li class="nav-item" id="sales-sidebar-link" data-page="../sales/sales.html">
                 <i class='bx bxs-bar-chart-alt-2'></i>
                 <span>Sales</span>
             </li>
@@ -63,19 +63,27 @@ const sidebarHTML = `
  * INIT
  *********************************/
 document.addEventListener("DOMContentLoaded", async () => {
+    // 1. Fetch data first
+    const res = await fetch("../auth/actions/session_check.php");
+    const data = await res.json().catch(() => ({}));
+    const role = data.role || 'staff'; // Default to staff for safety
 
-    const container =
-        document.getElementById("sidebar-container");
-
+    // 2. Inject Sidebar with logic applied
+    const container = document.getElementById("sidebar-container");
     if (container) {
         container.innerHTML = sidebarHTML;
+
+        // Apply visibility rules immediately after injection
+        if (role === 'staff') {
+            const salesLink = document.getElementById('sales-sidebar-link');
+            if (salesLink) salesLink.style.display = 'none';
+        }
         setupNavigation();
     }
 
+    // 3. Continue with other logic
     await ensureSession();
-
     loadDashboardData();
-
     updateTime();
     setInterval(updateTime, 1000);
 });

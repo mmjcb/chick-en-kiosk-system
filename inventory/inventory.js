@@ -29,7 +29,7 @@ const sidebarHTML = `
                 <span>Inventory</span>
             </li>
 
-            <li class="nav-item" data-page="../sales/sales.html">
+            <li class="nav-item" id="sales-sidebar-link" data-page="../sales/sales.html">
                 <i class='bx bxs-bar-chart-alt-2'></i>
                 <span>Sales</span>
             </li>
@@ -69,6 +69,7 @@ let restockId = null;
 
 let products = [];
 let filteredProducts = [];
+let userRole = 'admin';
 
 const BASE_URL = "/chick-en-kiosk-system";
 
@@ -83,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     setupNavigation();
 
-    loadProducts();
+    // loadProducts();
 
     setupSearchAndFilter();
 
@@ -100,7 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 });
 
-async function ensureSession(requiredRole) {
+async function ensureSession() {
     try {
         const res = await fetch("../auth/actions/session_check.php", { cache: "no-store" });
         const data = await res.json().catch(() => ({}));
@@ -110,17 +111,31 @@ async function ensureSession(requiredRole) {
             return;
         }
 
-        const role = String(data.role || "").toLowerCase();
-
-        if (requiredRole && role !== String(requiredRole).toLowerCase()) {
-            window.location.href = "../auth/login_type.html";
-            return;
-        }
-
+        currentUserRole = String(data.role || "staff").toLowerCase();
         updateSidebarUserInfo(data.username, data.role);
+        
+        // Hide elements based on role
+        updateUIPermissions();
+
+        await loadProducts(); 
 
     } catch {
         window.location.href = "../auth/login_type.html";
+    }
+}
+
+// Create this helper function to handle UI hiding
+function updateUIPermissions() {
+    if (currentUserRole === 'staff') {
+        // Hide sidebar link
+        const salesLink = document.getElementById("sales-sidebar-link");
+        if (salesLink) salesLink.style.display = "none";
+        
+        // Hide Add Product button using the correct class
+        const addBtn = document.querySelector(".btn-add-main"); 
+        if (addBtn) {
+            addBtn.style.display = "none";
+        }
     }
 }
 
@@ -285,81 +300,53 @@ function applyFilters() {
     renderProducts();
 }
 
-/*********************************
- * RENDER PRODUCTS
- *********************************/
+// Ensure this variable is set when you fetch the session
+let currentUserRole = 'staff'; // Default to staff for safety
+
 function renderProducts() {
-
-    const tbody =
-        document.getElementById("tbody");
-
+    const tbody = document.getElementById("tbody");
     if (!tbody) return;
+
+    // If data hasn't loaded yet, just clear and return (prevents "No products" flicker)
+    if (!products || products.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">Loading products...</td></tr>`;
+        return;
+    }
 
     tbody.innerHTML = "";
 
     if (filteredProducts.length === 0) {
-
-        tbody.innerHTML = `
-            <tr>
-                <td colspan="6"
-                    style="text-align:center;">
-                    No products found
-                </td>
-            </tr>
-        `;
-
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">No products match your search</td></tr>`;
         return;
     }
 
     filteredProducts.forEach(product => {
+        const isAdmin = currentUserRole === 'admin';
+        
+        // Always show Restock, show Edit/Delete ONLY if admin
+        const actionButtons = `
+            <button onclick="openRestockModal(${product.id})" class="restock-btn">
+                <i class='bx bx-layer-plus'></i>
+            </button>
+            ${isAdmin ? `
+                <button onclick="openEditModal(${product.id})" class="edit-btn">
+                    <i class='bx bxs-edit'></i>
+                </button>
+                <button onclick="openDeleteModal(${product.id})" class="del-btn">
+                    <i class='bx bxs-trash'></i>
+                </button>
+            ` : ''}
+        `;
 
         tbody.innerHTML += `
-
         <tr>
-        
             <td>${product.id}</td>
-
             <td>${product.name}</td>
-
             <td>${product.category}</td>
-
             <td>₱${product.price.toFixed(2)}</td>
-
             <td>${product.stock}</td>
-
-            <td style="text-align:right;">
-
-                <button
-                    onclick="openRestockModal(${product.id})"
-                    class="restock-btn">
-
-                    <i class='bx bx-layer-plus'></i>
-
-                </button>
-
-                <button
-                    onclick="openEditModal(${product.id})"
-                    class="edit-btn">
-
-                    <i class='bx bxs-edit'></i>
-
-                </button>
-
-                <button
-                    onclick="openDeleteModal(${product.id})"
-                    class="del-btn">
-
-                    <i class='bx bxs-trash'></i>
-
-                </button>
-
-            </td>
-
-        </tr>
-
-        `;
-        console.log("FULL PRODUCT:", product);
-        console.log("IMAGE FIELD:", product.product_image);
+            <td style="text-align:right;">${actionButtons}</td>
+        </tr>`;
     });
 }
 
