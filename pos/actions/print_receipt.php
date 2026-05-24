@@ -10,6 +10,7 @@ if (trim($receipt_html) === '') {
     exit;
 }
 
+// sanitize
 $receipt_html = preg_replace('/<script\b[^>]*>.*?<\/script>/is', '', $receipt_html);
 $receipt_html = preg_replace('/\son\w+\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $receipt_html);
 $receipt_html = preg_replace('/javascript\s*:/i', '', $receipt_html);
@@ -18,70 +19,70 @@ $receipt_html = preg_replace('/javascript\s*:/i', '', $receipt_html);
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Print Receipt</title>
+
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
-            background: #f3f4f6;
+            padding: 0;
+            background: #fff;
             font-family: Arial, sans-serif;
-            color: #111827;
         }
 
         .print-shell {
-            min-height: 100vh;
             display: flex;
             justify-content: center;
-            align-items: flex-start;
-            padding: 24px;
         }
 
+        /* 58mm thermal paper */
         .receipt-paper {
-            width: 80mm;
-            background: #ffffff;
-            padding: 4mm;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            width: 58mm;
+            padding: 3mm;
+            background: #fff;
         }
 
+        /* receipt text */
         .receipt {
-            font-family: "Courier New", Courier, monospace;
-            font-size: 12px;
+            font-family: "Courier New", monospace;
+            font-size: 11px;
             line-height: 1.4;
+            color: #000;
         }
 
         .receipt-header {
             text-align: center;
-            margin-bottom: 16px;
+            margin-bottom: 8px;
         }
 
         .receipt-header h3 {
-            margin: 0 0 6px;
-            font-size: 16px;
+            margin: 0;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
         }
 
-        .receipt-header p,
-        .receipt p {
-            margin: 4px 0;
+        .receipt-header p {
+            margin: 2px 0;
+            font-size: 11px;
         }
 
         .receipt-divider {
-            border-top: 1px dashed #6b7280;
-            margin: 10px 0;
+            border-top: 1px dashed #000;
+            margin: 8px 0;
         }
 
         .receipt-row {
             display: flex;
             justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 5px;
+            margin: 2px 0;
+            gap: 5px;
         }
 
         .receipt-row span:first-child {
             flex: 1;
+            word-break: break-word;
         }
 
         .receipt-row span:last-child {
@@ -89,76 +90,68 @@ $receipt_html = preg_replace('/javascript\s*:/i', '', $receipt_html);
             white-space: nowrap;
         }
 
+        /* buttons */
         .print-actions {
-            width: 80mm;
-            margin: 16px auto 0;
+            width: 58mm;
+            margin: 10px auto;
             display: flex;
-            gap: 8px;
+            gap: 6px;
         }
 
         .print-actions button {
             flex: 1;
-            border: 0;
-            border-radius: 8px;
-            padding: 10px 12px;
-            font-weight: 700;
+            border: none;
+            padding: 8px;
+            font-size: 12px;
+            font-weight: bold;
             cursor: pointer;
         }
 
-        .print-actions .primary {
-            background: #b60320;
-            color: #ffffff;
-        }
+        .secondary { background: #e5e7eb; }
+        .primary { background: #b60320; color: #fff; }
 
-        .print-actions .secondary {
-            background: #e5e7eb;
-            color: #111827;
-        }
-
+        /* PRINT MODE */
         @media print {
             @page {
-                size: 80mm auto;
-                margin: 4mm;
+                size: 58mm auto;
+                margin: 0;
             }
 
             body {
-                background: #ffffff;
+                width: 58mm;
+                margin: 0 auto;
             }
 
-            .print-shell {
-                min-height: auto;
-                display: block;
-                padding: 0;
-            }
+            .print-actions { display: none; }
 
             .receipt-paper {
-                width: 72mm;
-                padding: 0;
-                box-shadow: none;
-            }
-
-            .print-actions {
-                display: none;
+                margin: 0 auto;
+                padding: 2mm;
             }
         }
     </style>
 </head>
+
 <body>
-    <main class="print-shell">
-        <div>
-            <section class="receipt-paper">
-                <?php echo $receipt_html; ?>
-            </section>
 
-            <div class="print-actions">
-                <button class="secondary" type="button" onclick="window.close()">Close</button>
-                <button class="primary" type="button" onclick="window.print()">Print</button>
-            </div>
+<main class="print-shell">
+    <div>
+        <section class="receipt-paper">
+            <?php echo $receipt_html; ?>
+        </section>
+
+        <div class="print-actions">
+            <button class="secondary" onclick="window.close()">Close</button>
+            <button class="primary" onclick="window.print()">Print</button>
         </div>
-    </main>
+    </div>
+</main>
 
-    <script>
-        window.addEventListener("load", () => window.print());
-    </script>
+<script>
+    window.onload = () => {
+        setTimeout(() => window.print(), 300);
+    };
+</script>
+
 </body>
 </html>
