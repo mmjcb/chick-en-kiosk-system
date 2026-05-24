@@ -13,6 +13,8 @@
 
     <!-- CHART -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 
     <!-- CSS -->
     <link rel="stylesheet" href="sales.css">
@@ -121,6 +123,23 @@
     </div>
 
 </main>
+
+<div class="logout-modal" id="exportModal">
+    <div class="export-preview-box">
+        <div class="export-preview-header">
+            <div>
+                <h3>Export Preview</h3>
+                <p>Only the sales report table below will be exported.</p>
+            </div>
+            <i class='bx bxs-file-pdf'></i>
+        </div>
+        <div class="export-preview-scroll" id="export-preview-body"></div>
+        <div class="logout-actions export-preview-actions">
+            <button class="cancel-btn" id="cancel-export-btn">Cancel</button>
+            <button class="logout-btn" id="confirm-export-btn">Export PDF</button>
+        </div>
+    </div>
+</div>
 
     <!-- LOGOUT MODAL -->
     <div class="logout-modal" id="logoutModal">

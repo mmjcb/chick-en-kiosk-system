@@ -2,6 +2,8 @@
  * DATA
  *********************************/
 let salesData = [];
+let filteredSalesData = [];
+let currentChartContext = { filterType: "all" };
 
 /*********************************
  * INIT
@@ -9,7 +11,6 @@ let salesData = [];
 document.addEventListener("DOMContentLoaded", async () => {
 
     await loadSales();
-    initChart();
 
     // Setup features
     setupDateFilters();
@@ -61,11 +62,14 @@ async function loadSales() {
             source_type: s.source_type || ""
         }));
 
-        renderTable(salesData);
+        filteredSalesData = [...salesData];
+        currentChartContext = { filterType: "all" };
+        renderTable(filteredSalesData);
         updateKPIs();
     } catch (err) {
         console.error(err);
         salesData = [];
+        filteredSalesData = [];
         tbody.innerHTML = `
             <tr>
                 <td colspan="6" style="padding:40px; text-align:center; color:#8d99ae;">
@@ -100,10 +104,17 @@ function renderTable(data) {
             <td>${escapeHTML(s.customer_name)}</td>
             <td>${escapeHTML(s.branch_location)}</td>
             <td>${escapeHTML(s.formatted_sales_id)}</td>
-            <td>₱${s.total_amount.toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
+            <td>${formatSalesCurrency(s.total_amount)}</td>
             <td>${escapeHTML(s.source_type)}</td>
         </tr>
     `).join("");
+}
+
+function formatSalesCurrency(value) {
+    return `\u20b1${(Number(value) || 0).toLocaleString("en-PH", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    })}`;
 }
 
 function escapeHTML(value) {

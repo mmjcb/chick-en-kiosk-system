@@ -17,7 +17,7 @@
         </div>
         <div class="action-buttons">
             <button class="btn btn-yellow" onclick="addRow()"><i class='bx bx-plus'></i> ADD ITEM</button>
-            <button class="btn btn-dark" onclick="deleteLastRow()"><i class='bx bx-trash'></i> DELETE ITEM</button>
+            <button class="btn btn-dark" onclick="deleteSelectedRows()"><i class='bx bx-trash'></i> DELETE SELECTED</button>
             <button class="btn btn-dark" onclick="window.print()"><i class='bx bx-printer'></i> PRINT REPORT</button>
             <button class="btn btn-outline" onclick="history.back()">CANCEL</button>
             <button class="btn btn-red" onclick="saveSales()">SAVE</button>
@@ -44,11 +44,10 @@
                 </div>
                 <div class="meta-field">
                     <label>Branch</label>
-                    <select id="branch-name">
-                        <option>Jaro</option>
-                        <option>Main</option>
-                        <option>Molo</option>
-                    </select>
+                    <div class="branch-select-wrap">
+                        <select id="branch-name"></select>
+                        <button type="button" class="mini-add-branch" onclick="openBranchModal()">Manage</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -57,6 +56,7 @@
             <table class="sales-table">
                 <thead>
                     <tr>
+                        <th style="width: 5%; text-align:center;"><input type="checkbox" id="select-all-items" title="Select all"></th>
                         <th style="width: 15%;">Product ID</th>
                         <th style="width: 45%;">Product Name / Search</th>
                         <th>Qty (g)</th>
@@ -75,6 +75,31 @@
         </footer>
     </div>
 </main>
+
+<div class="modal-backdrop" id="branch-modal">
+    <div class="branch-modal-card">
+        <div class="branch-modal-header">
+            <h3>Manage Branches</h3>
+            <button type="button" class="icon-btn" onclick="closeBranchModal()" aria-label="Close branch manager"><i class='bx bx-x'></i></button>
+        </div>
+
+        <div class="branch-list" id="branch-list"></div>
+
+        <div class="branch-editor">
+            <h4 id="branch-form-title">Add Branch</h4>
+            <input id="editing-branch-id" type="hidden">
+            <label for="new-branch-name">Branch Name</label>
+            <input id="new-branch-name" type="text" placeholder="e.g. Branch 4">
+            <label for="new-branch-location">Branch Location</label>
+            <input id="new-branch-location" type="text" placeholder="e.g. Mandurriao">
+        </div>
+
+        <div class="modal-actions">
+            <button class="btn btn-outline" onclick="resetBranchForm()">Clear</button>
+            <button class="btn btn-red" onclick="saveBranch()">Save Branch</button>
+        </div>
+    </div>
+</div>
 
 <script src="addSales.js"></script>
 </body>
