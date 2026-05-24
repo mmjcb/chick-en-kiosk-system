@@ -282,14 +282,12 @@ function restoreProductStock(item) {
 function clearCurrentOrder() {
     if (!cart.length) return;
 
-    if (!confirm("Void current order?")) {
-        return;
-    }
-
     cart.forEach(restoreProductStock);
+
     cart = [];
     discountAmount = 0;
     remarksText = "";
+
     document.getElementById("discount-input").value = "";
     document.getElementById("remarks-input").value = "";
     document.getElementById("amount-input").value = "";
@@ -297,8 +295,10 @@ function clearCurrentOrder() {
     document.getElementById("gcash-error").innerText = "";
 
     const confirmRefBtn = document.getElementById("confirm-ref-btn");
+
     confirmRefBtn.classList.remove("confirmed");
     confirmRefBtn.innerText = "Confirm Reference";
+
     gcashConfirmed = false;
 
     updateUI();
