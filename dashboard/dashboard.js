@@ -3,6 +3,7 @@
  *********************************/
 const sidebarHTML = `
 <aside class="sidebar">
+
     <div class="logo-section">
         <img src="../assets/logo.png" class="brand-logo">
 
@@ -37,43 +38,44 @@ const sidebarHTML = `
     </nav>
 
     <div class="sidebar-footer">
-        <div class="user-profile" onclick="logout()">
-            <div class="avatar"
-                style="width:40px;
-                height:40px;
-                background:#ffb703;
-                border-radius:10px;
-                display:flex;
-                align-items:center;
-                justify-content:center;
-                color:#000;
-                font-weight:bold;">
+        <div class="user-profile" onclick="openLogoutModal()">
+
+            <div class="avatar" id="sidebarAvatar">
                 A
             </div>
 
             <div class="user-info">
-                <span class="user-name">Manager</span>
-                <span class="user-role">Administrator</span>
+                <span class="user-name" id="sidebarUserName">
+                    Loading...
+                </span>
+
+                <span class="user-role" id="sidebarUserRole">
+                    Administrator
+                </span>
             </div>
         </div>
     </div>
+
 </aside>
 `;
 
 /*********************************
  * INIT
  *********************************/
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
 
-    ensureSession();
+    const container =
+        document.getElementById("sidebar-container");
 
-    const container = document.getElementById("sidebar-container");
     if (container) {
         container.innerHTML = sidebarHTML;
         setupNavigation();
     }
 
+    await ensureSession();
+
     loadDashboardData();
+
     updateTime();
     setInterval(updateTime, 1000);
 });
@@ -83,18 +85,59 @@ document.addEventListener("DOMContentLoaded", () => {
  *********************************/
 async function ensureSession() {
     try {
-        const res = await fetch("../auth/actions/session_check.php", {
-            cache: "no-store"
-        });
+        const res = await fetch(
+            "../auth/actions/session_check.php",
+            { cache: "no-store" }
+        );
 
-        const data = await res.json().catch(() => ({}));
+        const data =
+            await res.json().catch(() => ({}));
 
         if (!res.ok || !data.success) {
-            window.location.href = "../auth/login_type.html";
+            window.location.href =
+                "../auth/login_type.html";
+            return;
         }
+
+        updateSidebarUserInfo(
+            data.username,
+            data.role
+        );
+
     } catch {
-        window.location.href = "../auth/login_type.html";
+        window.location.href =
+            "../auth/login_type.html";
     }
+}
+
+function updateSidebarUserInfo(
+    username,
+    role
+) {
+    const name =
+        document.getElementById("sidebarUserName");
+
+    const roleText =
+        document.getElementById("sidebarUserRole");
+
+    const avatar =
+        document.getElementById("sidebarAvatar");
+
+    if (!name || !roleText || !avatar) return;
+
+    name.textContent =
+        username || "Manager";
+
+    roleText.textContent =
+        role
+            ? role.charAt(0).toUpperCase() +
+              role.slice(1)
+            : "Administrator";
+
+    avatar.textContent =
+        (username || "A")
+            .charAt(0)
+            .toUpperCase();
 }
 
 /*********************************
@@ -331,15 +374,41 @@ function renderCharts(data) {
     }
 }
 
+
+
 /*********************************
  * LOGOUT
  *********************************/
 function logout() {
-    if (confirm("Are you sure you want to logout?")) {
-        fetch("../auth/actions/logout.php", { method: "POST" })
-            .catch(() => {})
-            .finally(() => {
-                window.location.href = "../auth/login_type.html";
-            });
-    }
+
+    fetch(
+        "../auth/actions/logout.php",
+        { method: "POST" }
+    )
+        .catch(() => {})
+        .finally(() => {
+            window.location.href =
+                "../auth/login_type.html";
+        });
 }
+
+function openLogoutModal() {
+    document
+        .getElementById("logoutModal")
+        .classList.add("show");
+}
+
+function closeLogoutModal() {
+    document
+        .getElementById("logoutModal")
+        .classList.remove("show");
+}
+
+window.addEventListener("click", e => {
+    const modal =
+        document.getElementById("logoutModal");
+
+    if (e.target === modal) {
+        closeLogoutModal();
+    }
+});

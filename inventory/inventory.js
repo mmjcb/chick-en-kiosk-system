@@ -37,7 +37,7 @@ const sidebarHTML = `
     </nav>
 
     <div class="sidebar-footer">
-        <div class="user-profile" onclick="logout()">
+        <div class="user-profile" onclick="openLogoutModal()">
             <div class="avatar"
                 style="width:40px;
                 height:40px;
@@ -626,32 +626,93 @@ function confirmDelete() {
 /*********************************
  * LOGOUT
  *********************************/
-function logout() {
+function openLogoutModal() {
 
-    document.getElementById("logout-modal")
-        .classList.remove("hidden");
+    document
+        .getElementById("logoutModal")
+        .classList.add("show");
 }
 
 function closeLogoutModal() {
 
-    document.getElementById("logout-modal")
-        .classList.add("hidden");
+    document
+        .getElementById("logoutModal")
+        .classList.remove("show");
 }
 
-function confirmLogout() {
-    fetch("../auth/actions/logout.php", { method: "POST" })
+function logout() {
+
+    fetch(
+        "../auth/actions/logout.php",
+        {
+            method: "POST"
+        }
+    )
         .catch(() => {})
         .finally(() => {
-            window.location.href = "../auth/login_type.html";
+
+            window.location.href =
+                "../auth/login_type.html";
         });
 }
 
-function updateSidebarUserInfo(username, role) {
-    const nameEl = document.querySelector(".user-name");
-    const roleEl = document.querySelector(".user-role");
-    const avatarEl = document.querySelector(".avatar");
+/*********************************
+ * CLOSE IF CLICK OUTSIDE
+ *********************************/
+window.addEventListener(
+    "click",
+    e => {
 
-    if (nameEl) nameEl.innerText = username;
-    if (roleEl) roleEl.innerText = role.charAt(0).toUpperCase() + role.slice(1);
-    if (avatarEl) avatarEl.innerText = username.charAt(0).toUpperCase();
+        const modal =
+            document.getElementById(
+                "logoutModal"
+            );
+
+        if (
+            e.target === modal
+        ) {
+            closeLogoutModal();
+        }
+    }
+);
+
+function updateSidebarUserInfo(
+    username,
+    role
+) {
+    const nameEl =
+        document.querySelector(
+            ".user-name"
+        );
+
+    const roleEl =
+        document.querySelector(
+            ".user-role"
+        );
+
+    const avatarEl =
+        document.querySelector(
+            ".avatar"
+        );
+
+    if (nameEl) {
+        nameEl.innerText =
+            username || "Manager";
+    }
+
+    if (roleEl) {
+        roleEl.innerText =
+            role
+                ? role.charAt(0)
+                    .toUpperCase() +
+                  role.slice(1)
+                : "Administrator";
+    }
+
+    if (avatarEl) {
+        avatarEl.innerText =
+            (username || "A")
+                .charAt(0)
+                .toUpperCase();
+    }
 }

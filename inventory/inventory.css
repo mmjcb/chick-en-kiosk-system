@@ -96,19 +96,18 @@ body {
 .sidebar-footer { margin-top: auto; }
 
 .user-profile {
-    background: #1e1e1e;
-    padding: 12px;
-    border-radius: 12px;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 16px;
     cursor: pointer;
-    transition: var(--transition);
+    transition: .25s ease;
+    background: var(--brand-dark);
 }
 
 .user-profile:hover {
-    background: #2a2a2a;
-    transform: translateY(-2px);
+    background: #ffe6a7;
 }
 
 .user-profile img {
@@ -117,8 +116,41 @@ body {
     border: 2px solid var(--brand-yellow);
 }
 
-.user-name { font-size: 0.9rem; font-weight: 600; display: block; }
-.user-role { font-size: 0.75rem; color: var(--text-muted); }
+.avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #ffb703;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+    color: #000;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name {
+    font-weight: 700;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name {
+    font-weight: 700;
+}
+
+.user-role {
+    font-size: .8rem;
+    color: #666;
+}
 
 /* ================= MAIN ================= */
 .main-content {
@@ -614,4 +646,59 @@ body {
     background: #f1f5f9;
     color: #1e293b;
     border-color: #cbd5e1;
+}
+
+.logout-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+}
+
+.logout-modal.show {
+    display: flex;
+}
+
+.logout-box {
+    width: 360px;
+    background: #fff;
+    border-radius: 18px;
+    padding: 28px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0,0,0,.18);
+}
+
+.logout-box h3 {
+    margin-bottom: 10px;
+}
+
+.logout-box p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.logout-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.cancel-btn,
+.confirm-btn {
+    flex: 1;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    background: #eee;
+}
+
+.confirm-btn {
+    background: #dc2626;
+    color: white;
 }
