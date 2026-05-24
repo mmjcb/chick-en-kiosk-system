@@ -2,9 +2,9 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1:3306
--- Generation Time: May 22, 2026 at 05:17 PM
--- Server version: 10.4.32-MariaDB-log
+-- Host: 127.0.0.1
+-- Generation Time: May 24, 2026 at 12:57 PM
+-- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
@@ -102,12 +102,12 @@ CREATE TABLE `product` (
 --
 
 INSERT INTO `product` (`product_id`, `category_id`, `product_name`, `price`, `stock_quantity`, `reorder_level`, `unit_type`, `product_image`) VALUES
-(10, 1, 'Breast of Chicken', 230.00, 652.00, 0, 'kg', 'assets/logo.png'),
-(11, 1, 'Dcut', 190.00, 32.60, 0, 'kg', 'assets/logo.png'),
+(10, 1, 'Breast of Chicken', 230.00, 646.50, 0, 'kg', 'uploads/1779544583_Chicken Breast.jpg'),
+(11, 1, 'Dcut', 190.00, 990.00, 0, 'kg', 'uploads/1779540943_DC Cuts.jpg'),
 (12, 1, 'Drumstick', 225.00, 505.70, 0, 'kg', 'assets/logo.png'),
 (13, 3, 'Head', 60.00, 41.50, 0, 'kg', 'assets/logo.png'),
 (14, 3, 'Liver', 260.00, 13.00, 0, 'kg', 'assets/logo.png'),
-(21, 3, 'Adidas', 60.00, 1984.77, 0, 'kg', 'assets/logo.png'),
+(21, 3, 'Adidas', 60.00, 1982.77, 0, 'kg', 'uploads/1779540921_Chicken Feet.jpg'),
 (23, 1, 'Dressed Chicken', 185.00, 10.00, 0, 'kg', 'assets/logo.png'),
 (25, 1, 'Dressed Chicken Magnolia', 185.00, 20.00, 0, 'kg', 'assets/logo.png'),
 (26, 1, 'Gizzard', 160.00, 20.00, 0, 'kg', 'assets/logo.png'),
@@ -118,14 +118,14 @@ INSERT INTO `product` (`product_id`, `category_id`, `product_name`, `price`, `st
 (31, 1, 'Drumstick', 255.00, 20.00, 0, 'kg', 'assets/logo.png'),
 (32, 1, 'Wings', 225.00, 20.00, 0, 'kg', 'assets/logo.png'),
 (33, 1, 'Thigh', 225.00, 20.00, 0, 'kg', 'assets/logo.png'),
-(34, 1, 'Breast', 225.00, 20.00, 0, 'kg', 'assets/logo.png'),
+(34, 1, 'Breast', 225.00, 19.50, 0, 'kg', 'assets/logo.png'),
 (35, 1, 'Soupack', 125.00, 20.00, 0, 'piece', 'assets/logo.png'),
-(36, 4, 'Pork Masks', 185.00, 20.00, 0, 'kg', 'assets/logo.png'),
+(36, 4, 'Pork Masks', 185.00, 19.50, 0, 'kg', 'assets/logo.png'),
 (37, 4, 'Pork Jowl', 240.00, 20.00, 0, 'kg', 'assets/logo.png'),
 (38, 4, 'Pork Belly', 280.00, 20.00, 0, 'kg', 'assets/logo.png'),
-(39, 4, 'Rosary Bone', 185.00, 20.00, 0, 'kg', 'assets/logo.png'),
+(39, 4, 'Rosary Bone', 185.00, 18.50, 0, 'kg', 'assets/logo.png'),
 (40, 4, 'Pork Liver', 175.00, 20.00, 0, 'kg', 'assets/logo.png'),
-(41, 2, 'Chorizo Jumbo', 125.00, 20.00, 0, 'piece', 'assets/logo.png'),
+(41, 2, 'Chorizo Jumbo', 125.00, 100.00, 0, 'piece', 'uploads/1779543476_Chorizo Jumbo.jpg'),
 (42, 2, 'Ready to Cook Fried Chicken', 245.00, 20.00, 0, 'piece', 'assets/logo.png');
 
 -- --------------------------------------------------------
@@ -302,7 +302,19 @@ INSERT INTO `sales` (`sales_id`, `user_id`, `branch_id`, `transaction_date`, `to
 (147, 1, 1, '2026-05-07 22:03:12', 200.00, 0.00, 200.00, 0.00, 'cash', 'Walk-in', NULL, NULL, NULL),
 (148, 1, 2, '2026-05-07 23:40:56', 230.00, 0.00, 230.00, 0.00, '', '', NULL, NULL, NULL),
 (149, 1, 1, '2026-05-22 00:30:42', 300.00, 0.00, 300.00, 0.00, '', '', NULL, NULL, NULL),
-(150, 1, 1, '2026-05-22 03:31:18', 60.00, 0.00, 60.00, 0.00, '', '', NULL, NULL, NULL);
+(150, 1, 1, '2026-05-22 03:31:18', 60.00, 0.00, 60.00, 0.00, '', '', NULL, NULL, NULL),
+(151, 1, 1, '2026-05-23 20:17:40', 2250.00, 50.00, 2300.00, 100.00, 'gcash', 'Alex', '1193319344492', '', ''),
+(152, 1, 1, '2026-05-23 20:20:42', 198.00, 98.00, 200.00, 100.00, 'cash', 'Michelle Bitalac', '', '', ''),
+(153, 1, 1, '2026-05-23 21:38:48', 220.00, 20.00, 302.00, 102.00, 'cash', 'Gabbi Garcia', '', '', ''),
+(154, 1, 1, '2026-05-23 21:59:04', 344.77, 44.77, 300.75, 0.75, 'cash', 'Huda', '', '', ''),
+(155, 1, 1, '2026-05-23 21:59:48', 115.00, 0.00, 299.75, 184.75, 'cash', 'Gabbi Garcia', '', '', ''),
+(156, 1, 1, '2026-05-23 22:00:44', 285.00, 0.00, 302.00, 17.00, 'cash', 'Lea Brillantes', '', '', ''),
+(157, 1, 1, '2026-05-23 22:04:07', 920.00, 0.00, 1000.00, 80.00, 'cash', 'Lea Brillantes', '', '', ''),
+(158, 1, 1, '2026-05-23 22:05:36', 1900.00, 0.00, 2000.00, 100.00, 'cash', 'Lea Brillantes', '', '', ''),
+(159, 1, 1, '2026-05-24 00:21:06', 120.00, 0.00, 150.00, 30.00, 'cash', 'Lea Brillantes', '', '', ''),
+(160, 1, 1, '2026-05-24 00:22:14', 112.50, 0.00, 120.00, 7.50, 'gcash', 'Gabbi Garcia', '1816428436583', '', ''),
+(161, 1, 1, '2026-05-24 18:23:45', 370.00, 0.00, 400.00, 30.00, 'gcash', 'Alice Guo', '1946284629410', '', ''),
+(162, 1, 1, '2026-05-24 18:51:13', 345.00, 0.00, 345.00, 0.00, 'cash', 'Loki', '', '', '');
 
 -- --------------------------------------------------------
 
@@ -493,7 +505,21 @@ INSERT INTO `sales_item` (`sales_item_id`, `sales_id`, `product_id`, `quantity`,
 (168, 140, 14, 1.00, 260.00, 260.00),
 (170, 143, 10, 1.00, 230.00, 230.00),
 (171, 144, 10, 1.00, 230.00, 230.00),
-(172, 146, 14, 1.00, 260.00, 260.00);
+(172, 146, 14, 1.00, 260.00, 260.00),
+(173, 151, 34, 10.00, 225.00, 2250.00),
+(174, 152, 21, 3.30, 60.00, 198.00),
+(175, 153, 11, 0.50, 190.00, 95.00),
+(176, 153, 41, 1.00, 125.00, 125.00),
+(177, 154, 10, 1.50, 230.00, 344.77),
+(178, 155, 10, 0.50, 230.00, 115.00),
+(179, 156, 11, 1.50, 190.00, 285.00),
+(180, 157, 10, 4.00, 230.00, 920.00),
+(181, 158, 11, 10.00, 190.00, 1900.00),
+(182, 159, 21, 2.00, 60.00, 120.00),
+(183, 160, 34, 0.50, 225.00, 112.50),
+(184, 161, 39, 1.50, 185.00, 277.50),
+(185, 161, 36, 0.50, 185.00, 92.50),
+(186, 162, 10, 1.50, 230.00, 345.00);
 
 -- --------------------------------------------------------
 
@@ -513,8 +539,9 @@ CREATE TABLE `user` (
 --
 
 INSERT INTO `user` (`user_id`, `username`, `password`, `role`) VALUES
-(1, 'jellianeabs', 'p@$$W0RD', 'admin'),
-(2, 'mickay123', '$2y$10$G8dJWZvrrF82E8wLQYr4j.vajRNXQNZM5BeDQR4.nJONiCh7pIlk2', 'admin');
+(1, 'jellianeabs', '$2y$10$cJ2dvdMRWEKmIzjAApIrYOjh9nHg0UFmnYHITtEuNVGyP4Ih65.hq', 'admin'),
+(2, 'mickay123', '$2y$10$ZkBUGNoVyc/TNFl5CdGC6uVetJrCMVIEPRoovEulrX6WpzcaXARoW', 'admin'),
+(7, 'geraldine123', '$2y$10$zUQW8odZTVGcJqULbrmv8OG5Dnod2wGFHcNu6ImTGGTT7G9lrB6xK', 'staff');
 
 --
 -- Indexes for dumped tables
@@ -601,19 +628,19 @@ ALTER TABLE `product`
 -- AUTO_INCREMENT for table `sales`
 --
 ALTER TABLE `sales`
-  MODIFY `sales_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=151;
+  MODIFY `sales_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=163;
 
 --
 -- AUTO_INCREMENT for table `sales_item`
 --
 ALTER TABLE `sales_item`
-  MODIFY `sales_item_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=173;
+  MODIFY `sales_item_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=187;
 
 --
 -- AUTO_INCREMENT for table `user`
 --
 ALTER TABLE `user`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- Constraints for dumped tables
