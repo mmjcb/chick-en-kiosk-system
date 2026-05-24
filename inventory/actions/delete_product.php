@@ -4,13 +4,28 @@ require_session('admin');
 
 include '../../dbconn.php';
 
-$id = $_POST['id'];
+header('Content-Type: application/json');
 
-$stmt = $conn->prepare("DELETE FROM product WHERE product_id = ?");
+$id = $_POST['id'] ?? null;
 
-if ($stmt->execute([$id])) {
-    echo "deleted";
-} else {
-    echo "error";
+if (!$id) {
+    echo json_encode(["status" => "error", "message" => "Missing ID"]);
+    exit;
+}
+
+try {
+
+    $stmt = $conn->prepare("DELETE FROM product WHERE product_id = ?");
+    $stmt->execute([$id]);
+
+    if ($stmt->rowCount() > 0) {
+        echo json_encode(["status" => "success"]);
+    } else {
+        echo json_encode(["status" => "error", "message" => "Not found"]);
+    }
+
+} catch (Exception $e) {
+
+    echo json_encode(["status" => "error", "message" => $e->getMessage()]);
 }
 ?>

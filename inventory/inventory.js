@@ -596,30 +596,30 @@ function closeDeleteModal() {
 function confirmDelete() {
 
     let formData = new FormData();
-
     formData.append("id", deleteId);
 
     fetch("actions/delete_product.php", {
         method: "POST",
         body: formData
     })
+        .then(res => res.json())
+        .then(data => {
 
-        .then(res => res.text())
+            console.log("DELETE RESPONSE:", data);
 
-        .then(res => {
-
-            if (res.trim() === "deleted") {
+            if (data.status === "success") {
 
                 closeDeleteModal();
-
                 loadProducts();
 
             } else {
-
-                alert("Delete failed");
-
+                alert("Delete failed: " + data.message);
             }
 
+        })
+        .catch(err => {
+            console.error(err);
+            alert("Server error");
         });
 }
 

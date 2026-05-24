@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../../auth/actions/session_guard.php';
-require_session('admin');
+require_session();
 
 include '../../dbconn.php';
 
