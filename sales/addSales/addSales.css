@@ -421,214 +421,99 @@ body {
 }
 
 /* =========================
-   ULTRA MINIMAL PRINT STYLE
-   FIXED ALIGNMENT VERSION
+   CLEAN PRINT REPORT: SOFT GREY BORDERS
 ========================= */
 @media print {
-
     @page {
-        margin: 10mm;
         size: A4 portrait;
+        margin: 15mm;
     }
 
     body {
         background: #fff !important;
         color: #000 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+        font-family: Arial, Helvetica, sans-serif !important;
     }
 
-    /* HIDE UI */
-    .sales-toolbar,
-    .action-buttons,
-    .search-results,
-    .btn,
-    i,
-    .bx {
+    /* Remove UI elements */
+    .sales-toolbar, .action-buttons, .btn, .mini-add-branch, 
+    .search-results, .modal-backdrop, .row-select-cell, 
+    #select-all-items, i, .bx, 
+    input[type="date"]::-webkit-calendar-picker-indicator {
         display: none !important;
     }
 
-    /* RESET */
-    .main-content {
-        padding: 0 !important;
-        max-width: 100% !important;
-    }
-
-    * {
-        border-radius: 0 !important;
-        box-shadow: none !important;
-    }
+    * { box-shadow: none !important; border-radius: 0 !important; }
+    .main-content { width: 100% !important; margin: 0 !important; padding: 0 !important; }
 
     /* =========================
-       HEADER FIX (IMPORTANT)
+       HEADER: BORDERS ADDED
     ========================= */
     .entry-header-grid {
-        display: flex !important;
-        justify-content: space-between !important;
-        gap: 10mm !important;
-        align-items: stretch !important;
-        margin-bottom: 12mm !important;
+        display: grid !important;
+        grid-template-columns: 1fr 88mm !important;
+        margin-bottom: 8mm !important;
+        border: 0.2pt solid #ccc !important; /* Outer container border */
     }
 
-    /* BRAND */
     .brand-display {
-        border: 0.2pt solid #000 !important;
-        padding: 10mm !important;
         display: flex !important;
         align-items: center !important;
-        gap: 8mm !important;
-        width: 60% !important;
-        box-sizing: border-box !important;
+        gap: 5mm !important;
+        padding: 5mm !important;
+        border-right: 0.2pt solid #ccc !important; /* Divider for Daily Sales Entry */
     }
 
-    .brand-logo {
-        width: 18mm !important;
-        height: auto !important;
+    .brand-logo { width: 20mm !important; height: 20mm !important; object-fit: contain !important; }
+
+    .brand-text-group h2 { 
+        margin: 0 !important; 
+        font-size: 18pt !important; 
+        font-weight: 800 !important; 
+        color: #000 !important; 
+        text-transform: uppercase;
     }
 
-    .brand-text-group h2 {
-        font-size: 14pt !important;
-        font-weight: 800 !important;
-        margin: 0 !important;
-    }
-
-    /* META FORM FIX */
-    .meta-form {
-        width: 38% !important;
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 0 !important;
-    }
-
-    .meta-field {
-        display: flex !important;
-        border: 0.2pt solid #000 !important;
-        margin: 0 !important;
-    }
-
-    .meta-field + .meta-field {
-        border-top: none !important;
-    }
-
-    .meta-field label {
-        width: 28mm !important;
-        border-right: 0.2pt solid #000 !important;
-        font-size: 8.5pt !important;
-        font-weight: 800 !important;
-        padding: 3mm !important;
-        text-align: center;
-    }
-
-    .meta-field input,
-    .meta-field select {
-        border: none !important;
-        padding: 3mm !important;
-        font-size: 9pt !important;
-        width: 100%;
-    }
+    .meta-field { display: grid !important; grid-template-columns: 24mm 1fr !important; }
+    .meta-field label { font-size: 9pt !important; font-weight: 700 !important; color: #000 !important; border-right: 0.2pt solid #ccc !important; padding: 2mm !important; display: flex; align-items: center; justify-content: center; }
+    .meta-field input, .meta-field select { border: none !important; padding: 2mm !important; font-size: 9pt !important; color: #000 !important; }
 
     /* =========================
-       TABLE FIX
+       TABLE: THIN GREY BORDERS
     ========================= */
-    .table-section {
-        border: 0.2pt solid #000 !important;
-        width: 100% !important;
-    }
+    .table-section { margin-bottom: 8mm !important; border: 0.2pt solid #ccc !important; }
 
     .sales-table {
-        width: 100%;
+        width: 100% !important;
         border-collapse: collapse !important;
         table-layout: fixed !important;
     }
 
-    .sales-table th {
-        border-bottom: 0.2pt solid #000 !important;
+    .sales-table th, .sales-table td {
+        padding: 2.5mm !important;
         font-size: 9pt !important;
-        font-weight: 800;
-        padding: 6px !important;
-        text-align: left;
-    }
-
-    .sales-table td {
-        border-bottom: 0.2pt solid #000 !important;
-        font-size: 9pt !important;
-        padding: 6px !important;
-        vertical-align: middle !important;
-        word-wrap: break-word !important;
-    }
-
-    .row-total {
-        text-align: right !important;
-        font-weight: 800 !important;
         color: #000 !important;
+        border: 0.2pt solid #ccc !important; 
     }
+
+    .sales-table th { font-weight: 700 !important; background: #fff !important; }
+    
+    .sales-table th:nth-child(1), .sales-table td:nth-child(1) { display: none !important; }
+    .sales-table th:nth-child(2), .sales-table td:nth-child(2) { width: 25mm !important; }
+    .sales-table th:nth-child(3), .sales-table td:nth-child(3) { width: auto !important; }
+    .sales-table th:nth-child(4), .sales-table td:nth-child(4),
+    .sales-table th:nth-child(5), .sales-table td:nth-child(5),
+    .sales-table th:nth-child(6), .sales-table td:nth-child(6) { width: 22mm !important; text-align: right !important; }
 
     /* =========================
-       TOTAL FIX
+       TOTAL: GREY BORDERS
     ========================= */
     .entry-footer {
-        margin-top: 10mm;
-        display: flex;
-        justify-content: flex-end;
-        align-items: stretch;
-    }
-
-    .total-label {
-        border: 0.2pt solid #000 !important;
-        padding: 3mm 6mm !important;
-        font-size: 9pt !important;
-        font-weight: 800;
-        display: flex;
-        align-items: center;
-    }
-
-    .total-amount {
-        border: 0.2pt solid #000 !important;
-        border-left: none !important;
-        padding: 3mm 8mm !important;
-        font-size: 14pt !important;
-        font-weight: 900;
-        min-width: 50mm;
-        text-align: right;
         display: flex !important;
         justify-content: flex-end !important;
-        align-items: center !important;
+        margin-top: 5mm !important;
     }
 
-    /* INPUT CLEAN */
-    input,
-    select {
-        border: none !important;
-        background: transparent !important;
-        color: #000 !important;
-        font-size: 9pt !important;
-    }
-
-    /* PREVENT BREAKS */
-    tr {
-        page-break-inside: avoid !important;
-    }
-
-    /* =========================
-       LANDSCAPE MODE FIX
-    ========================= */
-    @media print and (orientation: landscape) {
-        @page {
-            size: A4 landscape;
-            margin: 8mm;
-        }
-
-        .brand-display {
-            width: 55% !important;
-        }
-
-        .meta-form {
-            width: 42% !important;
-        }
-
-        .sales-table th,
-        .sales-table td {
-            font-size: 8.5pt !important;
-        }
-    }
+    .total-label { padding: 3mm 5mm !important; font-size: 11pt !important; font-weight: 700 !important; color: #000 !important; border: 0.2pt solid #ccc !important; border-right: none !important; }
+    .total-amount { padding: 3mm 5mm !important; font-size: 11pt !important; font-weight: 700 !important; color: #000 !important; width: 50mm !important; text-align: right !important; border: 0.2pt solid #ccc !important; }
 }
