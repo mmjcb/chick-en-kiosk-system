@@ -173,14 +173,29 @@
     </div>
 
     <!-- LOGOUT CONFIRMATION MODAL -->
-    <div id="logout-modal" class="modal">
-        <div class="modal-content">
-            <h3><i class='bx bx-log-out'></i> Confirm Logout</h3>
-            <p>Are you sure you want to logout?</p>
-            <div class="modal-actions">
-                <button onclick="closeLogoutModal()" class="btn-secondary">Cancel</button>
-                <button onclick="confirmLogout()" class="btn-primary">Logout</button>
+    <div class="logout-modal" id="logoutModal">
+        <div class="logout-box">
+
+            <i class='bx bx-log-out-circle'></i>
+
+            <h3>Logout Account?</h3>
+
+            <p>
+                Are you sure you want to logout?
+            </p>
+
+            <div class="logout-actions">
+                <button class="cancel-btn"
+                    onclick="closeLogoutModal()">
+                    Cancel
+                </button>
+
+                <button class="logout-btn"
+                    onclick="logout()">
+                    Logout
+                </button>
             </div>
+
         </div>
     </div>
 

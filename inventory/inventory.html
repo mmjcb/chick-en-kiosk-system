@@ -205,32 +205,31 @@
 </div>
 
 <!-- LOGOUT MODAL -->
-<div class="logout-modal" id="logoutModal">
-    <div class="logout-box">
+    <div class="logout-modal" id="logoutModal">
+        <div class="logout-box">
 
-        <h3>Logout</h3>
+            <i class='bx bx-log-out-circle'></i>
 
-        <p>
-            Are you sure you want to logout?
-        </p>
+            <h3>Logout Account?</h3>
 
-        <div class="logout-actions">
+            <p>
+                Are you sure you want to logout?
+            </p>
 
-            <button
-                class="cancel-btn"
-                onclick="closeLogoutModal()">
-                Cancel
-            </button>
+            <div class="logout-actions">
+                <button class="cancel-btn"
+                    onclick="closeLogoutModal()">
+                    Cancel
+                </button>
 
-            <button
-                class="confirm-btn"
-                onclick="logout()">
-                Logout
-            </button>
+                <button class="logout-btn"
+                    onclick="logout()">
+                    Logout
+                </button>
+            </div>
 
         </div>
     </div>
-</div>
 
 <script src="inventory.js"></script>
 </body>

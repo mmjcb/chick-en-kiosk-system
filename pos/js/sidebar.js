@@ -110,25 +110,39 @@ function setupNavigation() {
     });
 }
 
+/*********************************
+ * LOGOUT
+ *********************************/
+function logout() {
+
+    fetch(
+        "../auth/actions/logout.php",
+        { method: "POST" }
+    )
+        .catch(() => {})
+        .finally(() => {
+            window.location.href =
+                "../auth/login_type.html";
+        });
+}
+
 function openLogoutModal() {
-    const modal = document.getElementById("logout-modal");
-    if (modal) {
-        modal.style.display = "flex";
-        document.body.classList.add("modal-open");
-    }
+    document
+        .getElementById("logoutModal")
+        .classList.add("show");
 }
 
 function closeLogoutModal() {
-    const modal = document.getElementById("logout-modal");
-    if (modal) {
-        modal.style.display = "none";
-        document.body.classList.remove("modal-open");
-    }
+    document
+        .getElementById("logoutModal")
+        .classList.remove("show");
 }
 
-function confirmLogout() {
-    fetch("../auth/actions/logout.php", { method: "POST" })
-        .finally(() => {
-            window.location.href = "../auth/login_type.html";
-        });
-}
+window.addEventListener("click", e => {
+    const modal =
+        document.getElementById("logoutModal");
+
+    if (e.target === modal) {
+        closeLogoutModal();
+    }
+});

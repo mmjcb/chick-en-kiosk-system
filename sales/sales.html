@@ -124,22 +124,31 @@
 
 </main>
 
-<div class="logout-modal" id="exportModal">
-    <div class="export-preview-box">
-        <div class="export-preview-header">
-            <div>
-                <h3>Export Preview</h3>
-                <p>Only the sales report table below will be exported.</p>
+    <div class="logout-modal" id="logoutModal">
+        <div class="logout-box">
+
+            <i class='bx bx-log-out-circle'></i>
+
+            <h3>Logout Account?</h3>
+
+            <p>
+                Are you sure you want to logout?
+            </p>
+
+            <div class="logout-actions">
+                <button class="cancel-btn"
+                    onclick="closeLogoutModal()">
+                    Cancel
+                </button>
+
+                <button class="logout-btn"
+                    onclick="logout()">
+                    Logout
+                </button>
             </div>
-            <i class='bx bxs-file-pdf'></i>
-        </div>
-        <div class="export-preview-scroll" id="export-preview-body"></div>
-        <div class="logout-actions export-preview-actions">
-            <button class="cancel-btn" id="cancel-export-btn">Cancel</button>
-            <button class="logout-btn" id="confirm-export-btn">Export PDF</button>
+
         </div>
     </div>
-</div>
 
     <!-- LOGOUT MODAL -->
     <div class="logout-modal" id="logoutModal">

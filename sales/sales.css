@@ -512,7 +512,7 @@ body.modal-open .sidebar {
     display: none;
     align-items: center;
     justify-content: center;
-    z-index: 3000;
+    z-index: 999;
 }
 
 .logout-modal.show {

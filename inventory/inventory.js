@@ -409,8 +409,6 @@ function closeModal() {
         .classList.add("hidden");
 }
 
-let highlightNewestId = null;
-
 function saveProduct() {
 
     let formData = new FormData();
@@ -618,35 +616,39 @@ function confirmDelete() {
 /*********************************
  * LOGOUT
  *********************************/
-function openLogoutModal() {
+function logout() {
 
+    fetch(
+        "../auth/actions/logout.php",
+        { method: "POST" }
+    )
+        .catch(() => {})
+        .finally(() => {
+            window.location.href =
+                "../auth/login_type.html";
+        });
+}
+
+function openLogoutModal() {
     document
         .getElementById("logoutModal")
         .classList.add("show");
 }
 
 function closeLogoutModal() {
-
     document
         .getElementById("logoutModal")
         .classList.remove("show");
 }
 
-function logout() {
+window.addEventListener("click", e => {
+    const modal =
+        document.getElementById("logoutModal");
 
-    fetch(
-        "../auth/actions/logout.php",
-        {
-            method: "POST"
-        }
-    )
-        .catch(() => {})
-        .finally(() => {
-
-            window.location.href =
-                "../auth/login_type.html";
-        });
-}
+    if (e.target === modal) {
+        closeLogoutModal();
+    }
+});
 
 function showToast(message, type = "default") {
     const container = document.getElementById('toastContainer');

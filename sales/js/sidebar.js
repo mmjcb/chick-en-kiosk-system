@@ -154,57 +154,39 @@ function setupNavigation() {
     });
 }
 
-function openLogoutModal() {
-
-    document
-        .getElementById("logout-modal")
-        .style.display = "flex";
-
-    document.body
-        .classList.add("modal-open");
-}
-
-function closeLogoutModal() {
-
-    document
-        .getElementById("logout-modal")
-        .style.display = "none";
-
-    document.body
-        .classList.remove("modal-open");
-}
-
-function confirmLogout() {
+/*********************************
+ * LOGOUT
+ *********************************/
+function logout() {
 
     fetch(
         "../auth/actions/logout.php",
-        {
-            method: "POST"
-        }
+        { method: "POST" }
     )
         .catch(() => {})
         .finally(() => {
-
             window.location.href =
                 "../auth/login_type.html";
-
         });
 }
 
-/*********************************
- * CLOSE OUTSIDE CLICK
- *********************************/
-window.addEventListener(
-    "click",
-    function (e) {
+function openLogoutModal() {
+    document
+        .getElementById("logoutModal")
+        .classList.add("show");
+}
 
-        const modal =
-            document.getElementById(
-                "logout-modal"
-            );
+function closeLogoutModal() {
+    document
+        .getElementById("logoutModal")
+        .classList.remove("show");
+}
 
-        if (e.target === modal) {
-            closeLogoutModal();
-        }
+window.addEventListener("click", e => {
+    const modal =
+        document.getElementById("logoutModal");
+
+    if (e.target === modal) {
+        closeLogoutModal();
     }
-);
+});
