@@ -37,12 +37,15 @@ async function completeTransaction() {
 
         // Optional fields
         discount: state.discount || 0,
+
+        // total after discount
+        total_with_disc: state.total || 0,
+
         remarks: remarksText || "",
 
         cart: cart,
         gcash_ref: gcashRef
     };
-
     try {
 
         const res = await fetch("actions/order_products.php", {

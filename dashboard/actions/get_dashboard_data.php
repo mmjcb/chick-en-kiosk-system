@@ -11,7 +11,7 @@ try {
 
     // Revenue Today
     $stmt = $conn->query("
-        SELECT COALESCE(SUM(total_amount), 0) AS total_revenue
+        SELECT COALESCE(SUM(total_with_disc), 0) AS total_revenue
         FROM sales
         WHERE DATE(transaction_date) = CURDATE()
     ");
@@ -40,13 +40,21 @@ try {
 
     $stmt = $conn->query("
         SELECT
-            product_id,
             product_name,
             stock_quantity,
-            reorder_level
+            unit_type
         FROM product
-        WHERE stock_quantity <= reorder_level
-        ORDER BY stock_quantity ASC
+        WHERE
+            (
+                unit_type = 'kg'
+                AND stock_quantity <= 5000
+            )
+            OR
+            (
+                unit_type = 'piece'
+                AND stock_quantity <= 10
+            )
+        ORDER BY stock_quantity ASC;
     ");
 
     $notifications = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -83,7 +91,7 @@ try {
         SELECT
             sales_id,
             transaction_date,
-            total_amount
+            total_with_disc
         FROM sales
         ORDER BY transaction_date DESC
         LIMIT 5

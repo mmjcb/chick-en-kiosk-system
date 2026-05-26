@@ -172,13 +172,19 @@ body {
     font-weight: 800;
 }
 
-.product-img {
-    width: 38px;
-    height: 38px;
+.product-thumb {
+    width: 42px;
+    height: 42px;
+
     border-radius: 10px;
+
     object-fit: cover;
+
     background: #f1f5f9;
+
     border: 1px solid #e2e8f0;
+
+    flex-shrink: 0;
 }
 
 .btn-add-main {
@@ -313,8 +319,8 @@ body {
 .inventory-table thead th {
     background: #f8fafc;
     text-align: left;
-    padding: 16px 18px;
-    font-size: 11px;
+    padding: 18px 18px; /* Slightly increased padding for breathability */
+    font-size: 13px;    /* Increased from 11px */
     font-weight: 700;
     text-transform: uppercase;
     color: var(--text-muted);
@@ -326,9 +332,9 @@ body {
 
 /* ================= BODY ================= */
 .inventory-table tbody td {
-    padding: 14px 18px;
-    border-bottom: none;
-    font-size: 13px;
+    padding: 18px 18px; /* Increased padding to match header */
+    border-bottom: 1px solid var(--border-color); /* Added subtle separator */
+    font-size: 15px;    /* Increased from 13px */
     color: var(--brand-dark);
     vertical-align: middle;
 }
@@ -359,16 +365,22 @@ body {
 .product-cell {
     display: flex;
     align-items: center;
-    gap: 10px;
-    min-width: 0; /* IMPORTANT */
+    gap: 12px;
+    min-width: 0;
 }
 
-/* IMAGE */
-.product-img {
-    width: 38px;
-    height: 38px;
+.product-thumb {
+    width: 42px;
+    height: 42px;
+
     border-radius: 10px;
+
     object-fit: cover;
+
+    border: 1px solid #e2e8f0;
+
+    background: #f8fafc;
+
     flex-shrink: 0;
 }
 
@@ -376,9 +388,11 @@ body {
 .product-cell span {
     flex: 1;
     min-width: 0;
-    white-space: nowrap;      /* single line */
-    overflow: visible;        /* SHOW FULL TEXT */
-    text-overflow: unset;     /* REMOVE ELLIPSIS */
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: unset;
+    font-size: 15px;    /* Explicitly set to match table body */
+    font-weight: 500;   /* Slightly bolder for readability */
 }
 
 /* ================= SCROLLBAR ================= */

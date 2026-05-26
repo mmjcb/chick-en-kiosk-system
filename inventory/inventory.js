@@ -207,9 +207,12 @@ async function loadProducts() {
         console.log("DATA LOADED:", data);
 
         // MAP DATABASE DATA
-        products = data.map(p => ({
+        products = data.map(p => {
+            console.log("Raw Image Path from DB:", p.product_image); // Look at this in F12 Console
+            return {
 
             id: parseInt(p.product_id),
+            image: p.product_image, 
 
             name: p.product_name,
 
@@ -222,10 +225,11 @@ async function loadProducts() {
 
             category_id: p.category_id,
 
-            type:
-                (p.unit_type || "").toLowerCase()
+            // Inside loadProducts() -> products.map
+            type: (p.unit_type || "pcs").toLowerCase().trim(),
 
-        }));
+    };
+        });
 
         filteredProducts = [...products];
 
@@ -307,7 +311,7 @@ function renderProducts() {
     const tbody = document.getElementById("tbody");
     if (!tbody) return;
 
-    // If data hasn't loaded yet, just clear and return (prevents "No products" flicker)
+    // If data hasn't loaded yet, just clear and return
     if (!products || products.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">Loading products...</td></tr>`;
         return;
@@ -322,8 +326,16 @@ function renderProducts() {
 
     filteredProducts.forEach(product => {
         const isAdmin = currentUserRole === 'admin';
-        
-        // Always show Restock, show Edit/Delete ONLY if admin
+
+        // --- PATH LOGIC (CLEANED) ---
+        // This mirrors the POS module logic to handle relative paths safely
+        const rawImg = String(product.image || "").trim();
+        const imgSrc = rawImg 
+            ? (/^https?:\/\//i.test(rawImg) || rawImg.startsWith("/")) 
+                ? rawImg 
+                : `../${rawImg.replace(/^\.?\/?uploads\//, "uploads/")}`
+            : "../assets/logo.png";
+
         const actionButtons = `
             <button onclick="openRestockModal(${product.id})" class="restock-btn">
                 <i class='bx bx-layer-plus'></i>
@@ -338,13 +350,32 @@ function renderProducts() {
             ` : ''}
         `;
 
+        const stockDisplay =
+            product.type === 'kg'
+                ? (product.stock >= 1000
+                    ? `${(product.stock / 1000).toFixed(
+                        Number.isInteger(product.stock / 1000) ? 0 : 2
+                    )} kg`
+                    : `${product.stock} g`)
+                : `${product.stock} pcs`;
+
         tbody.innerHTML += `
         <tr>
-            <td>${product.id}</td>
-            <td>${product.name}</td>
+            <td>CEK - 00${product.id}</td>
+            <td>
+                <div class="product-cell">
+                    <img
+                        src="${imgSrc}"
+                        alt="${product.name}"
+                        class="product-thumb"
+                        onerror="this.onerror=null; console.error('Image failed to load: ' + this.src); this.src='../assets/logo.png';"
+                    />
+                    <span>${product.name}</span>
+                </div>
+            </td>
             <td>${product.category}</td>
-            <td>₱${product.price.toFixed(2)}</td>
-            <td>${product.stock}</td>
+            <td>₱ ${product.price.toFixed(2)}</td>
+            <td>${stockDisplay}</td>
             <td style="text-align:right;">${actionButtons}</td>
         </tr>`;
     });
@@ -533,34 +564,25 @@ function confirmRestock() {
  * EDIT PRODUCT
  *********************************/
 function openEditModal(id) {
-
     editingId = id;
 
-    const product =
-        products.find(p => p.id == id);
-
+    const product = products.find(p => p.id == id);
     if (!product) return;
 
-    document.getElementById("modal-title")
-        .innerText = "Edit Product";
+    document.getElementById("modal-title").innerText = "Edit Product";
+    document.getElementById("name").value = product.name;
+    document.getElementById("price").value = product.price;
+    document.getElementById("stock").value = product.stock;
+    document.getElementById("category-input").value = product.category_id;
 
-    document.getElementById("name")
-        .value = product.name;
+    // --- FIX: Explicitly set the Type ---
+    const typeInput = document.getElementById("type-input");
+    // Ensure the value exists in the select options, otherwise default to 'pcs'
+    typeInput.value = product.type && typeInput.querySelector(`option[value="${product.type}"]`) 
+                      ? product.type 
+                      : 'pcs'; 
 
-    document.getElementById("price")
-        .value = product.price;
-
-    document.getElementById("stock")
-        .value = product.stock;
-
-    document.getElementById("category-input")
-        .value = product.category_id;
-
-    document.getElementById("type-input")
-        .value = product.type;
-
-    document.getElementById("modal-overlay")
-        .classList.remove("hidden");
+    document.getElementById("modal-overlay").classList.remove("hidden");
 }
 
 /*********************************

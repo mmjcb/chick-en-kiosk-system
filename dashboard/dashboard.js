@@ -239,17 +239,38 @@ function renderNotifications(items) {
         return;
     }
 
-    list.innerHTML = items.map(item => `
-        <div class="notification-item">
-            <div class="notif-icon">
-                <i class='bx bxs-error-circle'></i>
+    list.innerHTML = items.map(item => {
+        const unit = (item.unit_type || '').trim().toLowerCase();
+        const stock = Number(item.stock_quantity) || 0;
+
+        let stockDisplay = '';
+
+        if (unit === 'kg') {
+            stockDisplay =
+                stock >= 1000
+                    ? `${(stock / 1000).toFixed(
+                        Number.isInteger(stock / 1000) ? 0 : 2
+                    )} kg`
+                    : `${stock} g`;
+        } else if (unit === 'piece') {
+            stockDisplay = `${stock} pcs`;
+        } else {
+            stockDisplay = stock;
+        }
+
+        return `
+            <div class="notification-item">
+                <div class="notif-icon">
+                    <i class='bx bxs-error-circle'></i>
+                </div>
+
+                <div class="notif-text">
+                    <strong>${item.product_name}</strong>
+                    <span>Remaining: ${stockDisplay}</span>
+                </div>
             </div>
-            <div class="notif-text">
-                <strong>${item.product_name}</strong>
-                <span>Remaining: ${item.stock_quantity}</span>
-            </div>
-        </div>
-    `).join('');
+        `;
+    }).join('');
 }
 
 /*********************************
@@ -286,7 +307,7 @@ function renderRecentOrders(items) {
         <tr>
             <td>#${order.sales_id}</td>
             <td>${new Date(order.transaction_date).toLocaleString()}</td>
-            <td>₱${Number(order.total_amount).toFixed(2)}</td>
+            <td>₱${Number(order.total_with_disc).toFixed(2)}</td>
             <td><span class="status done">Completed</span></td>
         </tr>
     `).join('');
@@ -335,7 +356,7 @@ function renderCharts(data) {
                 labels: recent.map(r => r.sales_id),
                 datasets: [{
                     label: "Sales (₱)",
-                    data: recent.map(r => r.total_amount),
+                    data: recent.map(r => r.total_with_disc),
                     borderWidth: 2,
                     fill: true
                 }]

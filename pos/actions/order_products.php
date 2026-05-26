@@ -60,6 +60,7 @@ try {
     }
 
     $discount = floatval($data['discount'] ?? 0);
+    $total_with_disc = $subtotal - $discount;
     $net_due = $subtotal - $discount;
     $amount_received = floatval($data['amount_received'] ?? 0);
 
@@ -71,14 +72,14 @@ try {
     $stmt = $conn->prepare("
         INSERT INTO sales (
             user_id, branch_id, customer_name, transaction_date, 
-            total_amount, discount, payment_amount, change_amount, 
+            total_amount, discount, total_with_disc, payment_amount, change_amount, 
             source_type, gcash_ref, grab_ref, remarks
-        ) VALUES (?, ?, ?, NOW(), ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (?, ?, ?, NOW(), ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ");
 
     $stmt->execute([
         $user_id, $branch_id, $customer_name,
-        $subtotal, $discount, $amount_received, ($amount_received - $net_due),
+        $subtotal, $discount, $total_with_disc, $amount_received, ($amount_received - $net_due),
         $source_type, $gcash_ref, $grab_ref, $remarks
     ]);
 

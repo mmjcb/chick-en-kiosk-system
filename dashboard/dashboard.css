@@ -221,18 +221,32 @@ body, html {
 
 .list-container {
     flex: 1;
-    min-height: 0;        /* 🚨 critical fix */
-    overflow-y: auto;     /* only this scrolls */
+    min-height: 0;
+
+    max-height: 380px;   /* keeps box from getting too tall */
+    overflow-y: auto;
+
     padding-right: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
 }
 
+/* Chrome / Edge */
 .list-container::-webkit-scrollbar {
     width: 6px;
+}
+
+.list-container::-webkit-scrollbar-track {
+    background: transparent;
 }
 
 .list-container::-webkit-scrollbar-thumb {
     background: #cbd5e1;
     border-radius: 10px;
+}
+
+.list-container::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
 }
 
 /* Notification Item */
@@ -243,7 +257,9 @@ body, html {
     padding: 18px;
     background: #fcfcfc;
     border-radius: 16px;
-    margin-bottom: 15px; /* Margin between list items */
+
+    margin-bottom: 10px;
+
     border: 1px solid #f1f5f9;
 }
 .notif-icon { width: 40px; height: 40px; background: #fff5f5; color: var(--brand-red); border-radius: 12px; display: grid; place-items: center; font-size: 1.2rem; }
