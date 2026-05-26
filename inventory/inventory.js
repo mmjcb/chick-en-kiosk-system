@@ -409,6 +409,8 @@ function closeModal() {
         .classList.add("hidden");
 }
 
+let highlightNewestId = null;
+
 function saveProduct() {
 
     let formData = new FormData();
@@ -456,27 +458,23 @@ function saveProduct() {
         method: "POST",
         body: formData
     })
-
-        .then(res => res.text())
-
-        .then(res => {
-
-            console.log(res);
-
-            if (res.trim() === "success") {
-
+    .then(res => res.text())
+    .then(res => {
+    if (res.trim() === "success") {
+                const action = editingId ? "edited" : "added";
+                const productName = document.getElementById("name").value;
+                showToast(`Product '${productName}' ${action} successfully!`, "success");
+                
                 closeModal();
-
                 loadProducts();
-
                 editingId = null;
-
             } else {
-
-                alert(res);
-
+                showToast("Error: " + res, "warning");
             }
-
+        })
+        .catch(err => {
+            console.error(err);
+            showToast("Connection failed", "warning");
         });
 }
 
@@ -515,16 +513,12 @@ function confirmRestock() {
     );
 
     if (isNaN(amount) || amount <= 0) {
-
-        alert("Invalid amount");
-
+        showToast("Invalid amount", "warning");
         return;
     }
 
     if (!restockId) {
-
-        alert("No product selected");
-
+        showToast("No product selected", "warning");
         return;
     }
 
@@ -538,25 +532,19 @@ function confirmRestock() {
         method: "POST",
         body: formData
     })
-
         .then(res => res.text())
 
         .then(res => {
-
-            console.log(res);
-
             if (res.trim() === "success") {
-
+                const name = document.getElementById("restock-name").value;
+                const amount = document.getElementById("restock-amount").value;
+                showToast(`Restocked ${name} successfully.`, "success");
+                
                 closeRestockModal();
-
                 loadProducts();
-
             } else {
-
-                alert(res);
-
+                showToast("Restock failed: " + res, "warning");
             }
-
         });
 }
 
@@ -613,22 +601,17 @@ function confirmDelete() {
     })
         .then(res => res.json())
         .then(data => {
-
-            console.log("DELETE RESPONSE:", data);
-
             if (data.status === "success") {
-
+                showToast("Product deleted successfully.", "success");
                 closeDeleteModal();
                 loadProducts();
-
             } else {
-                alert("Delete failed: " + data.message);
+                showToast("Delete failed: " + data.message, "warning");
             }
-
         })
         .catch(err => {
             console.error(err);
-            alert("Server error");
+            showToast("Server error", "warning");
         });
 }
 
@@ -663,6 +646,24 @@ function logout() {
             window.location.href =
                 "../auth/login_type.html";
         });
+}
+
+function showToast(message, type = "default") {
+    const container = document.getElementById('toastContainer');
+    if (!container) return;
+
+    const toast = document.createElement('div');
+    toast.classList.add('toast');
+    if (type === "success") toast.classList.add('success');
+    if (type === "warning") toast.classList.add('warning');
+
+    toast.innerHTML = `<p>${message}</p>`;
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        toast.style.animation = "fadeOut 0.3s ease forwards";
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
 }
 
 /*********************************

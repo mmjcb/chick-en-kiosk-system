@@ -24,6 +24,7 @@ $stmt = $conn->prepare("
         c.category_name
     FROM product p
     LEFT JOIN category c ON p.category_id = c.category_id
+    ORDER BY p.product_id ASC
 ");
 
 $stmt->execute();

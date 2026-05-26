@@ -625,7 +625,8 @@ body {
     border-top: 1px solid #f1f5f9;
 }
 
-.btn-save {
+.btn-save,
+.btn-delete {
     background: var(--brand-red);
     color: white;
     border: none;
@@ -638,7 +639,8 @@ body {
     box-shadow: 0 4px 6px -1px rgba(217, 4, 41, 0.2);
 }
 
-.btn-save:hover {
+.btn-save:hover
+.btn-delete:hover {
     background: #b60320;
     transform: translateY(-1px);
     box-shadow: 0 10px 15px -3px rgba(217, 4, 41, 0.3);
@@ -715,4 +717,62 @@ body {
 .confirm-btn {
     background: #dc2626;
     color: white;
+}
+
+/* ---------------- TOAST ---------------- */
+#toastContainer {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    z-index: 9999;
+}
+
+.toast {
+    background: white;
+    padding: 16px 24px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-left: 6px solid var(--brand-red);
+    display: flex;
+    align-items: center;
+    animation: slideIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.toast.success { border-left-color: #22c55e; }
+.toast.warning { border-left-color: var(--brand-yellow); }
+
+.toast p {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* ---------------- ANIMATIONS ---------------- */
+@keyframes slideIn {
+    from {
+        transform: translateX(120%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+}
+
+@keyframes pop {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
 }
