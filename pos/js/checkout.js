@@ -103,154 +103,73 @@ async function completeTransaction() {
    RECEIPT RENDER
 ========================= */
 function renderReceipt(data, manualRef = "") {
-
     const receipt = document.getElementById("receipt-data");
 
     let html = `
         <div class="receipt">
-
             <div class="receipt-header">
-                <h3>CHICK-EN KIOSK</h3>
-                <p>Lopez Jaena St., San Isidro, Jaro, Iloilo City</p>
-                <p>Tel. No.: (0948) 161-6894)</p>
-
-                <p>Order ID: ${data.receipt_id}</p>
-
-                <p>
-                    Customer:
-                    ${
-                        data.customer_name &&
-                        data.customer_name.trim()
-                        ? data.customer_name
-                        : "Guest"
-                    }
-                </p>
-
-                <p>${new Date().toLocaleString()}</p>
+                <h3 style="text-transform: uppercase;">CHICK-EN KIOSK</h3>
+                <p>Lopez Jaena St., San Isidro, <br> Jaro, Iloilo City</p>
+                <p>Tel. No.: (0948) 161-6894</p>
             </div>
-
             <div class="receipt-divider"></div>
+            
+            <div class="receipt-row"><span>Order ID:</span> <span>${data.receipt_id}</span></div>
+            <div class="receipt-row"><span>Customer:</span> <span>${data.customer_name?.trim() || "Guest"}</span></div>
+            <div class="receipt-row"><span>Date:</span> <span>${new Date().toLocaleString()}</span></div>
+            
+            <div class="receipt-divider"></div>
+            
+            <div class="receipt-row" style="font-weight:bold">
+                <span>PRODUCT NAME</span>
+                <span>QTY/PRICE</span>
+            </div>
     `;
 
-    // Receipt Items
+    // Items
     data.items.forEach(i => {
-
-        const qty =
-            i.type === "wholesale"
-                ? (parseFloat(i.weight) / 1000)
-                : i.qty;
-
-        const lineTotal = parseFloat(i.price) * qty;
+        const qtyLabel = i.type === "wholesale" ? (parseFloat(i.weight) + "g") : ("x" + i.qty);
+        const lineTotal = parseFloat(i.price) * (i.type === "wholesale" ? (parseFloat(i.weight) / 1000) : i.qty);
 
         html += `
             <div class="receipt-row">
-                <span>
-                    ${i.name}
-                    ${
-            i.type === "wholesale"
-                ? "(" + i.weight + "g)"
-                : "x" + i.qty
-        }
-                </span>
-
-                <span>
-                    ₱${lineTotal.toFixed(2)}
-                </span>
+                <span style="flex: 2;">${i.name}</span>
+                <span style="flex: 1;">${qtyLabel}</span>
+                <span style="flex: 1; text-align: right;">₱${lineTotal.toFixed(2)}</span>
             </div>
         `;
     });
 
+    html += `<div class="receipt-divider"></div>`;
+
+    // Totals
     html += `
-        <div class="receipt-divider"></div>
-
-        <div class="receipt-row">
-            <span>SUBTOTAL</span>
-            <span>₱${parseFloat(data.subtotal || 0).toFixed(2)}</span>
-        </div>
+        <div class="receipt-row"><span>SUBTOTAL</span> <span>₱${parseFloat(data.subtotal || 0).toFixed(2)}</span></div>
     `;
-
-    // Optional Discount
     if (parseFloat(data.discount || 0) > 0) {
-
-        html += `
-            <div class="receipt-row">
-                <span>DISCOUNT</span>
-
-                <span>
-                    -₱${parseFloat(data.discount || 0).toFixed(2)}
-                </span>
-            </div>
-        `;
+        html += `<div class="receipt-row"><span>DISCOUNT</span> <span>-₱${parseFloat(data.discount || 0).toFixed(2)}</span></div>`;
     }
-
     html += `
-        <div class="receipt-row" style="font-weight:bold">
-            <span>TOTAL DUE</span>
-
-            <span>
-                ₱${parseFloat(data.total || 0).toFixed(2)}
-            </span>
-        </div>
-
-        <div class="receipt-row">
-            <span>PAYMENT METHOD</span>
-
-            <span>${paymentMode.toUpperCase()}</span>
-        </div>
+        <div class="receipt-row" style="font-weight:bold; font-size: 13px;"><span>TOTAL AMOUNT</span> <span>₱${parseFloat(data.total || 0).toFixed(2)}</span></div>
+        <div class="receipt-row"><span>PAYMENT</span> <span>${paymentMode.toUpperCase()}</span></div>
+        <div class="receipt-row"><span>RECEIVED</span> <span>₱${parseFloat(data.amount_received || 0).toFixed(2)}</span></div>
+        <div class="receipt-row"><span>CHANGE</span> <span>₱${parseFloat(data.change || 0).toFixed(2)}</span></div>
     `;
 
-    // Reference Number for Digital Payments
-    if (paymentMode === "gcash" || paymentMode === "grab") {
-
-        const refToShow = data.gcash_ref || manualRef;
-
-        html += `
-            <div class="receipt-row">
-                <span>REF NUMBER</span>
-
-                <span style="font-family: monospace;">
-                    ${refToShow}
-                </span>
-            </div>
-        `;
-    }
-
-    // Amount Received
-    html += `
-        <div class="receipt-row">
-            <span>AMOUNT RECEIVED</span>
-
-            <span>
-                ₱${parseFloat(data.amount_received || 0).toFixed(2)}
-            </span>
-        </div>
-
-        <div class="receipt-row">
-            <span>CHANGE</span>
-
-            <span>
-                ₱${parseFloat(data.change || 0).toFixed(2)}
-            </span>
-        </div>
-    `;
-
-    // Optional Remarks
+    // Remarks (Full width block)
     if (remarksText && remarksText.trim() !== "") {
-
         html += `
-            <div class="receipt-row" style="margin-top: 5px;">
-                <span>REMARKS: ${remarksText}</span>
+            <div class="receipt-divider"></div>
+            <div style="margin-top: 5px;">
+                <strong>REMARKS:</strong><br>
+                <div style="word-wrap: break-word;">${remarksText}</div>
             </div>
         `;
     }
 
     html += `
         <div class="receipt-divider"></div>
-
-        <p style="text-align:center">
-            THANK YOU AND COME AGAIN!
-        </p>
-
+        <p style="text-align:center">THANK YOU AND COME AGAIN!</p>
         </div>
     `;
 

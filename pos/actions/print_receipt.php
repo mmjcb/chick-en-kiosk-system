@@ -22,13 +22,15 @@ $receipt_html = preg_replace('/javascript\s*:/i', '', $receipt_html);
     <title>Print Receipt</title>
 
     <style>
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
             padding: 0;
             background: #fff;
-            font-family: Arial, sans-serif;
+            font-family: "Courier New", monospace;
         }
 
         .print-shell {
@@ -36,61 +38,94 @@ $receipt_html = preg_replace('/javascript\s*:/i', '', $receipt_html);
             justify-content: center;
         }
 
-        /* 58mm thermal paper */
         .receipt-paper {
             width: 58mm;
-            padding: 3mm;
+            padding: 2mm;
             background: #fff;
         }
 
-        /* receipt text */
         .receipt {
-            font-family: "Courier New", monospace;
-            font-size: 11px;
-            line-height: 1.4;
+            font-size: 10px;
+            line-height: 1.35;
             color: #000;
         }
 
         .receipt-header {
             text-align: center;
-            margin-bottom: 8px;
+            margin-bottom: 4px;
         }
 
         .receipt-header h3 {
             margin: 0;
-            font-size: 14px;
-            font-weight: 700;
-            letter-spacing: 1px;
+            font-size: 13px;
+            font-weight: bold;
         }
 
         .receipt-header p {
-            margin: 2px 0;
-            font-size: 11px;
+            margin: 1px 0;
         }
 
         .receipt-divider {
             border-top: 1px dashed #000;
-            margin: 8px 0;
+            margin: 5px 0;
         }
 
         .receipt-row {
             display: flex;
             justify-content: space-between;
+            gap: 4px;
             margin: 2px 0;
-            gap: 5px;
         }
 
-        .receipt-row span:first-child {
+        .receipt-label {
             flex: 1;
-            word-break: break-word;
         }
 
-        .receipt-row span:last-child {
+        .receipt-value {
             text-align: right;
             white-space: nowrap;
         }
 
-        /* buttons */
+        .receipt-table-header,
+        .receipt-item {
+            display: grid;
+            grid-template-columns: 1fr 55px 55px;
+            column-gap: 4px;
+            margin: 2px 0;
+        }
+
+        .receipt-table-header {
+            font-weight: bold;
+        }
+
+        .receipt-item div:last-child,
+        .receipt-table-header div:last-child {
+            text-align: right;
+        }
+
+        .receipt-item div:nth-child(2),
+        .receipt-table-header div:nth-child(2) {
+            text-align: center;
+        }
+
+        .remarks-block {
+            white-space: normal;
+            word-break: break-word;
+            margin-top: 3px;
+        }
+        /* Update the .receipt-row to handle the 3-column items */
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 2px 0;
+            width: 100%;
+        }
+
+        /* This ensures the item rows align neatly */
+        .receipt-row span {
+            word-break: break-word;
+        }
+
         .print-actions {
             width: 58mm;
             margin: 10px auto;
@@ -107,10 +142,15 @@ $receipt_html = preg_replace('/javascript\s*:/i', '', $receipt_html);
             cursor: pointer;
         }
 
-        .secondary { background: #e5e7eb; }
-        .primary { background: #b60320; color: #fff; }
+        .secondary {
+            background: #e5e7eb;
+        }
 
-        /* PRINT MODE */
+        .primary {
+            background: #b60320;
+            color: #fff;
+        }
+
         @media print {
             @page {
                 size: 58mm auto;
@@ -122,10 +162,11 @@ $receipt_html = preg_replace('/javascript\s*:/i', '', $receipt_html);
                 margin: 0 auto;
             }
 
-            .print-actions { display: none; }
+            .print-actions {
+                display: none;
+            }
 
             .receipt-paper {
-                margin: 0 auto;
                 padding: 2mm;
             }
         }

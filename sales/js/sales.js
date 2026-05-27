@@ -100,18 +100,18 @@ function renderTable(data) {
 
     tbody.innerHTML = data.map(s => `
         <tr>
-            <td>${escapeHTML(s.transaction_date)}</td>
-            <td>${escapeHTML(s.customer_name)}</td>
-            <td>${escapeHTML(s.branch_location)}</td>
             <td>${escapeHTML(s.formatted_sales_id)}</td>
+            <td>${escapeHTML(s.transaction_date)}</td>
+            <td>${escapeHTML(s.branch_location)}</td>
+            <td>${escapeHTML(s.customer_name)}</td>
             <td>${formatSalesCurrency(s.total_amount)}</td>
-            <td>${escapeHTML(s.source_type)}</td>
+            <td>${escapeHTML(s.source_type.toUpperCase())}</td>
         </tr>
     `).join("");
 }
 
 function formatSalesCurrency(value) {
-    return `\u20b1${(Number(value) || 0).toLocaleString("en-PH", {
+    return `\u20b1 ${(Number(value) || 0).toLocaleString("en-PH", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
     })}`;

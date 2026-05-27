@@ -350,13 +350,22 @@ function renderProducts() {
             ` : ''}
         `;
 
+        // LOW STOCK CHECK
+        const isLowStock =
+            product.type === "kg"
+                ? product.stock <= 5000   // 5kg or below
+                : product.stock <= 5;     // 5 pcs or below
+
+        // DISPLAY FORMAT
         const stockDisplay =
-            product.type === 'kg'
-                ? (product.stock >= 1000
-                    ? `${(product.stock / 1000).toFixed(
-                        Number.isInteger(product.stock / 1000) ? 0 : 2
-                    )} kg`
-                    : `${product.stock} g`)
+            product.type === "kg"
+                ? (
+                    product.stock >= 1000
+                        ? `${(product.stock / 1000).toFixed(
+                            Number.isInteger(product.stock / 1000) ? 0 : 2
+                        )} kg`
+                        : `${product.stock} g`
+                )
                 : `${product.stock} pcs`;
 
         tbody.innerHTML += `
@@ -375,7 +384,14 @@ function renderProducts() {
             </td>
             <td>${product.category}</td>
             <td>₱ ${product.price.toFixed(2)}</td>
-            <td>${stockDisplay}</td>
+            <td
+                style="
+                    color:${isLowStock ? "#d62828" : "inherit"};
+                    font-weight:${isLowStock ? "700" : "500"};
+                "
+            >
+                ${stockDisplay}
+            </td>
             <td style="text-align:right;">${actionButtons}</td>
         </tr>`;
     });

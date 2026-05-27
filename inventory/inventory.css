@@ -175,15 +175,10 @@ body {
 .product-thumb {
     width: 42px;
     height: 42px;
-
     border-radius: 10px;
-
     object-fit: cover;
-
     background: #f1f5f9;
-
     border: 1px solid #e2e8f0;
-
     flex-shrink: 0;
 }
 
@@ -265,13 +260,6 @@ body {
     font-weight: 600;
 }
 
-/* ================= MAIN ================= */
-.main-content {
-    margin-left: 260px;
-    padding: 30px;
-    min-height: 100vh;
-}
-
 /* ================= HEADER ================= */
 .inventory-header {
     display: flex;
@@ -320,7 +308,7 @@ body {
     background: #f8fafc;
     text-align: left;
     padding: 18px 18px; /* Slightly increased padding for breathability */
-    font-size: 13px;    /* Increased from 11px */
+    font-size: 12px;    /* Increased from 11px */
     font-weight: 700;
     text-transform: uppercase;
     color: var(--text-muted);
@@ -334,7 +322,7 @@ body {
 .inventory-table tbody td {
     padding: 18px 18px; /* Increased padding to match header */
     border-bottom: 1px solid var(--border-color); /* Added subtle separator */
-    font-size: 15px;    /* Increased from 13px */
+    font-size: 13px;    /* Increased from 13px */
     color: var(--brand-dark);
     vertical-align: middle;
 }
@@ -372,15 +360,10 @@ body {
 .product-thumb {
     width: 42px;
     height: 42px;
-
     border-radius: 10px;
-
     object-fit: cover;
-
     border: 1px solid #e2e8f0;
-
     background: #f8fafc;
-
     flex-shrink: 0;
 }
 

@@ -82,10 +82,10 @@
         <section class="table-card">
 
             <div class="table-header">
-                <div class="col">Date</div>
-                <div class="col">Customer</div>
-                <div class="col">Branch Location</div>
                 <div class="col">Sales ID</div>
+                <div class="col">Transaction Date</div>
+                <div class="col">Branch Location</div>
+                <div class="col">Customer</div>
                 <div class="col">Amount</div>
                 <div class="col">Source Type</div>
             </div>
@@ -124,6 +124,7 @@
 
 </main>
 
+    <!-- LOGOUT MODAL -->
     <div class="logout-modal" id="logoutModal">
         <div class="logout-box">
 
@@ -150,27 +151,35 @@
         </div>
     </div>
 
-    <!-- LOGOUT MODAL -->
-    <div class="logout-modal" id="logoutModal">
-        <div class="logout-box">
+    <!-- EXPORT MODAL -->
+    <div class="logout-modal" id="exportModal">
+        <div class="logout-box" style="max-width:900px; width:95%;">
 
-            <i class='bx bx-log-out-circle'></i>
+            <h3>Export Sales Report</h3>
 
-            <h3>Logout Account?</h3>
-
-            <p>
-                Are you sure you want to logout?
-            </p>
+            <div
+                id="export-preview-body"
+                style="
+                    max-height:70vh;
+                    overflow:auto;
+                    margin-top:16px;
+                    background:#fff;
+                    border-radius:12px;
+                    padding:16px;
+                ">
+            </div>
 
             <div class="logout-actions">
-                <button class="cancel-btn"
-                    onclick="closeLogoutModal()">
+                <button
+                    class="cancel-btn"
+                    id="cancel-export-btn">
                     Cancel
                 </button>
 
-                <button class="logout-btn"
-                    onclick="logout()">
-                    Logout
+                <button
+                    class="logout-btn"
+                    id="confirm-export-btn">
+                    Export PDF
                 </button>
             </div>
 
