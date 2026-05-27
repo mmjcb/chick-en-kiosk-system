@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 function setupEventListeners() {
     let searchTimer;
+    let customerSearchTimer;
 
     document.getElementById("product-search").addEventListener("input", (e) => {
         currentSearch = e.target.value.toLowerCase();
@@ -99,6 +100,55 @@ function setupEventListeners() {
     document.getElementById("remarks-input").addEventListener("input", (e) => {
         remarksText = e.target.value.trim();
     });
+
+    const customerInput = document.getElementById("customer-name");
+    const customerToggle = document.getElementById("customer-name-toggle");
+    const customerDropdown = document.getElementById("customer-dropdown");
+
+    if (customerInput && customerDropdown) {
+        customerInput.addEventListener("focus", () => {
+            loadCustomerSuggestions(customerInput.value.trim());
+        });
+
+        customerInput.addEventListener("input", () => {
+            clearTimeout(customerSearchTimer);
+            customerSearchTimer = setTimeout(() => {
+                loadCustomerSuggestions(customerInput.value.trim());
+            }, 250);
+        });
+
+        customerInput.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                hideCustomerDropdown();
+            }
+        });
+
+        customerDropdown.addEventListener("click", (e) => {
+            const button = e.target.closest(".customer-dropdown-item");
+            if (!button) return;
+
+            customerInput.value = button.dataset.customerName || "";
+            hideCustomerDropdown();
+            customerInput.focus();
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".customer-picker")) {
+                hideCustomerDropdown();
+            }
+        });
+    }
+
+    if (customerToggle && customerInput) {
+        customerToggle.addEventListener("click", () => {
+            if (customerDropdown && !customerDropdown.classList.contains("hidden")) {
+                hideCustomerDropdown();
+                return;
+            }
+
+            loadCustomerSuggestions(customerInput.value.trim());
+        });
+    }
 
     // Ensure initial state is consistent (cash default)
     syncPaymentModeUI();

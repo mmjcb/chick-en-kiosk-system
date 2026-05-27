@@ -5,7 +5,7 @@ async function completeTransaction() {
 
     const state = getPaymentState();
 
-    // Reference number
+    // Optional reference number
     const gcashRef =
         document.getElementById("gcash-ref")?.value.trim() || "";
 
@@ -20,14 +20,6 @@ async function completeTransaction() {
     // Validate payment
     if (state.amount < (state.total - 0.01)) {
         return alert("Insufficient payment");
-    }
-
-    // Require confirmation for digital payments
-    if (
-        (paymentMode === "gcash" || paymentMode === "grab") &&
-        !gcashConfirmed
-    ) {
-        return alert("Please confirm reference number first");
     }
 
     const payload = {
@@ -65,9 +57,13 @@ async function completeTransaction() {
 
         // Render receipt
         renderReceipt(result, gcashRef);
+        openReceiptModal();
 
         // Auto print immediately
         print_receipt();
+
+        // Return to POS after printing
+        closeReceiptModal();
 
         // Reset system
         resetAfterTransaction();
@@ -95,6 +91,75 @@ async function completeTransaction() {
         console.error("Transaction Error:", error);
 
         alert("Failed to process transaction. Please check connection.");
+    }
+}
+
+function escapeHTML(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+async function searchCustomerSuggestions(query = "") {
+    const res = await fetch(`actions/search_customers.php?q=${encodeURIComponent(query)}`);
+    const result = await res.json();
+
+    if (!result.success) {
+        throw new Error(result.error || "Unable to load customers");
+    }
+
+    return result.customers || [];
+}
+
+function renderCustomerDropdown(customers = []) {
+    const dropdown = document.getElementById("customer-dropdown");
+    if (!dropdown) return;
+
+    if (!customers.length) {
+        dropdown.innerHTML = `<div class="customer-dropdown-empty">No matching customers found</div>`;
+        dropdown.classList.remove("hidden");
+        return;
+    }
+
+    dropdown.innerHTML = customers.map(customer => {
+        const name = String(customer.customer_name || "");
+        const safeName = escapeHTML(name);
+
+        return `
+            <button type="button" class="customer-dropdown-item" data-customer-name="${safeName}">
+                <strong>${escapeHTML(name)}</strong>
+                <span>${Number(customer.sales_count || 0)} sale(s)</span>
+            </button>
+        `;
+    }).join("");
+
+    dropdown.classList.remove("hidden");
+}
+
+function hideCustomerDropdown() {
+    const dropdown = document.getElementById("customer-dropdown");
+    if (dropdown) {
+        dropdown.classList.add("hidden");
+        dropdown.innerHTML = "";
+    }
+}
+
+async function loadCustomerSuggestions(query = "") {
+    const dropdown = document.getElementById("customer-dropdown");
+    if (!dropdown) return;
+
+    dropdown.innerHTML = `<div class="customer-dropdown-empty">Searching customers...</div>`;
+    dropdown.classList.remove("hidden");
+
+    try {
+        const customers = await searchCustomerSuggestions(query);
+        renderCustomerDropdown(customers);
+    } catch (error) {
+        dropdown.innerHTML = `<div class="customer-dropdown-empty">${error.message}</div>`;
+        dropdown.classList.remove("hidden");
     }
 }
 
@@ -189,6 +254,11 @@ function openCheckoutModal() {
     document.getElementById("discount-input").value = "";
     document.getElementById("amount-input").value = "";
     document.getElementById("remarks-input").value = remarksText;
+    const customerInput = document.getElementById("customer-name");
+    if (customerInput) {
+        customerInput.value = "";
+    }
+    hideCustomerDropdown();
 
     document.getElementById("grand-total-checkout").innerText =
         `₱${total.toFixed(2)}`;
@@ -206,8 +276,27 @@ function openCheckoutModal() {
 function closeCheckoutModal() {
 
     document.getElementById("checkout-modal").style.display = "none";
+    hideCustomerDropdown();
 
     document.body.classList.remove("modal-open");
+}
+
+function openReceiptModal() {
+    const modal = document.getElementById("receipt-modal");
+    if (modal) {
+        modal.style.display = "flex";
+        document.body.classList.add("modal-open");
+    }
+}
+
+function closeReceiptModal() {
+    const modal = document.getElementById("receipt-modal");
+    if (modal) {
+        modal.style.display = "none";
+    }
+    if (!document.getElementById("checkout-modal")?.style.display || document.getElementById("checkout-modal").style.display === "none") {
+        document.body.classList.remove("modal-open");
+    }
 }
 
 
@@ -220,11 +309,22 @@ function print_receipt() {
 
     if (!receipt || !receipt.innerHTML.trim()) return;
 
+    const iframeId = "receipt-print-frame";
+    let iframe = document.getElementById(iframeId);
+
+    if (!iframe) {
+        iframe = document.createElement("iframe");
+        iframe.id = iframeId;
+        iframe.name = iframeId;
+        iframe.style.display = "none";
+        document.body.appendChild(iframe);
+    }
+
     const form = document.createElement("form");
 
     form.method = "POST";
     form.action = "actions/print_receipt.php";
-    form.target = "_blank";
+    form.target = iframeId;
 
     const input = document.createElement("input");
 

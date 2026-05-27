@@ -36,11 +36,14 @@ $receipt_html = preg_replace('/javascript\s*:/i', '', $receipt_html);
         .print-shell {
             display: flex;
             justify-content: center;
+            align-items: flex-start;
+            width: 100%;
         }
 
         .receipt-paper {
             width: 58mm;
-            padding: 2mm;
+            margin: 0 auto;
+            padding: 1mm 1mm;
             background: #fff;
         }
 
@@ -68,13 +71,6 @@ $receipt_html = preg_replace('/javascript\s*:/i', '', $receipt_html);
         .receipt-divider {
             border-top: 1px dashed #000;
             margin: 5px 0;
-        }
-
-        .receipt-row {
-            display: flex;
-            justify-content: space-between;
-            gap: 4px;
-            margin: 2px 0;
         }
 
         .receipt-label {
@@ -119,6 +115,7 @@ $receipt_html = preg_replace('/javascript\s*:/i', '', $receipt_html);
             justify-content: space-between;
             margin: 2px 0;
             width: 100%;
+            gap: 4px;
         }
 
         /* This ensures the item rows align neatly */
@@ -159,15 +156,23 @@ $receipt_html = preg_replace('/javascript\s*:/i', '', $receipt_html);
 
             body {
                 width: 58mm;
+                margin: 0;
+            }
+
+            .print-shell {
+                width: 58mm;
                 margin: 0 auto;
+                display: block;
+            }
+
+            .receipt-paper {
+                width: 58mm;
+                margin: 0 auto;
+                padding: 1mm 1mm;
             }
 
             .print-actions {
                 display: none;
-            }
-
-            .receipt-paper {
-                padding: 2mm;
             }
         }
     </style>

@@ -82,8 +82,14 @@
             <!-- CUSTOMER NAME -->
             <div class="section-block">
                 <label>Customer Name</label>
-                <div class="input-wrapper">
-                    <input type="text" id="customer-name" placeholder="Enter customer name">
+                <div class="customer-picker">
+                    <div class="input-wrapper customer-input-wrap">
+                        <input type="text" id="customer-name" placeholder="Search customer name">
+                        <button type="button" id="customer-name-toggle" class="customer-toggle-btn" aria-label="Toggle customer suggestions">
+                            <i class='bx bx-chevron-down'></i>
+                        </button>
+                    </div>
+                    <div id="customer-dropdown" class="customer-dropdown hidden"></div>
                 </div>
             </div>
 

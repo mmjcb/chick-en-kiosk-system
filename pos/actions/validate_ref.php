@@ -25,7 +25,12 @@ try {
     }
 
     if ($reference_number === '') {
-        throw new Exception("Reference number is required");
+        ob_end_clean();
+        echo json_encode([
+            "success" => true,
+            "message" => "Reference number is optional"
+        ]);
+        exit;
     }
 
     if ($payment_mode === 'grab') {

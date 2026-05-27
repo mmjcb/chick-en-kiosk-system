@@ -46,15 +46,14 @@ function validateGCashReference() {
 
     if (!ref) return false;
     const value = ref.value.trim();
-    const mode = (typeof paymentMode === "string" ? paymentMode : "gcash");
 
     if (!value) {
         error.innerText = "";
         btn.disabled = true;
-        return false;
+        return true;
     }
 
-    const isGrab = mode === "grab";
+    const isGrab = paymentMode === "grab";
     const re = isGrab ? /^[A-Za-z0-9]+$/ : /^\d+$/;
     const maxLen = isGrab ? 30 : 13;
 
@@ -131,14 +130,7 @@ function validatePayment(state) {
     const hasItems = cart.length > 0;
     const hasEnough = s.amount >= (s.total - 0.01);
 
-    let valid;
-    if (paymentMode === "gcash" || paymentMode === "grab") {
-        valid = hasItems && hasEnough && gcashConfirmed;
-    } else {
-        valid = hasItems && hasEnough;
-    }
-
-    btn.disabled = !valid;
+    btn.disabled = !(hasItems && hasEnough);
 }
 
 // Bindings

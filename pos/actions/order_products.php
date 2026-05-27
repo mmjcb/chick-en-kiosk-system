@@ -22,31 +22,31 @@ try {
 
     if (in_array($source_type, ['gcash', 'grab'])) {
         $ref_num = trim((string)($data['gcash_ref'] ?? ''));
-        if ($ref_num === '') throw new Exception("Reference number required");
+        if ($ref_num !== '') {
+            // Validate ref format only when supplied
+            if ($source_type === 'grab') {
+                if (!preg_match('/^[A-Za-z0-9]+$/', $ref_num)) {
+                    throw new Exception("Grab reference must contain letters and digits only");
+                }
+                if (strlen($ref_num) > 30) {
+                    throw new Exception("Grab reference cannot exceed 30 characters");
+                }
+            } else {
+                if (!preg_match('/^\d+$/', $ref_num)) {
+                    throw new Exception("GCash reference must contain digits only");
+                }
+                if (strlen($ref_num) > 13) {
+                    throw new Exception("GCash reference cannot exceed 13 digits");
+                }
+            }
 
-        // Validate ref format: GCash is numeric (max 13), Grab can be alphanumeric (max 30)
-        if ($source_type === 'grab') {
-            if (!preg_match('/^[A-Za-z0-9]+$/', $ref_num)) {
-                throw new Exception("Grab reference must contain letters and digits only");
-            }
-            if (strlen($ref_num) > 30) {
-                throw new Exception("Grab reference cannot exceed 30 characters");
-            }
-        } else {
-            if (!preg_match('/^\d+$/', $ref_num)) {
-                throw new Exception("GCash reference must contain digits only");
-            }
-            if (strlen($ref_num) > 13) {
-                throw new Exception("GCash reference cannot exceed 13 digits");
-            }
+            $col = ($source_type === 'grab') ? 'grab_ref' : 'gcash_ref';
+            $refStmt = $conn->prepare("SELECT sales_id FROM sales WHERE $col = ? LIMIT 1");
+            $refStmt->execute([$ref_num]);
+            if ($refStmt->fetch()) throw new Exception("Reference already used");
+
+            if ($source_type === 'grab') $grab_ref = $ref_num; else $gcash_ref = $ref_num;
         }
-
-        $col = ($source_type === 'grab') ? 'grab_ref' : 'gcash_ref';
-        $refStmt = $conn->prepare("SELECT sales_id FROM sales WHERE $col = ? LIMIT 1");
-        $refStmt->execute([$ref_num]);
-        if ($refStmt->fetch()) throw new Exception("Reference already used");
-
-        if ($source_type === 'grab') $grab_ref = $ref_num; else $gcash_ref = $ref_num;
     }
 
     // Calculation Logic
