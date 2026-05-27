@@ -510,13 +510,38 @@ function openRestockModal(id) {
 
     if (!product) return;
 
-    document.getElementById("restock-name")
-        .value = product.name;
+    document.getElementById("restock-name").value =
+        product.name;
 
-    document.getElementById("restock-amount")
-        .value = "";
+    document.getElementById("restock-amount").value = "";
 
-    document.getElementById("restock-modal")
+    // GET LABEL + INPUT
+    const label =
+        document.querySelector(
+            '#restock-modal label[for="restock-amount"]'
+        ) || document.querySelectorAll(
+            "#restock-modal .form-group label"
+        )[1];
+
+    const input =
+        document.getElementById("restock-amount");
+
+    // CHANGE BASED ON TYPE
+    if (product.type === "kg") {
+
+        label.innerText = "Amount to Add (g)";
+
+        input.placeholder = "e.g. 500";
+
+    } else {
+
+        label.innerText = "Amount to Add (pcs)";
+
+        input.placeholder = "e.g. 10";
+    }
+
+    document
+        .getElementById("restock-modal")
         .classList.remove("hidden");
 }
 
