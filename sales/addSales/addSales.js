@@ -177,9 +177,28 @@ async function runSearch(input, query, list, allowEmpty) {
             item.innerText = `CEK - ${String(p.product_id).padStart(4, '0')} | ${p.product_name}`;
             item.onclick = () => {
                 const row = input.closest('tr');
-                row.querySelector('.pid').value = `CEK-${String(p.product_id).padStart(4, '0')}`;                row.querySelector('.p-search').value = p.product_name;
+
+                row.querySelector('.pid').value =
+                    `CEK-${String(p.product_id).padStart(4, '0')}`;
+
+                row.querySelector('.p-search').value = p.product_name;
+
                 row.querySelector('.price').value = p.price;
+
+                // SAVE UNIT TYPE TO ROW
+                row.dataset.unitType = (p.unit_type || "piece").toLowerCase();
+
+                // CHANGE QTY PLACEHOLDER
+                const qtyInput = row.querySelector('.qty');
+
+                if (row.dataset.unitType === "kg") {
+                    qtyInput.placeholder = "Qty (g)";
+                } else {
+                    qtyInput.placeholder = "Qty (pcs)";
+                }
+
                 list.style.display = "none";
+
                 calculateRow(input);
             };
             list.appendChild(item);
@@ -192,12 +211,31 @@ async function runSearch(input, query, list, allowEmpty) {
 
 function calculateRow(el) {
     const row = el.closest('tr');
-    const grams = parseFloat(row.querySelector('.qty').value) || 0;
-    const pricePerKg = parseFloat(row.querySelector('.price').value) || 0;
-    const total = (grams / 1000) * pricePerKg;
-    
-    // Ensure there is a non-breaking space or a clear gap
-    row.querySelector('.row-total').innerHTML = `<span>₱</span> ${total.toFixed(2)}`;
+
+    const qty =
+        parseFloat(row.querySelector('.qty').value) || 0;
+
+    const price =
+        parseFloat(row.querySelector('.price').value) || 0;
+
+    const unitType =
+        (row.dataset.unitType || "piece").toLowerCase();
+
+    let total = 0;
+
+    // KG = quantity entered in grams
+    if (unitType === "kg") {
+        total = (qty / 1000) * price;
+    }
+
+    // PCS = quantity × price
+    else {
+        total = qty * price;
+    }
+
+    row.querySelector('.row-total').innerHTML =
+        `<span>₱</span> ${total.toFixed(2)}`;
+
     updateGrandTotal();
 }
 
