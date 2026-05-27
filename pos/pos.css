@@ -661,11 +661,21 @@ body {
 }
 
 /* PAYMENT OPTIONS (MINIMAL) */
-.payment-mode-options {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    margin-top: 6px;
+.payment-mode-option {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.payment-mode-option:has(input:checked) {
+    border-color: #1a1a1a;
+    background: #f8fafc;
 }
 
 /* PAYMENT BUTTON (FLAT STYLE) */
@@ -876,145 +886,222 @@ body {
 }
 
 /* =========================================
-   7. MODAL & UTILITIES
+   7. MODAL & UTILITIES (UPDATED CLEAN UNDERLINE STYLE)
    ========================================= */
-.modal { 
-    display: none; position: fixed; inset: 0; 
-    background: rgba(0,0,0,0.6); justify-content: center; 
-    align-items: center; z-index: 2000; backdrop-filter: blur(3px);
-}
-.modal-content { 
-    background: white; width: min(380px, calc(100% - 32px)); 
-    padding: 28px; border-radius: 20px; max-height: 90vh; overflow-y: auto;
-    scrollbar-width: none; -ms-overflow-style: none;
+
+/* BACKDROP */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.55);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 2000;
+    backdrop-filter: blur(3px);
+
+    padding: 20px;
 }
 
+.modal.show {
+    display: flex;
+}
+
+/* MODAL BOX */
+.modal-content {
+    background: #ffffff;
+
+    width: min(460px, 95vw);
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 28px;
+    border-radius: 20px;
+
+    border: 1px solid #e2e8f0;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+/* hide scrollbar */
 .modal-content::-webkit-scrollbar {
     display: none;
 }
 
+.modal-content {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* blur background */
 body.modal-open .main-content,
 body.modal-open .sidebar {
     filter: blur(4px);
 }
 
-#checkout-modal label {
-    display: block; margin-top: 16px; margin-bottom: 8px;
-    font-size: 0.75rem; font-weight: 700; color: var(--text-muted); 
-    text-transform: uppercase; letter-spacing: 0.5px;
+/* title */
+#checkout-modal h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
+/* subtitle */
+.modal-subtitle {
+    margin: 6px 0 16px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* LABELS */
+#checkout-modal label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: 6px;
+    display: block;
+}
+
+/* ================================
+   UNDERLINE INPUT STYLE (NEW)
+   ================================ */
+#checkout-modal input,
 #checkout-modal textarea {
     width: 100%;
-    min-height: 80px;
-    padding: 12px;
-    border: 1px solid #cbd5e0;
-    border-radius: 12px;
-    resize: vertical;
+    padding: 10px 2px;
+
+    border: none;
+    border-bottom: 1px solid #e2e8f0;
+
     font-family: 'Poppins', sans-serif;
     font-size: 0.95rem;
-    color: #333;
+
+    background: transparent;
+
+    transition: 0.2s ease;
 }
 
+/* focus underline */
+#checkout-modal input:focus,
 #checkout-modal textarea:focus {
     outline: none;
-    border-color: var(--brand-red);
-    box-shadow: 0 0 0 3px rgba(184, 8, 2, 0.1);
+    border-bottom: 2px solid var(--brand-red);
 }
 
-.modal-subtitle {
-    margin: 8px 0 18px; color: var(--text-muted); font-size: 0.9rem;
+/* textarea tweak */
+#checkout-modal textarea {
+    min-height: 80px;
+    resize: vertical;
 }
 
-.receipt { font-family: 'Courier New', Courier, monospace; font-size: 0.85rem; }
-.receipt-header { text-align: center; margin-bottom: 20px; }
-.receipt-divider { border-top: 1px dashed #bbb; margin: 12px 0; }
-.receipt-row { display: flex; justify-content: space-between; margin-bottom: 5px; }
+/* REMOVE SEPARATOR LINES AREAS */
+/* (customer name / discount / summary dividers) */
+.summary-line,
+.summary-line.total,
+.receipt-divider {
+    border: none !important;
+}
 
-.modal-actions {
+/* payment options */
+.payment-mode-options {
     display: flex;
     gap: 10px;
-    margin-top: 14px;
-    align-items: center;
+    margin-bottom: 16px;
 }
 
-/* UPDATED BUTTON BASE */
+/* receipt */
+.receipt {
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+}
+
+.receipt-header {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+/* buttons area */
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* buttons */
 .btn-primary,
 .btn-secondary {
-    height: 42px;
-    display: flex; /* Changed from inline-flex for better stability */
+    height: 44px;
+    display: flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
     
-    padding: 0 15px; /* Give it some horizontal breathing room */
-    border-radius: 10px;
-
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.85rem;
-    
-    /* FIX: Prevents the text from stacking/wrapping */
-    white-space: nowrap; 
-    line-height: normal; 
-    
+    /* Ensure uniform sizing */
+    flex: 1; 
     box-sizing: border-box;
-    border: none;
+    
+    padding: 0 16px;
+    border-radius: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600; /* Standardized weight */
+    white-space: nowrap;
     cursor: pointer;
+    transition: 0.2s ease;
+    border: none; /* Default to none, secondary will override */
 }
 
-/* PRIMARY (RED BUTTON) */
+/* primary */
 .btn-primary {
-    /* If the text is still wrapping, increase this flex value or use flex: 2 */
-    flex: 2; 
-    background: #d35a66; /* Matching your image's muted red */
+    flex: 1; /* Changed from 2 to 1 to match the secondary button */
+    background: var(--brand-red);
     color: white;
+    border: none;
     font-weight: 700;
-    gap: 8px; /* Space between icon and text */
 }
 
-/* SECONDARY (CANCEL BUTTON) */
+/* secondary */
 .btn-secondary {
-    flex: 0.8;
+    flex: 1; /* Remains 1 */
     border: 1px solid #e2e8f0;
     background: #f8fafc;
     color: #1e293b;
     font-weight: 600;
 }
 
-/* ICON ALIGNMENT */
-.btn-primary i {
-    display: flex;
-    align-items: center;
-    font-size: 1.1rem;
-    /* This ensures the icon doesn't shrink if the button gets tight */
-    flex-shrink: 0; 
-}
-
-/* DISABLED STATE */
-.btn-primary:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-    transform: none;
-}
-
-/* Make the checkout modal's complete button match the POS proceed button when enabled */
-#complete-checkout-btn:not(:disabled) {
-    background: var(--brand-red);
-}
-
-#complete-checkout-btn:not(:disabled):hover {
-    opacity: 0.9;
-    transform: translateY(-1px);
-}
-
-/* HOVER */
-.btn-primary:not(:disabled):hover {
-    opacity: 0.9;
+.btn-primary:hover:not(:disabled) {
+    opacity: 0.92;
     transform: translateY(-1px);
 }
 
 .btn-secondary:hover {
     background: #eef2f7;
-    color: #1e293b;
+}
+
+/* disabled */
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* checkout match */
+#complete-checkout-btn:not(:disabled) {
+    background: var(--brand-red);
 }
 
 /* =========================================

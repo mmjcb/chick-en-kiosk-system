@@ -111,17 +111,19 @@ function renderReceipt(data, manualRef = "") {
 
             <div class="receipt-header">
                 <h3>CHICK-EN KIOSK</h3>
+                <p>Lopez Jaena St., San Isidro, Jaro, Iloilo City</p>
+                <p>Tel. No.: (0948) 161-6894)</p>
 
                 <p>Order ID: ${data.receipt_id}</p>
 
                 <p>
                     Customer:
                     ${
-        data.customer_name &&
-        data.customer_name.trim()
-            ? data.customer_name
-            : "Guest"
-    }
+                        data.customer_name &&
+                        data.customer_name.trim()
+                        ? data.customer_name
+                        : "Guest"
+                    }
                 </p>
 
                 <p>${new Date().toLocaleString()}</p>
