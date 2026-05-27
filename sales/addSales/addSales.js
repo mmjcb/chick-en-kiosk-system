@@ -3,8 +3,11 @@ const searchControllers = new WeakMap();
 let branchesCache = [];
 
 document.addEventListener("DOMContentLoaded", async () => {
-    document.getElementById('sales-date').valueAsDate = new Date();
+    document.getElementById("sales-date").valueAsDate = new Date();
+
+    await loadSalesId();
     await loadBranches();
+
     addRow();
     const selectAll = document.getElementById('select-all-items');
     if (selectAll) {
@@ -13,6 +16,40 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     }
 });
+
+function formatDateYYYYMMDD(date = new Date()) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, "0");
+    const d = String(date.getDate()).padStart(2, "0");
+
+    return `${y}${m}${d}`;
+}
+
+async function loadSalesId() {
+    const salesInput = document.getElementById("sales-id");
+
+    try {
+        const res = await fetch("../actions/fetch_next_sale_id.php");
+        const result = await res.json();
+
+        if (!res.ok || !result.success) {
+            throw new Error(result.error || "Failed");
+        }
+
+        const today = formatDateYYYYMMDD();
+
+        salesInput.value =
+            `CEK-${today}-${String(result.sales_id).padStart(4, "0")}`;
+
+    } catch (e) {
+        console.error(e);
+
+        const today = formatDateYYYYMMDD();
+
+        salesInput.value =
+            `CEK-${today}-0001`;
+    }
+}
 
 async function loadBranches(selectedBranchId = "") {
     const select = document.getElementById("branch-name");
@@ -53,7 +90,14 @@ function addRow() {
             <div class="search-results"></div>
         </td>
         <td><input type="number" placeholder="0.00" min="0" step="0.01" oninput="calculateRow(this)" class="cell-input qty" placeholder="0"></td>
-        <td><input type="number" placeholder="0.00" oninput="calculateRow(this)" class="cell-input price"></td>
+        <td><input
+            type="number"
+            placeholder="0.00"
+            min="0"
+            step="0.01"
+            oninput="calculateRow(this)"
+            class="cell-input price">
+        </td>
         <td class="row-total">₱ 0.00</td>
     `;
     tbody.appendChild(row);
@@ -130,11 +174,10 @@ async function runSearch(input, query, list, allowEmpty) {
         products.forEach(p => {
             const item = document.createElement("div");
             item.className = "search-item";
-            item.innerText = `${p.product_id} | ${p.product_name}`;
+            item.innerText = `CEK - ${String(p.product_id).padStart(4, '0')} | ${p.product_name}`;
             item.onclick = () => {
                 const row = input.closest('tr');
-                row.querySelector('.pid').value = p.product_id;
-                row.querySelector('.p-search').value = p.product_name;
+                row.querySelector('.pid').value = `CEK-${String(p.product_id).padStart(4, '0')}`;                row.querySelector('.p-search').value = p.product_name;
                 row.querySelector('.price').value = p.price;
                 list.style.display = "none";
                 calculateRow(input);

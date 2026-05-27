@@ -204,7 +204,12 @@ function renderStats(summary) {
         <div class="stat-card">
             <div class="stat-info">
                 <p>Total Revenue</p>
-                <h2>₱${Number(summary.daily_revenue).toLocaleString()}</h2>
+                <h2>
+                    ₱ ${Number(summary.daily_revenue).toLocaleString('en-PH', {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    })}
+                </h2>
             </div>
             <i class='bx bx-money'></i>
         </div>
@@ -303,14 +308,34 @@ function renderRecentOrders(items) {
     const tbody = document.querySelector(".orders-table tbody");
     if (!tbody) return;
 
-    tbody.innerHTML = items.map(order => `
-        <tr>
-            <td>#${order.sales_id}</td>
-            <td>${new Date(order.transaction_date).toLocaleString()}</td>
-            <td>₱${Number(order.total_with_disc).toFixed(2)}</td>
-            <td><span class="status done">Completed</span></td>
-        </tr>
-    `).join('');
+    tbody.innerHTML = items.map(order => {
+
+        const total =
+            Number(order.total_with_disc) > 0
+                ? Number(order.total_with_disc)
+                : Number(order.total_amount) || 0;
+
+        return `
+            <tr>
+                <td>
+                    ${(() => {
+                        const date = new Date(order.transaction_date);
+                        const yyyymmdd =
+                            date.getFullYear() +
+                            String(date.getMonth() + 1).padStart(2, '0') +
+                            String(date.getDate()).padStart(2, '0');
+
+                        const id = String(order.sales_id).padStart(4, '0');
+
+                        return `CEK-${yyyymmdd}-${id}`;
+                    })()}
+                </td>
+                <td>${order.transaction_date}</td>
+                <td>₱${total.toFixed(2)}</td>
+                <td><span class="status done">Completed</span></td>
+            </tr>
+        `;
+    }).join('');
 }
 
 /*********************************
@@ -356,7 +381,13 @@ function renderCharts(data) {
                 labels: recent.map(r => r.sales_id),
                 datasets: [{
                     label: "Sales (₱)",
-                    data: recent.map(r => r.total_with_disc),
+                    data: recent.map(r =>
+                        Number(
+                            r.total_with_disc ??
+                            r.total_amount ??
+                            0
+                        )
+                    ),
                     borderWidth: 2,
                     fill: true
                 }]

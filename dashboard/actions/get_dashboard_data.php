@@ -11,7 +11,18 @@ try {
 
     // Revenue Today
     $stmt = $conn->query("
-        SELECT COALESCE(SUM(total_with_disc), 0) AS total_revenue
+        SELECT
+            COALESCE(
+                SUM(
+                    CASE
+                        WHEN total_with_disc IS NOT NULL
+                            AND total_with_disc > 0
+                        THEN total_with_disc
+                        ELSE total_amount
+                    END
+                ),
+                0
+            ) AS total_revenue
         FROM sales
         WHERE DATE(transaction_date) = CURDATE()
     ");
@@ -91,6 +102,7 @@ try {
         SELECT
             sales_id,
             transaction_date,
+            total_amount,
             total_with_disc
         FROM sales
         ORDER BY transaction_date DESC
@@ -98,7 +110,6 @@ try {
     ");
 
     $recentOrders = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
 
 
     /*********************************
